@@ -18,10 +18,10 @@ const mocks = vi.hoisted(() => ({
   teamFindMany: vi.fn(),
   xeroTenantFindFirst: vi.fn(),
 }));
-const XERO_NOT_CONNECTED_COPY = /Xero is not connected/;
-const LEAVE_SYNCED_REGEX = /Leave synced/;
+const XERO_NOT_CONNECTED_COPY = /Xero is not connected/u;
+const LEAVE_SYNCED_REGEX = /Leave synced/u;
 const UNLINKED_PERSON_COPY =
-  /Your account is not linked to a person in this organisation/;
+  /Your account is not linked to a person in this organisation/u;
 vi.mock("@repo/auth/helpers", () => ({
   requireAccount: vi.fn(async () => "org_1"),
 }));

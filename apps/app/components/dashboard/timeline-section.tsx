@@ -40,7 +40,7 @@ export function TimelineSection({
     <section aria-labelledby={headingId} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
-          className="font-semibold text-on-surface text-title-lg"
+          className="text-on-surface text-title-lg font-semibold"
           id={headingId}
         >
           {HEADING}

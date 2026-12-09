@@ -16,7 +16,7 @@ const AUTH_PARAMETER =
   /^([!#$%&'*+.^_`|~\dA-Za-z-]+)\s*=\s*(?:"((?:[^"\\\r\n]|\\[^\r\n])*)"|([!#$%&'*+.^_`|~\dA-Za-z-]+))$/;
 const AUTH_CHALLENGE = /^([!#$%&'*+.^_`|~\dA-Za-z-]+)\s+(.+)$/;
 
-const INVALID_AUTH_HEADER = /[\r\n]/;
+const INVALID_AUTH_HEADER = /[\r\n]/u;
 
 // Commas in quoted realms are data, and a new scheme ends the previous challenge.
 export function hasInsufficientScopeChallenge(header: string | null): boolean {

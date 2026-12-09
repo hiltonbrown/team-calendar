@@ -64,7 +64,7 @@ const validPatchPayload = {
 describe("Availability Collection Route (POST)", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as any);
+    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as never);
   });
   it("returns 401 when requireAccount throws", async () => {
     vi.mocked(requireAccount).mockRejectedValue(new Error("Not authenticated"));
@@ -96,7 +96,7 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 400 for malformed JSON without querying domain data", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await POST(
       new Request("http://localhost/api/availability", {
         body: "{",
@@ -129,7 +129,7 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 400 when body does not match validation schema (missing personId)", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const invalidPayload = { ...validPostPayload, personId: undefined };
     const response = await POST(
       new Request("http://localhost/api/availability", {
@@ -145,7 +145,7 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 400 when organisationId is missing in body", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const invalidPayload = { ...validPostPayload, organisationId: undefined };
     const response = await POST(
       new Request("http://localhost/api/availability", {
@@ -162,7 +162,7 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 400 when organisationId is not a valid UUID", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const invalidPayload = {
       ...validPostPayload,
       organisationId: "not-a-valid-uuid",
@@ -182,9 +182,9 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 404 when getOrganisationById returns not_found", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
-      error: { code: "not_found", message: "Org not found" } as any,
+      error: { code: "not_found", message: "Org not found" } as never,
       ok: false,
     });
     const response = await POST(
@@ -200,13 +200,13 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 500 when listPeopleForOrganisation fails", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(listPeopleForOrganisation).mockResolvedValue({
-      error: { code: "internal", message: "DB Error" } as any,
+      error: { code: "internal", message: "DB Error" } as never,
       ok: false,
     });
     const response = await POST(
@@ -220,14 +220,14 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 404 when the person is not in the organisation", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(listPeopleForOrganisation).mockResolvedValue({
       ok: true,
-      value: [{ id: "other-person-id" }] as any,
+      value: [{ id: "other-person-id" }] as never,
     });
     const response = await POST(
       new Request("http://localhost/api/availability", {
@@ -242,18 +242,18 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 201 and creates availability when happy path, verifying tenant isolation", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(listPeopleForOrganisation).mockResolvedValue({
       ok: true,
-      value: [{ id: validPostPayload.personId }] as any,
+      value: [{ id: validPostPayload.personId }] as never,
     });
     vi.mocked(createManualAvailability).mockResolvedValue({
       ok: true,
-      value: { id: "rec_123" } as any,
+      value: { id: "rec_123" } as never,
     });
     const response = await POST(
       new Request("http://localhost/api/availability", {
@@ -287,21 +287,21 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns 403 when createManualAvailability returns not_authorised", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(listPeopleForOrganisation).mockResolvedValue({
       ok: true,
-      value: [{ id: validPostPayload.personId }] as any,
+      value: [{ id: validPostPayload.personId }] as never,
     });
     vi.mocked(createManualAvailability).mockResolvedValue({
       error: {
         code: "not_authorised",
         message:
           "You do not have permission to manage this availability record.",
-      } as any,
+      } as never,
       ok: false,
     });
     const response = await POST(
@@ -315,17 +315,17 @@ describe("Availability Collection Route (POST)", () => {
   });
   it("returns mapped error code on createManualAvailability failure", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(listPeopleForOrganisation).mockResolvedValue({
       ok: true,
-      value: [{ id: validPostPayload.personId }] as any,
+      value: [{ id: validPostPayload.personId }] as never,
     });
     vi.mocked(createManualAvailability).mockResolvedValue({
-      error: { code: "conflict", message: "Overlap detected" } as any,
+      error: { code: "conflict", message: "Overlap detected" } as never,
       ok: false,
     });
     const response = await POST(
@@ -341,7 +341,7 @@ describe("Availability Collection Route (POST)", () => {
 describe("Availability Single Record Route (PATCH)", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as any);
+    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as never);
   });
   it("returns 401 when requireAccount throws", async () => {
     vi.mocked(requireAccount).mockRejectedValue(new Error("Not authenticated"));
@@ -364,7 +364,7 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 400 when organisationId is missing in body", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await PATCH(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -389,7 +389,7 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 400 for malformed JSON", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await PATCH(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -410,7 +410,7 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 400 when organisationId is not a valid UUID", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await PATCH(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -438,7 +438,7 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 400 when recordId route parameter is not a valid UUID", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await PATCH(
       new Request("http://localhost/api/availability/not-a-valid-uuid", {
         body: JSON.stringify(validPatchPayload),
@@ -460,9 +460,9 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 404 when organisation not found", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
-      error: { code: "not_found", message: "Not found" } as any,
+      error: { code: "not_found", message: "Not found" } as never,
       ok: false,
     });
     const response = await PATCH(
@@ -484,13 +484,13 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 404 when availability record not found", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(updateManualAvailability).mockResolvedValue({
-      error: { code: "not_found", message: "Record not found" } as any,
+      error: { code: "not_found", message: "Record not found" } as never,
       ok: false,
     });
     const response = await PATCH(
@@ -512,13 +512,13 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 404 when the service rejects a source mismatch", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(updateManualAvailability).mockResolvedValue({
-      error: { code: "not_found", message: "Record not found" } as any,
+      error: { code: "not_found", message: "Record not found" } as never,
       ok: false,
     });
     const response = await PATCH(
@@ -542,24 +542,24 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 200 for a title-only PATCH without personId", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "manual",
-      } as any,
+      } as never,
     });
     vi.mocked(updateManualAvailability).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         title: "Updated",
-      } as any,
+      } as never,
     });
     const response = await PATCH(
       new Request(
@@ -598,20 +598,20 @@ describe("Availability Single Record Route (PATCH)", () => {
     ["internal", 500],
   ] as const)("maps %s service errors to %i", async (code, status) => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "manual",
-      } as any,
+      } as never,
     });
     vi.mocked(updateManualAvailability).mockResolvedValue({
-      error: { code, message: "Update failed" } as any,
+      error: { code, message: "Update failed" } as never,
       ok: false,
     });
     const response = await PATCH(
@@ -633,24 +633,24 @@ describe("Availability Single Record Route (PATCH)", () => {
   });
   it("returns 403 when updateManualAvailability returns not_authorised", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "manual",
-      } as any,
+      } as never,
     });
     vi.mocked(updateManualAvailability).mockResolvedValue({
       error: {
         code: "not_authorised",
         message:
           "You do not have permission to manage this availability record.",
-      } as any,
+      } as never,
       ok: false,
     });
     const response = await PATCH(
@@ -674,7 +674,7 @@ describe("Availability Single Record Route (PATCH)", () => {
 describe("Availability Single Record Route (DELETE)", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as any);
+    vi.mocked(getSession).mockResolvedValue({ role: "viewer" } as never);
   });
   it("returns 401 when requireAccount throws", async () => {
     vi.mocked(requireAccount).mockRejectedValue(new Error("Not authenticated"));
@@ -721,7 +721,7 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 400 for malformed JSON without querying domain data", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await DELETE(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -748,7 +748,7 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 400 when organisationId is missing in body", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await DELETE(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -773,7 +773,7 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 400 when organisationId is not a valid UUID", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await DELETE(
       new Request(
         "http://localhost/api/availability/33333333-3333-4333-a333-333333333333",
@@ -800,7 +800,7 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 400 when recordId route parameter is not a valid UUID", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     const response = await DELETE(
       new Request("http://localhost/api/availability/not-a-valid-uuid", {
         body: JSON.stringify({
@@ -824,17 +824,17 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 403 when record is not manual", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "xero",
-      } as any,
+      } as never,
     });
     const response = await DELETE(
       new Request(
@@ -857,21 +857,21 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 204 on happy path DELETE, verifying tenant isolation", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "manual",
-      } as any,
+      } as never,
     });
     vi.mocked(archiveManualAvailability).mockResolvedValue({
       ok: true,
-      value: { id: "33333333-3333-4333-a333-333333333333" } as any,
+      value: { id: "33333333-3333-4333-a333-333333333333" } as never,
     });
     const response = await DELETE(
       new Request(
@@ -910,24 +910,24 @@ describe("Availability Single Record Route (DELETE)", () => {
   });
   it("returns 403 when archiveManualAvailability returns not_authorised", async () => {
     vi.mocked(requireAccount).mockResolvedValue("org_account_123");
-    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as any);
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "user_123" } as never);
     vi.mocked(getOrganisationById).mockResolvedValue({
       ok: true,
-      value: { id: "org-1" } as any,
+      value: { id: "org-1" } as never,
     });
     vi.mocked(getAvailabilityRecordById).mockResolvedValue({
       ok: true,
       value: {
         id: "33333333-3333-4333-a333-333333333333",
         sourceType: "manual",
-      } as any,
+      } as never,
     });
     vi.mocked(archiveManualAvailability).mockResolvedValue({
       error: {
         code: "not_authorised",
         message:
           "You do not have permission to manage this availability record.",
-      } as any,
+      } as never,
       ok: false,
     });
     const response = await DELETE(

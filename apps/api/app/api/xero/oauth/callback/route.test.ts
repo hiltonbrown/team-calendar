@@ -11,7 +11,7 @@ vi.mock("@repo/auth/helpers", () => ({
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const CREDENTIAL_PATTERN =
-  /access_token|refresh_token|client.secret|Authorization/;
+  /access_token|refresh_token|client.secret|Authorization/u;
 
 const mocks = vi.hoisted(() => ({
   cancelXeroOAuth: vi.fn(),

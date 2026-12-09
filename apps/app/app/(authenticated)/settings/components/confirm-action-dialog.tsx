@@ -68,7 +68,7 @@ export const ConfirmActionDialog = ({
               htmlFor={inputId}
             >
               Type{" "}
-              <span className="font-semibold text-foreground">
+              <span className="text-foreground font-semibold">
                 {requireTyping}
               </span>{" "}
               to confirm

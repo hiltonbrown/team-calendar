@@ -115,7 +115,7 @@ export function PersonProfileContent({
           <div className="flex items-start gap-4">
             <Avatar profile={profile} />
             <div className="min-w-0 flex-1">
-              <h2 className="font-semibold text-foreground text-headline-md tracking-tight">
+              <h2 className="text-foreground text-headline-md font-semibold tracking-tight">
                 {name}
               </h2>
               <p className="text-body-sm text-muted-foreground">
@@ -152,8 +152,8 @@ export function PersonProfileContent({
             />
           )}
 
-          <div className="rounded-2xl bg-muted p-5">
-            <h3 className="font-semibold text-title-sm">Core fields</h3>
+          <div className="bg-muted rounded-2xl p-5">
+            <h3 className="text-title-sm font-semibold">Core fields</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field
                 label="Company"
@@ -237,21 +237,21 @@ export function PersonProfileContent({
               Edit profile
             </Button>
             {editMessage ? (
-              <span className="self-center text-label-lg text-muted-foreground">
+              <span className="text-label-lg text-muted-foreground self-center">
                 {editMessage}
               </span>
             ) : null}
             {refreshMessage ? (
-              <span className="self-center text-label-lg text-muted-foreground">
+              <span className="text-label-lg text-muted-foreground self-center">
                 {refreshMessage}
               </span>
             ) : null}
           </div>
         </section>
 
-        <aside className="rounded-2xl bg-muted p-5">
-          <h3 className="font-semibold text-title-sm">Current status</h3>
-          <div className="mt-4 space-y-3 text-label-lg">
+        <aside className="bg-muted rounded-2xl p-5">
+          <h3 className="text-title-sm font-semibold">Current status</h3>
+          <div className="text-label-lg mt-4 space-y-3">
             <Field
               label="Status"
               locked={false}
@@ -296,11 +296,11 @@ export function PersonProfileContent({
         </aside>
       </div>
 
-      <section className="flex flex-col gap-4 rounded-2xl bg-muted p-5">
+      <section className="bg-muted flex flex-col gap-4 rounded-2xl p-5">
         <div className="flex flex-wrap gap-2">
           {tabs.map((item) => (
             <button
-              className={`rounded-xl px-3 py-2 font-medium text-label-lg ${
+              className={`text-label-lg rounded-xl px-3 py-2 font-medium ${
                 tab === item.value
                   ? "bg-primary text-primary-foreground"
                   : "bg-surface-container-high text-muted-foreground"
@@ -367,13 +367,13 @@ function Avatar({ profile }: { profile: PersonProfile }) {
     return (
       <span
         aria-hidden="true"
-        className="block size-20 rounded-full bg-center bg-cover"
+        className="block size-20 rounded-full bg-cover bg-center"
         style={{ backgroundImage: `url("${profile.header.avatarUrl}")` }}
       />
     );
   }
   return (
-    <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-primary-container font-semibold text-on-primary-container text-title-lg">
+    <span className="bg-primary-container text-on-primary-container text-title-lg flex size-20 shrink-0 items-center justify-center rounded-full font-semibold">
       {initials || "?"}
     </span>
   );
@@ -391,13 +391,13 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <div className="flex items-center gap-1.5 text-label-md text-muted-foreground uppercase tracking-wider">
+      <div className="text-label-md text-muted-foreground flex items-center gap-1.5 tracking-wider uppercase">
         {label}
         {locked ? (
           <LockIcon aria-label="Xero-owned field" className="size-3" />
         ) : null}
       </div>
-      <div className="mt-1 text-label-lg">{value}</div>
+      <div className="text-label-lg mt-1">{value}</div>
     </div>
   );
 }
@@ -410,7 +410,7 @@ function RecordList({
 }) {
   if (records.length === 0) {
     return (
-      <div className="rounded-2xl bg-surface-container-high p-6 text-label-lg text-muted-foreground">
+      <div className="bg-surface-container-high text-label-lg text-muted-foreground rounded-2xl p-6">
         {emptyLabel}
       </div>
     );
@@ -506,9 +506,9 @@ function BalancesPanel({
   };
   if (!(showXeroBalances || showManualEditor)) {
     return (
-      <div className="rounded-2xl bg-surface-container-high p-6 text-label-lg">
+      <div className="bg-surface-container-high text-label-lg rounded-2xl p-6">
         <p className="font-medium">This profile is not linked to Xero.</p>
-        <p className="mt-1 text-muted-foreground">
+        <p className="text-muted-foreground mt-1">
           {canEditManual
             ? "Review Xero matches to link this person before refreshing balances."
             : "Ask an administrator to review the Xero match before balances can be shown."}
@@ -589,27 +589,27 @@ function BalancesPanel({
         </p>
       ) : null}
       {showManualEditor && canEditManual ? (
-        <div className="grid gap-3 rounded-2xl bg-surface-container-high p-4 sm:grid-cols-[1fr_1fr_120px_120px_auto]">
-          <label className="flex flex-col gap-1 text-label-md">
+        <div className="bg-surface-container-high grid gap-3 rounded-2xl p-4 sm:grid-cols-[1fr_1fr_120px_120px_auto]">
+          <label className="text-label-md flex flex-col gap-1">
             Leave type reference
             <input
-              className="rounded-xl bg-background px-3 py-2 text-label-lg"
+              className="bg-background text-label-lg rounded-xl px-3 py-2"
               onChange={(event) => setLeaveTypeXeroId(event.target.value)}
               value={leaveTypeXeroId}
             />
           </label>
-          <label className="flex flex-col gap-1 text-label-md">
+          <label className="text-label-md flex flex-col gap-1">
             Leave type name
             <input
-              className="rounded-xl bg-background px-3 py-2 text-label-lg"
+              className="bg-background text-label-lg rounded-xl px-3 py-2"
               onChange={(event) => setLeaveTypeName(event.target.value)}
               value={leaveTypeName}
             />
           </label>
-          <label className="flex flex-col gap-1 text-label-md">
+          <label className="text-label-md flex flex-col gap-1">
             Balance
             <input
-              className="rounded-xl bg-background px-3 py-2 text-label-lg"
+              className="bg-background text-label-lg rounded-xl px-3 py-2"
               inputMode="decimal"
               onChange={(event) => setBalance(event.target.value)}
               type="number"
@@ -617,7 +617,7 @@ function BalancesPanel({
             />
           </label>
           <label
-            className="flex flex-col gap-1 text-label-md"
+            className="text-label-md flex flex-col gap-1"
             htmlFor="balance-unit"
           >
             Unit
@@ -628,7 +628,7 @@ function BalancesPanel({
               value={balanceUnit}
             >
               <SelectTrigger
-                className="rounded-xl bg-background text-label-lg"
+                className="bg-background text-label-lg rounded-xl"
                 id="balance-unit"
               >
                 <SelectValue />

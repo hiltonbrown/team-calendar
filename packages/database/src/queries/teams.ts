@@ -115,7 +115,7 @@ export async function setTeamCoverageMinimum(
   }
 }
 
-const dateKeySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const dateKeySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/u);
 
 const AwayCountInputSchema = z
   .object({

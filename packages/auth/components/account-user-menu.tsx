@@ -87,10 +87,10 @@ export const AccountUserMenu = ({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64 rounded-lg p-2">
-          <DropdownMenuLabel className="space-y-1 break-words px-2 py-2">
-            <span className="block text-foreground">{name}</span>
+          <DropdownMenuLabel className="space-y-1 px-2 py-2 break-words">
+            <span className="text-foreground block">{name}</span>
             {organization ? (
-              <span className="block font-normal text-muted-foreground text-xs">
+              <span className="text-muted-foreground block text-xs font-normal">
                 {organization.name}
               </span>
             ) : null}

@@ -53,7 +53,7 @@ const PersonProfilePage = async ({
     <>
       <Header page="People" />
       <div className="flex flex-1 flex-col p-6 pt-0">
-        <div className="mx-auto w-full max-w-[720px] rounded-2xl bg-background p-6">
+        <div className="bg-background mx-auto w-full max-w-[720px] rounded-2xl p-6">
           <PersonProfileContent {...viewModel} />
         </div>
       </div>

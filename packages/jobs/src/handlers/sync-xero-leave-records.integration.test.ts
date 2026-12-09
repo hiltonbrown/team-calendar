@@ -9,8 +9,8 @@ const beforeRunActiveCheck =
 const mockFetchLeaveForEmployeeForRegion = vi.fn();
 const mockFetchLeaveRecordsForRegion = vi.fn();
 const mockInngestSend = vi.fn(async () => ({ ids: ["event_1"] }));
-const ICAL_UID_SUFFIX_REGEX = /@ical.teamcalendar.online$/;
-const SHA256_HEX_REGEX = /^[a-f0-9]{64}$/;
+const ICAL_UID_SUFFIX_REGEX = /@ical.teamcalendar.online$/u;
+const SHA256_HEX_REGEX = /^[a-f0-9]{64}$/u;
 vi.mock("../client", () => ({
   inngest: {
     createFunction: vi.fn(() => ({ id: "sync-xero-leave-records" })),

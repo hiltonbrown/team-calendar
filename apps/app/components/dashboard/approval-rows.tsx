@@ -95,9 +95,9 @@ function ApprovalRowItem({
       : formatWorkingDays(row.durationWorkingDays),
   ].filter((part): part is string => Boolean(part));
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-surface-container-low px-4 py-3">
+    <li className="bg-surface-container-low flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg px-4 py-3">
       <div className="min-w-0 flex-1 space-y-1">
-        <p className="truncate font-medium text-on-surface text-title-sm">
+        <p className="text-on-surface text-title-sm truncate font-medium">
           {name}
         </p>
         <p className="text-body-sm text-on-surface-variant">

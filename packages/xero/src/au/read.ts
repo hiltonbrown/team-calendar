@@ -534,7 +534,7 @@ function resolveAccessToken(xeroConnection: XeroAccessContext):
   return { ok: true, token: xeroConnection.accessToken };
 }
 
-const UTC_SECONDS_SUFFIX = /\.\d{3}Z$/;
+const UTC_SECONDS_SUFFIX = /\.\d{3}Z$/u;
 
 function modificationHeaders(input: {
   mode?: "full" | "incremental";

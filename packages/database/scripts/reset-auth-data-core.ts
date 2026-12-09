@@ -72,10 +72,10 @@ export function parseResetOptions(args: readonly string[]): ResetOptions {
 }
 
 const identitySchema = z.object({
-  branch_id: z.string().regex(/^br-[a-zA-Z0-9-]+$/),
+  branch_id: z.string().regex(/^br-[a-zA-Z0-9-]+$/u),
   database: z.string().min(1),
-  endpoint_id: z.string().regex(/^ep-[a-zA-Z0-9-]+$/),
-  project_id: z.string().regex(/^[a-zA-Z0-9-]+$/),
+  endpoint_id: z.string().regex(/^ep-[a-zA-Z0-9-]+$/u),
+  project_id: z.string().regex(/^[a-zA-Z0-9-]+$/u),
   role: z.string().min(1),
 });
 const branchSchema = z.object({
@@ -297,7 +297,7 @@ async function rejectOutsideDependencies(
   }
 }
 
-const countPattern = /^\d+$/;
+const countPattern = /^\d+$/u;
 const safeCount = (value: string) =>
   z
     .number()

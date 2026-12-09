@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normaliseInboundLeaveRecord } from "./inbound-leave-normaliser";
 
-const ICAL_UID_SUFFIX_REGEX = /@ical\.teamcalendar\.online$/;
+const ICAL_UID_SUFFIX_REGEX = /@ical\.teamcalendar\.online$/u;
 
 describe("inbound leave normaliser", () => {
   it("derives canonical Xero availability record fields", () => {

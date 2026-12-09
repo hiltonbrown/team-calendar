@@ -7,10 +7,10 @@ describe("Help centre task gateway", () => {
   it("renders one task-led main landmark and one heading", () => {
     const html = renderToStaticMarkup(React.createElement(HelpCentrePage));
 
-    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(html.match(/<main\b/gu)).toHaveLength(1);
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
-    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain("AU Early Access");
   });
 

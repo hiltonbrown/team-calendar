@@ -3,7 +3,7 @@ import { z } from "zod";
 /** A real calendar date such as "2026-10-12". */
 const WeekParamSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .regex(/^\d{4}-\d{2}-\d{2}$/u)
   .refine((value) => {
     const date = new Date(`${value}T00:00:00.000Z`);
     return (

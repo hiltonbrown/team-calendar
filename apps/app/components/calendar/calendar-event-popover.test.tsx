@@ -2,8 +2,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CalendarEventPopover } from "./calendar-event-popover";
 
-const CORRELATION_COPY = /correlation/i;
-const HTTP_STATUS_COPY = /HTTP 500/i;
+const CORRELATION_COPY = /correlation/iu;
+const HTTP_STATUS_COPY = /HTTP 500/iu;
 
 describe("CalendarEventPopover", () => {
   afterEach(() => cleanup());

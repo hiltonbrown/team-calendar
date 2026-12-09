@@ -1,7 +1,7 @@
 // biome-ignore lint/suspicious/noControlCharactersInRegex: Reject control characters that browsers strip from redirect URLs.
-const unsafeCharacters = /[\u0000-\u0020\u007f\\]/;
+const unsafeCharacters = /[\u0000-\u0020\u007f\\]/u;
 // biome-ignore lint/suspicious/noControlCharactersInRegex: Encoded control characters must not bypass redirect validation.
-const unsafeDecodedCharacters = /[\u0000-\u001f\u007f\\]/;
+const unsafeDecodedCharacters = /[\u0000-\u001f\u007f\\]/u;
 
 function localPath(value: string | null | undefined): string | null {
   if (

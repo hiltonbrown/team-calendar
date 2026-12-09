@@ -49,8 +49,8 @@ globalThis.ResizeObserver = ResizeObserverMock;
 const { PeopleStep } = await import("./people-step");
 const { InviteStep } = await import("./invite-step");
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const IMPORTING = /Importing people from Xero/;
-const DID_NOT_FINISH = /did not finish/;
+const IMPORTING = /Importing people from Xero/u;
+const DID_NOT_FINISH = /did not finish/u;
 
 const baseProps = {
   actingPerson: { id: "p0", name: "Ava Lee" },

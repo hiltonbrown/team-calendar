@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const baseFlag = process.argv.indexOf("--base");
 const base = baseFlag >= 0 ? process.argv[baseFlag + 1] : undefined;
-if (!(base && /^[0-9a-f]{7,40}$/.test(base))) {
+if (!(base && /^[0-9a-f]{7,40}$/u.test(base))) {
   throw new Error("Usage: migration-check.ts --base <trusted-commit>");
 }
 const root = resolve(import.meta.dirname, "../..");

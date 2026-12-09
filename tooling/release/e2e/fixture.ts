@@ -72,7 +72,7 @@ export async function expectRoleDenied(page: Page, path: string) {
   const response = await page.goto(path);
   playwrightExpect(response?.status()).toBeLessThan(500);
   await playwrightExpect(
-    page.getByText(/not authorised|permission|not found/i).first()
+    page.getByText(/not authorised|permission|not found/iu).first()
   ).toBeVisible();
 }
 

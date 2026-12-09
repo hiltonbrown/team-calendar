@@ -13,9 +13,9 @@ export function SubscribeUrlPanel({
   url: string;
 }) {
   return (
-    <div className="rounded-2xl bg-primary-container p-4 text-on-primary-container">
-      <div className="font-semibold text-label-lg">Feed created</div>
-      <p className="mt-1 text-body-sm">
+    <div className="bg-primary-container text-on-primary-container rounded-2xl p-4">
+      <div className="text-label-lg font-semibold">Feed created</div>
+      <p className="text-body-sm mt-1">
         Copy this URL into your calendar app. You can return to the feed at any
         time to copy it again.
       </p>

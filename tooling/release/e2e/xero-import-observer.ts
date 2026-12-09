@@ -215,7 +215,7 @@ export function assertIndependentInitialImport(
 }
 const scheduledSchema = z.strictObject({
   accountId: z.string().min(1),
-  candidateSha: z.string().regex(/^[a-f0-9]{40}$/),
+  candidateSha: z.string().regex(/^[a-f0-9]{40}$/u),
   canonicalRemoteIds: z.array(z.string().min(1)),
   completedAt: z.iso.datetime(),
   dispatchedAt: z.iso.datetime(),

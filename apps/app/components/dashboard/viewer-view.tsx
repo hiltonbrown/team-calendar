@@ -23,7 +23,7 @@ export function ViewerView({ now, orgQueryValue }: ViewerViewProps) {
       <Card className="rounded-xl">
         <CardContent className="space-y-3 p-6">
           <h3 className="font-semibold">What you can do</h3>
-          <ul className="list-inside list-disc space-y-1 text-label-lg text-muted-foreground">
+          <ul className="text-label-lg text-muted-foreground list-inside list-disc space-y-1">
             <li>Ask an admin to create your person profile in People</li>
             <li>Or ask to be invited to a different organisation</li>
           </ul>

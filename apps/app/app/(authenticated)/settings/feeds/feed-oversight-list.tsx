@@ -46,7 +46,7 @@ export function FeedOversightList({
 }) {
   if (feeds.length === 0) {
     return (
-      <p className="rounded-lg bg-surface-container-low p-4 text-body-sm text-muted-foreground">
+      <p className="bg-surface-container-low text-body-sm text-muted-foreground rounded-lg p-4">
         {hasActiveFilters
           ? "No feeds match these filters. Clear or change them to see other feeds."
           : "No feeds yet. Create one, or ask people to create their own calendar feed from Calendar feeds."}
@@ -57,7 +57,7 @@ export function FeedOversightList({
     <div className="space-y-2">
       <div
         aria-hidden="true"
-        className="hidden gap-4 px-4 text-label-md text-muted-foreground lg:grid lg:grid-cols-[1.6fr_0.8fr_1fr_0.7fr_1.2fr]"
+        className="text-label-md text-muted-foreground hidden gap-4 px-4 lg:grid lg:grid-cols-[1.6fr_0.8fr_1fr_0.7fr_1.2fr]"
       >
         <span>Feed</span>
         <span>Type</span>
@@ -100,9 +100,9 @@ function OversightRow({
     createdBy = "Administrator";
   }
   return (
-    <li className="grid gap-2 rounded-lg bg-surface-container-low px-4 py-3 text-label-lg sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1fr_0.7fr_1.2fr] lg:items-center lg:gap-4">
+    <li className="bg-surface-container-low text-label-lg grid gap-2 rounded-lg px-4 py-3 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1fr_0.7fr_1.2fr] lg:items-center lg:gap-4">
       <Link
-        className="font-medium text-foreground underline-offset-4 hover:underline"
+        className="text-foreground font-medium underline-offset-4 hover:underline"
         href={withOrg(`/feeds/${feed.id}`, orgQueryValue)}
       >
         {feed.name}
@@ -168,7 +168,7 @@ function Cell({
 
 function FetchFlag({ flag }: { flag: "never" | "stale" }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm bg-warning-container px-2 py-0.5 text-label-md text-on-warning-container ring-1 ring-on-warning-container/30">
+    <span className="bg-warning-container text-label-md text-on-warning-container ring-on-warning-container/30 inline-flex items-center gap-1 rounded-sm px-2 py-0.5 ring-1">
       {flag === "never" ? (
         <CircleAlertIcon aria-hidden="true" className="size-3.5" />
       ) : (

@@ -180,11 +180,11 @@ function IdentityContent({ profile }: { profile: Profile }) {
       >
         This is you
       </StepHeading>
-      <dl className="divide-y divide-transparent rounded-lg bg-surface-container-low">
+      <dl className="bg-surface-container-low divide-y divide-transparent rounded-lg">
         {rows.map(([label, value]) => (
           <div className="flex justify-between gap-4 px-4 py-3" key={label}>
             <dt className="text-label-lg text-muted-foreground">{label}</dt>
-            <dd className="text-right font-medium text-body-sm">{value}</dd>
+            <dd className="text-body-sm text-right font-medium">{value}</dd>
           </div>
         ))}
       </dl>
@@ -218,7 +218,7 @@ function BalancesContent({ profile }: { profile: Profile }) {
         <ul className="space-y-2">
           {rows.map((row) => (
             <li
-              className="flex justify-between gap-4 rounded-lg bg-surface-container-low px-4 py-3 text-body-sm"
+              className="bg-surface-container-low text-body-sm flex justify-between gap-4 rounded-lg px-4 py-3"
               key={row.id}
             >
               <span>{row.name}</span>
@@ -227,7 +227,7 @@ function BalancesContent({ profile }: { profile: Profile }) {
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg bg-surface-container-low p-4 text-body-sm text-muted-foreground">
+        <p className="bg-surface-container-low text-body-sm text-muted-foreground rounded-lg p-4">
           {profile.balances.xeroLinked
             ? "Your leave balances will appear here after the next sync from Xero Payroll."
             : "Your leave balances will appear here once your organisation connects Xero Payroll."}

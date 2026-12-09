@@ -25,7 +25,7 @@ export function CalendarWeekView({
   return (
     <section
       aria-label="Calendar week view"
-      className="overflow-x-auto rounded-2xl bg-muted p-1"
+      className="bg-muted overflow-x-auto rounded-2xl p-1"
     >
       <div className="grid min-w-[56rem] grid-cols-7 gap-1">
         {data.days.map((day) => {
@@ -34,7 +34,7 @@ export function CalendarWeekView({
             <div
               aria-current={day.isToday ? "date" : undefined}
               className={cn(
-                "rounded-xl bg-background p-3 text-center",
+                "bg-background rounded-xl p-3 text-center",
                 day.isToday && "bg-primary text-primary-foreground"
               )}
               key={`header-${dateOnly}`}
@@ -42,13 +42,13 @@ export function CalendarWeekView({
               <h3 id={`week-day-${dateOnly}`}>
                 <span
                   aria-hidden="true"
-                  className="block font-medium text-label-md uppercase tracking-wide"
+                  className="text-label-md block font-medium tracking-wide uppercase"
                 >
                   {dayLabels[day.dayOfWeek]}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mt-1 block font-semibold text-body-lg tabular-nums"
+                  className="text-body-lg mt-1 block font-semibold tabular-nums"
                 >
                   {day.date.getUTCDate()}
                 </span>
@@ -63,7 +63,7 @@ export function CalendarWeekView({
         <div className="mt-1 grid min-w-[56rem] grid-cols-7 gap-1">
           {data.days.map((day) => (
             <div
-              className={`min-h-12 rounded-xl p-2 text-label-md ${statusToneClasses.holiday}`}
+              className={`text-label-md min-h-12 rounded-xl p-2 ${statusToneClasses.holiday}`}
               key={`holidays-${day.date.toISOString()}`}
             >
               {day.publicHolidays.length > 0 ? (
@@ -89,8 +89,8 @@ export function CalendarWeekView({
             <section
               aria-labelledby={`week-day-${dateOnly}`}
               className={cn(
-                "flex min-h-72 flex-col justify-between rounded-xl bg-background p-2",
-                day.isToday && "ring-2 ring-primary/30"
+                "bg-background flex min-h-72 flex-col justify-between rounded-xl p-2",
+                day.isToday && "ring-primary/30 ring-2"
               )}
               key={dateOnly}
             >

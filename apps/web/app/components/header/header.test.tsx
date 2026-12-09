@@ -39,7 +39,7 @@ describe("Marketing header", () => {
       const headerIndex = html.indexOf('<header class="marketing-site-header"');
 
       expect(skipIndex).toBeGreaterThan(-1);
-      expect(html.match(/Skip to main content/g)).toHaveLength(1);
+      expect(html.match(/Skip to main content/gu)).toHaveLength(1);
       expect(skipIndex).toBeLessThan(headerIndex);
     }
   );
@@ -49,13 +49,13 @@ describe("Marketing header", () => {
 
     const html = renderToStaticMarkup(React.createElement(Header));
 
-    expect(html.match(/href="\/"/g)).toHaveLength(4);
-    expect(html.match(/href="\/features"/g)).toHaveLength(3);
+    expect(html.match(/href="\/"/gu)).toHaveLength(4);
+    expect(html.match(/href="\/features"/gu)).toHaveLength(3);
     expect(html).not.toContain('href="/integrations"');
-    expect(html.match(/href="\/pricing"/g)).toHaveLength(3);
+    expect(html.match(/href="\/pricing"/gu)).toHaveLength(3);
     expect(html).not.toContain('href="/about"');
     expect(html).not.toContain('href="/blog"');
     expect(html).not.toContain('href="/help-centre"');
-    expect(html.match(/aria-current="page"/g)).toHaveLength(3);
+    expect(html.match(/aria-current="page"/gu)).toHaveLength(3);
   });
 });

@@ -145,7 +145,7 @@ async function checkCompetingRun(
   if (!competingRun) {
     return null;
   }
-  const label = runType.replace(/_/g, " ");
+  const label = runType.replace(/_/gu, " ");
   const cancelled = await client.syncRun.create({
     data: {
       ...scoped(context),

@@ -97,13 +97,19 @@ describe("alternative contact service", () => {
     mocks.alternativeContactFindFirst.mockResolvedValue(null);
     mocks.alternativeContactFindMany.mockResolvedValue([]);
     mocks.alternativeContactCreate.mockImplementation(
-      async ({ data }: { data: any }) => ({
+      async ({ data }: { data: Record<string, unknown> }) => ({
         ...data,
         id: "40000000-0000-4000-8000-000000000001",
       })
     );
     mocks.alternativeContactUpdate.mockImplementation(
-      async ({ data, where }: { data: any; where: any }) => ({
+      async ({
+        data,
+        where,
+      }: {
+        data: Record<string, unknown>;
+        where: { id: string };
+      }) => ({
         display_order: 0,
         email: "contact@example.com",
         id: where.id,

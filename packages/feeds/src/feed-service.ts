@@ -1343,11 +1343,19 @@ async function makeUniqueSlug(
 }
 
 function slugify(value: string): string {
-  const slug = value
+  const raw = value
     .toLowerCase()
     .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^a-z0-9]+/gu, "-");
+  let start = 0;
+  let end = raw.length;
+  while (start < end && raw[start] === "-") {
+    start += 1;
+  }
+  while (end > start && raw[end - 1] === "-") {
+    end -= 1;
+  }
+  const slug = raw.slice(start, end);
   return slug.length > 0 ? slug : "feed";
 }
 
@@ -1401,7 +1409,7 @@ function feedNotFound(): Result<never, FeedServiceError> {
   };
 }
 
-const TRAILING_SLASH_PATTERN = /\/$/;
+const TRAILING_SLASH_PATTERN = /\/$/u;
 
 function activeSubscribeUrl(tokens: TokenRow[]): string | null {
   const token = tokens.find((candidate) => candidate.status === "active");

@@ -48,7 +48,7 @@ vi.mock("./_actions", () => ({
 
 const organisationId = "00000000-0000-4000-8000-000000000001";
 const recordId = "00000000-0000-4000-8000-000000000099";
-const APPROVAL_ROW_NAME = /Ari Report.*Annual Leave/i;
+const APPROVAL_ROW_NAME = /Ari Report.*Annual Leave/iu;
 
 describe("LeaveApprovalsClient", () => {
   beforeEach(() => {
@@ -304,4 +304,4 @@ function renderClient() {
   );
 }
 
-const COMPANY_SYNC_QUEUED_PATTERN = /Company A: Sync queued/;
+const COMPANY_SYNC_QUEUED_PATTERN = /Company A: Sync queued/u;

@@ -20,9 +20,9 @@ export interface PreflightResult {
   ok: true;
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const POSITIVE_VERSION_REGEX = /^[1-9]\d*$/;
-const BASE64_REGEX = /^[a-zA-Z0-9+/]*={0,2}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
+const POSITIVE_VERSION_REGEX = /^[1-9]\d*$/u;
+const BASE64_REGEX = /^[a-zA-Z0-9+/]*={0,2}$/u;
 const validKeyVersion = z
   .string()
   .regex(POSITIVE_VERSION_REGEX)

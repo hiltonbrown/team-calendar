@@ -4,7 +4,7 @@ import {
   type ReferenceHolidayFile,
 } from "./reference-holidays";
 
-const INVALID_AU = /Invalid public holiday data in au\.json/;
+const INVALID_AU = /Invalid public holiday data in au\.json/u;
 
 // Synthetic entries only: the bundled data files are deliberately untested.
 function entry(overrides: Record<string, unknown> = {}) {

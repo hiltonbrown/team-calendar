@@ -17,9 +17,9 @@ import {
   SyntaxKind,
 } from "typescript-compiler-api";
 
-const SOURCE_EXTENSION = /\.[cm]?[jt]sx?$/;
+const SOURCE_EXTENSION = /\.[cm]?[jt]sx?$/u;
 const PROVIDER_MODULE =
-  /(?:^|\/)(?:@clerk\/|@better-auth\/|better-auth(?:\/|$))/;
+  /(?:^|\/)(?:@clerk\/|@better-auth\/|better-auth(?:\/|$))/u;
 const EXCLUDED_DIRECTORIES = new Set([
   "generated",
   "node_modules",

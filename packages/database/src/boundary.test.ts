@@ -8,18 +8,18 @@ vi.mock("server-only", () => ({}));
 const packageJsonPath = resolve(import.meta.dirname, "../package.json");
 const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
 const repoRoot = resolve(import.meta.dirname, "../../..");
-const SRC_PATH_REGEX = /^\.\/src(\/.*)?$/;
-const LEGACY_CLIENT_IMPORT_REGEX = /from ["'](?:\.\.?\/)+client["']/;
-const TS_FILE_REGEX = /\.(ts|tsx)$/;
-const TENANT_READS_CALL = /\bwithTenantReads\s*(?:<[^;]*?>\s*)?\(/;
+const SRC_PATH_REGEX = /^\.\/src(\/.*)?$/u;
+const LEGACY_CLIENT_IMPORT_REGEX = /from ["'](?:\.\.?\/)+client["']/u;
+const TS_FILE_REGEX = /\.(ts|tsx)$/u;
+const TENANT_READS_CALL = /\bwithTenantReads\s*(?:<[^;]*?>\s*)?\(/u;
 const EXPANSION_BRIDGE_PATTERN =
-  /\b(?:db|client|tx)\?\s*:\s*TenantDb\b|\binTenant\b/;
+  /\b(?:db|client|tx)\?\s*:\s*TenantDb\b|\binTenant\b/u;
 const PER_QUERY_PATTERN =
-  /\b(?:tenantDatabase|tenantTransaction|TenantDatabase)\b/;
-const PRIVATE_REFERENCE_PATTERN = /\breferenceDatabase\b/;
-const TENANT_ROOT_PATTERN = /\bwithTenant(?:Db|Result)\s*(?:<[^;]*?>\s*)?\(/;
+  /\b(?:tenantDatabase|tenantTransaction|TenantDatabase)\b/u;
+const PRIVATE_REFERENCE_PATTERN = /\breferenceDatabase\b/u;
+const TENANT_ROOT_PATTERN = /\bwithTenant(?:Db|Result)\s*(?:<[^;]*?>\s*)?\(/u;
 const TENANT_ENTRY_POINT_PATTERN =
-  /^(?:apps\/[^/]+\/app\/(?:.*\/)?(?:_actions\.ts|actions\.ts|route\.ts|page\.tsx|layout\.tsx|[^/]*-data\.ts|form-data\.ts|dashboard-body\.tsx)|apps\/[^/]+\/app\/actions\/|apps\/[^/]+\/lib\/server\/|apps\/api\/lib\/|packages\/jobs\/src\/handlers\/)/;
+  /^(?:apps\/[^/]+\/app\/(?:.*\/)?(?:_actions\.ts|actions\.ts|route\.ts|page\.tsx|layout\.tsx|[^/]*-data\.ts|form-data\.ts|dashboard-body\.tsx)|apps\/[^/]+\/app\/actions\/|apps\/[^/]+\/lib\/server\/|apps\/api\/lib\/|packages\/jobs\/src\/handlers\/)/u;
 const FORBIDDEN_IMPORT_PATTERN = new RegExp(
   ["@repo", "database", "src", ""].join("/")
 );

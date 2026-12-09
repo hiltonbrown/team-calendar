@@ -44,7 +44,7 @@ export const XeroSyncFailedState = ({
     >
       <div className="flex items-center gap-2">
         <Badge
-          className="gap-1 border-transparent bg-destructive text-destructive-foreground shadow-none hover:bg-destructive/90"
+          className="bg-destructive text-destructive-foreground hover:bg-destructive/90 gap-1 border-transparent shadow-none"
           variant="destructive"
         >
           <AlertTriangleIcon className="size-3" />

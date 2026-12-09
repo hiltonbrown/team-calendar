@@ -109,7 +109,7 @@ export const AuditLogClient = ({
         <CardContent className="p-4">
           <form className="grid items-end gap-4 md:grid-cols-5" method="get">
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-date-from"
             >
               <span className="text-muted-foreground">From</span>
@@ -120,7 +120,7 @@ export const AuditLogClient = ({
                 type="date"
               />
             </label>
-            <label className="grid gap-1 text-label-lg" htmlFor="audit-date-to">
+            <label className="text-label-lg grid gap-1" htmlFor="audit-date-to">
               <span className="text-muted-foreground">To</span>
               <Input
                 defaultValue={filters.dateTo}
@@ -130,7 +130,7 @@ export const AuditLogClient = ({
               />
             </label>
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-action-prefix"
             >
               <span className="text-muted-foreground">Action prefix</span>
@@ -142,7 +142,7 @@ export const AuditLogClient = ({
               />
             </label>
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-entity-id"
             >
               <span className="text-muted-foreground">Entity ID</span>
@@ -166,14 +166,14 @@ export const AuditLogClient = ({
         </CardHeader>
         <CardContent className="space-y-4">
           {events.map((event) => (
-            <details className="rounded-xl bg-muted/30 p-4" key={event.id}>
+            <details className="bg-muted/30 rounded-xl p-4" key={event.id}>
               <summary className="cursor-pointer list-none">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span
                         className={cn(
-                          "rounded px-1.5 py-0.5 font-medium text-xs",
+                          "rounded px-1.5 py-0.5 text-xs font-medium",
                           event.source === "auth"
                             ? "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300"
                             : "bg-muted text-muted-foreground"
@@ -181,7 +181,7 @@ export const AuditLogClient = ({
                       >
                         {event.source === "auth" ? "Auth" : "Payroll"}
                       </span>
-                      <p className="font-medium text-body-sm">{event.action}</p>
+                      <p className="text-body-sm font-medium">{event.action}</p>
                     </div>
                     <p className="text-label-md text-muted-foreground">
                       {event.entityType} · {event.entityId} ·{" "}
@@ -193,16 +193,16 @@ export const AuditLogClient = ({
                   </div>
                 </div>
               </summary>
-              <div className="mt-4 space-y-3 text-label-lg">
-                <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+              <div className="text-label-lg mt-4 space-y-3">
+                <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                   {JSON.stringify(event.metadata, null, 2)}
                 </pre>
                 {details[event.id] ? (
                   <div className="grid gap-3 md:grid-cols-2">
-                    <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+                    <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                       {JSON.stringify(details[event.id].beforeValue, null, 2)}
                     </pre>
-                    <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+                    <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                       {JSON.stringify(details[event.id].afterValue, null, 2)}
                     </pre>
                   </div>

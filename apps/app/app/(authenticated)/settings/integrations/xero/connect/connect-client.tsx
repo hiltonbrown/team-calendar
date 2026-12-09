@@ -106,7 +106,7 @@ export function XeroConnectClient({
             const id = `xero-tenant-${tenant.tenantId}`;
             return (
               <div
-                className="rounded-xl border border-border p-4"
+                className="border-border rounded-xl border p-4"
                 key={tenant.tenantId}
               >
                 <div className="flex items-center gap-3">
@@ -137,13 +137,13 @@ export function XeroConnectClient({
                   </Badge>
                 </div>
                 {tenant.isCurrentConsent ? (
-                  <p className="mt-2 text-body-sm text-muted-foreground">
+                  <p className="text-body-sm text-muted-foreground mt-2">
                     Authorised just now
                   </p>
                 ) : null}
                 {unavailable ? (
                   <p
-                    className="mt-2 text-body-sm text-muted-foreground"
+                    className="text-body-sm text-muted-foreground mt-2"
                     id={`${id}-help`}
                   >
                     {UNAVAILABLE_COPY}

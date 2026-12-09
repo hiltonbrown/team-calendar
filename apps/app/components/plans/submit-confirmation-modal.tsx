@@ -119,7 +119,7 @@ export function SubmitConfirmationModal({
 
   const content = (
     <div className="space-y-5">
-      <div className="rounded-2xl bg-muted p-4 text-label-lg">
+      <div className="bg-muted text-label-lg rounded-2xl p-4">
         <dl className="grid gap-3">
           <SummaryRow label="Leave type">
             {recordTypeLabels[record.recordType] ??
@@ -210,7 +210,7 @@ function SummaryRow({
 }) {
   return (
     <div className="grid gap-1">
-      <dt className="font-medium text-label-md text-muted-foreground uppercase tracking-wider">
+      <dt className="text-label-md text-muted-foreground font-medium tracking-wider uppercase">
         {label}
       </dt>
       <dd className="text-foreground">{children}</dd>

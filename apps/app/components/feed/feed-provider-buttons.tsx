@@ -117,7 +117,7 @@ export function FeedProviderButtons({
       <p className="text-label-md text-muted-foreground">
         Using the Outlook desktop app?{" "}
         <a
-          className="font-medium text-foreground underline underline-offset-4 hover:decoration-2"
+          className="text-foreground font-medium underline underline-offset-4 hover:decoration-2"
           href={links.outlookDesktop.href}
           onClick={() => {
             handleClick({ name: "Outlook" }, links.outlookDesktop);
@@ -131,8 +131,8 @@ export function FeedProviderButtons({
           aria-live={message.tone === "error" ? "assertive" : "polite"}
           className={
             message.tone === "error"
-              ? "rounded-sm bg-error-container px-3 py-2 text-body-sm text-on-error-container"
-              : "rounded-sm bg-surface-container px-3 py-2 text-body-sm"
+              ? "bg-error-container text-body-sm text-on-error-container rounded-sm px-3 py-2"
+              : "bg-surface-container text-body-sm rounded-sm px-3 py-2"
           }
           role={message.tone === "error" ? "alert" : "status"}
         >

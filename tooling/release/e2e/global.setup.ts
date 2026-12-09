@@ -38,7 +38,7 @@ for (const role of roles) {
       password: rolePassword(role),
     });
     await page.goto("/");
-    await expect(page).not.toHaveURL(/sign-in/);
+    await expect(page).not.toHaveURL(/sign-in/u);
     await page.context().storageState({ path: environment.authFiles[role] });
   });
 }

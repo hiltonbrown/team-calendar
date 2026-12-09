@@ -9,7 +9,7 @@ import {
   hashToken,
 } from "../../../lib/rate-limit/feed-rate-limit";
 
-const weakEtagPrefixPattern = /^W\//;
+const weakEtagPrefixPattern = /^W\//u;
 
 function etagMatches(
   ifNoneMatchHeader: string,

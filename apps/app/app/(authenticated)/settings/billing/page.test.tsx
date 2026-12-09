@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const recoveryMessagePattern = /Billing changes are still being reconciled/;
+const recoveryMessagePattern = /Billing changes are still being reconciled/u;
 
 const mocks = vi.hoisted(() => ({
   auditCreate: vi.fn(),

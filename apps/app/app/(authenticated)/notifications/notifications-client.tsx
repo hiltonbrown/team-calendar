@@ -273,20 +273,20 @@ export function NotificationsClient({
           {focusAnnouncement}
         </p>
       ) : null}
-      <section className="flex flex-col justify-between gap-4 rounded-2xl bg-muted p-6 lg:flex-row lg:items-end">
+      <section className="bg-muted flex flex-col justify-between gap-4 rounded-2xl p-6 lg:flex-row lg:items-end">
         <div>
-          <p className="font-medium text-label-md text-muted-foreground uppercase tracking-wider">
+          <p className="text-label-md text-muted-foreground font-medium tracking-wider uppercase">
             Inbox
           </p>
-          <h1 className="mt-1 font-semibold text-foreground text-headline-md">
+          <h1 className="text-foreground text-headline-md mt-1 font-semibold">
             {filters.tab === "feed"
               ? "Notifications"
               : "Notification preferences"}
           </h1>
-          <p className="mt-2 text-body-sm text-muted-foreground">{subtitle}</p>
+          <p className="text-body-sm text-muted-foreground mt-2">{subtitle}</p>
           {status === "connecting" ? (
             <p
-              className="mt-2 text-label-md text-muted-foreground"
+              className="text-label-md text-muted-foreground mt-2"
               role="status"
             >
               Connecting to live notifications…
@@ -294,7 +294,7 @@ export function NotificationsClient({
           ) : null}
           {status === "closed" ? (
             <p
-              className="mt-2 text-label-md text-muted-foreground"
+              className="text-label-md text-muted-foreground mt-2"
               role="status"
             >
               Live notifications are unavailable. Updates may be delayed.
@@ -319,7 +319,7 @@ export function NotificationsClient({
 
       {filters.tab === "feed" ? (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted p-4">
+          <div className="bg-muted flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
             <fieldset className="flex flex-wrap gap-2">
               <legend className="sr-only">Notification filters</legend>
               <Button
@@ -359,8 +359,8 @@ export function NotificationsClient({
             </Button>
           </div>
 
-          <details className="rounded-2xl bg-muted px-4 py-3">
-            <summary className="cursor-pointer font-medium text-label-lg focus-visible:outline-[3px] focus-visible:outline-ring">
+          <details className="bg-muted rounded-2xl px-4 py-3">
+            <summary className="text-label-lg focus-visible:outline-ring cursor-pointer font-medium focus-visible:outline-[3px]">
               Filter by event type
             </summary>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -403,21 +403,21 @@ export function NotificationsClient({
                     <NotificationIcon iconKey={item.iconKey} />
                     <button
                       aria-label={`${item.title}${item.actionUrl ? ", open notification" : ""}`}
-                      className="min-w-0 flex-1 rounded-xl text-left focus-visible:outline-[3px] focus-visible:outline-ring"
+                      className="focus-visible:outline-ring min-w-0 flex-1 rounded-xl text-left focus-visible:outline-[3px]"
                       onClick={() => markOne(item, true)}
                       type="button"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-semibold text-body-sm">
+                        <p className="text-body-sm font-semibold">
                           {item.title}
                         </p>
                         {item.isUnread ? <Badge>Unread</Badge> : null}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-body-sm text-muted-foreground">
+                      <p className="text-body-sm text-muted-foreground mt-1 line-clamp-2">
                         {item.body}
                       </p>
                       <p
-                        className="mt-2 text-label-md text-muted-foreground"
+                        className="text-label-md text-muted-foreground mt-2"
                         title={formatFullDate(item.createdAt)}
                       >
                         {item.organisationName} · {relativeTime(item.createdAt)}
@@ -450,7 +450,7 @@ export function NotificationsClient({
         <div className="space-y-6">
           {groupedTypes.map((group) => (
             <section className="space-y-3" key={group.category}>
-              <h2 className="font-semibold text-title-md">
+              <h2 className="text-title-md font-semibold">
                 {categoryLabel(group.category)}
               </h2>
               {group.items.map((type) => {
@@ -464,8 +464,8 @@ export function NotificationsClient({
                 const emailIsLast = row.emailEnabled && !row.inAppEnabled;
                 return (
                   <div
-                    className={`flex flex-col gap-4 rounded-2xl bg-muted p-4 lg:flex-row lg:items-center lg:justify-between ${
-                      filters.focus === row.type ? "ring-2 ring-primary" : ""
+                    className={`bg-muted flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between ${
+                      filters.focus === row.type ? "ring-primary ring-2" : ""
                     }`}
                     key={row.type}
                     ref={(node) => setFocusRef(row.type, node)}
@@ -473,7 +473,7 @@ export function NotificationsClient({
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-semibold text-body-sm">
+                        <p className="text-body-sm font-semibold">
                           {row.label}
                         </p>
                         {row.isDefault ? (
@@ -482,7 +482,7 @@ export function NotificationsClient({
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 text-body-sm text-muted-foreground">
+                      <p className="text-body-sm text-muted-foreground mt-1">
                         {row.description}
                       </p>
                     </div>
@@ -725,7 +725,7 @@ function Toggle({
       </div>
       {disabled ? (
         <p
-          className="mt-1 max-w-52 text-label-md text-muted-foreground"
+          className="text-label-md text-muted-foreground mt-1 max-w-52"
           id={descriptionId}
         >
           {disabledReason}
@@ -766,7 +766,7 @@ function PreferenceReceipt({
 function NotificationIcon({ iconKey }: { iconKey: string }) {
   const Icon = iconComponent(iconKey);
   return (
-    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-background text-primary">
+    <span className="bg-background text-primary inline-flex size-9 shrink-0 items-center justify-center rounded-xl">
       <Icon className="size-4" />
     </span>
   );

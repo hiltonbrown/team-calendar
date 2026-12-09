@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { toResolvedXeroConnection } from "../../../packages/xero/src/adapter/resolved-tenant.js";
 
-const dateOnly = /^\d{4}-\d{2}-\d{2}$/;
-const jsonDate = /^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/;
+const dateOnly = /^\d{4}-\d{2}-\d{2}$/u;
+const jsonDate = /^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/u;
 export function rawProviderDate(value: string) {
   if (dateOnly.test(value)) {
     return value;

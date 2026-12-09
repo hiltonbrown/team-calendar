@@ -107,7 +107,7 @@ vi.mock("./steps/calendar-step", () => ({
 
 const Page = (await import("./page")).default;
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const STARTS_WITH_ZERO = /^0/;
+const STARTS_WITH_ZERO = /^0/u;
 
 function profile(rows: unknown[] = [], xeroLinked = true) {
   return {

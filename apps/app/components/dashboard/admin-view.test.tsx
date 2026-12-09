@@ -7,7 +7,7 @@ import {
   sectionHeadings,
 } from "./dashboard-view-fixtures";
 
-const XERO_EXCEPTION = /connect xero|xero sync|sync health|not connected/i;
+const XERO_EXCEPTION = /connect xero|xero sync|sync health|not connected/iu;
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 

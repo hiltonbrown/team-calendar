@@ -418,7 +418,8 @@ describe("projectFeedEvents", () => {
     expect(holidays[0]).toMatchObject({
       allDay: true,
       endsAt: new Date("2026-06-24T00:00:00.000Z"),
-      publishedUid: `${"40000000-0000-4000-8000-000000000001"}-au-qld-2026-06-23-eve@ical.teamcalendar.online`,
+      publishedUid:
+        "40000000-0000-4000-8000-000000000001-au-qld-2026-06-23-eve@ical.teamcalendar.online",
       startsAt: new Date("2026-06-23T00:00:00.000Z"),
       summary: "Public holiday from 18:00: Eve",
     });
@@ -1083,7 +1084,8 @@ describe("projectFeedEvents", () => {
         location: null,
         publishedAt: new Date(`${PUBLIC_HOLIDAY_DATA_VERSION}T00:00:00.000Z`),
         publishedSequence: 0,
-        publishedUid: `${"40000000-0000-4000-8000-000000000001"}-au-qld-2026-05-04-labour-day@ical.teamcalendar.online`,
+        publishedUid:
+          "40000000-0000-4000-8000-000000000001-au-qld-2026-05-04-labour-day@ical.teamcalendar.online",
         recordType: "public_holiday",
         sourceRecordId: "au-qld-2026-05-04-labour-day",
         startsAt: new Date("2026-05-04T00:00:00.000Z"),

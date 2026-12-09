@@ -63,7 +63,7 @@ const AppLayout = async ({ children }: AppLayoutProperties) => {
   return (
     <NotificationsProvider enabled={accountId !== null} key={accountId}>
       <a
-        className="fixed top-3 left-3 z-50 -translate-y-24 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground transition-transform focus:translate-y-0"
+        className="bg-primary text-primary-foreground fixed top-3 left-3 z-50 -translate-y-24 rounded-xl px-4 py-2 font-medium transition-transform focus:translate-y-0"
         href="#main-content"
       >
         Skip to main content
@@ -79,7 +79,7 @@ const AppLayout = async ({ children }: AppLayoutProperties) => {
             {betaFeature && (
               <aside
                 aria-label="Beta feature notification"
-                className="m-4 rounded-full bg-accent-container p-1.5 text-center text-label-lg text-on-accent-container"
+                className="bg-accent-container text-label-lg text-on-accent-container m-4 rounded-full p-1.5 text-center"
                 role="status"
               >
                 Beta feature now available

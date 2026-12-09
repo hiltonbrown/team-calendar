@@ -89,7 +89,7 @@ export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
                   </svg>
                 </div>
                 {sidebar.open ? (
-                  <span className="font-semibold text-title-md">
+                  <span className="text-title-md font-semibold">
                     {brandNameDisplay}
                   </span>
                 ) : null}
@@ -121,7 +121,7 @@ export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
                               className="h-4 w-4 shrink-0"
                               strokeWidth={1.75}
                             />
-                            <span className="font-medium text-label-lg">
+                            <span className="text-label-lg font-medium">
                               {item.title}
                             </span>
                           </Link>
@@ -148,7 +148,7 @@ export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
                     className="h-4 w-4 shrink-0"
                     strokeWidth={1.75}
                   />
-                  <span className="font-medium text-label-lg">
+                  <span className="text-label-lg font-medium">
                     {settingsNavItem.title}
                   </span>
                 </Link>

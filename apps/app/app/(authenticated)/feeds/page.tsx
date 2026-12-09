@@ -121,7 +121,7 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
       <Notice icon={<PauseIcon />} key="paused">
         {ownPausedFeed.name} is paused and not updating.{" "}
         <Link
-          className="font-medium text-foreground underline underline-offset-4 hover:decoration-2"
+          className="text-foreground font-medium underline underline-offset-4 hover:decoration-2"
           href={withOrg(`/feeds/${ownPausedFeed.id}`, orgQueryValue)}
         >
           Open feed
@@ -139,19 +139,19 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
     <>
       <Header organisationId={organisationId} page="Feeds" />
       <div className="flex flex-1 flex-col gap-8 p-6 pt-0">
-        <section className="flex flex-col justify-between gap-3 rounded-xl bg-surface-container-low p-6 sm:flex-row sm:items-end">
+        <section className="bg-surface-container-low flex flex-col justify-between gap-3 rounded-xl p-6 sm:flex-row sm:items-end">
           <div>
-            <h1 className="font-semibold text-foreground text-headline-md">
+            <h1 className="text-foreground text-headline-md font-semibold">
               Calendar feeds
             </h1>
-            <p className="mt-2 max-w-2xl text-body-sm text-muted-foreground">
+            <p className="text-body-sm text-muted-foreground mt-2 max-w-2xl">
               Add Team Calendar to the calendar app you already use. Feeds
               update automatically.
             </p>
           </div>
           {isAdmin ? (
             <Link
-              className="font-medium text-foreground text-label-lg underline underline-offset-4 hover:decoration-2"
+              className="text-foreground text-label-lg font-medium underline underline-offset-4 hover:decoration-2"
               href={withOrg("/settings/feeds", orgQueryValue)}
             >
               Manage all feeds
@@ -183,7 +183,7 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
 
 function Notice({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 text-body-sm text-muted-foreground [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0">
+    <p className="text-body-sm text-muted-foreground flex items-start gap-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0">
       {icon}
       <span>{children}</span>
     </p>

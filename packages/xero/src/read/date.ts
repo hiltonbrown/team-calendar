@@ -1,4 +1,4 @@
-const XERO_DOT_NET_DATE_REGEX = /^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/;
+const XERO_DOT_NET_DATE_REGEX = /^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/u;
 
 export function normaliseXeroDateOnly(
   value: string | null | undefined

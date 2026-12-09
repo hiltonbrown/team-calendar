@@ -69,10 +69,10 @@ function MyRequestItem({
   ].filter((part): part is string => Boolean(part));
   const action = requestAction(record);
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-surface-container-low px-4 py-3">
+    <li className="bg-surface-container-low flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg px-4 py-3">
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-on-surface text-title-sm">
+          <span className="text-on-surface text-title-sm font-medium">
             {label}
           </span>
           <StatusChip status={record.approvalStatus} />

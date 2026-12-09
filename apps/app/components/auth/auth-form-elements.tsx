@@ -26,7 +26,7 @@ export function AuthFrame({
   return (
     <section aria-label={title} className="space-y-6">
       <header className="space-y-2 text-center">
-        <h1 className="text-balance font-semibold text-foreground text-headline-md">
+        <h1 className="text-foreground text-headline-md font-semibold text-balance">
           {title}
         </h1>
         <p className="text-body-md text-muted-foreground">{description}</p>
@@ -54,7 +54,7 @@ export function FormProblem({
   }
   return (
     <div
-      className="space-y-2 rounded-xl bg-error-container p-3 text-body-sm text-on-error-container outline-hidden focus-visible:outline-3 focus-visible:outline-destructive focus-visible:outline-offset-2"
+      className="bg-error-container text-body-sm text-on-error-container focus-visible:outline-destructive space-y-2 rounded-xl p-3 outline-hidden focus-visible:outline-3 focus-visible:outline-offset-2"
       ref={summary}
       role="alert"
       tabIndex={-1}
@@ -186,7 +186,7 @@ export function SubmitButton({
 export function AuthStatus({ children }: { children: ReactNode }) {
   return (
     <div
-      className="space-y-2 rounded-2xl bg-surface-container p-4 text-body-md text-foreground"
+      className="bg-surface-container text-body-md text-foreground space-y-2 rounded-2xl p-4"
       role="status"
     >
       {children}
@@ -203,7 +203,7 @@ export function AuthLink({
 }) {
   return (
     <Link
-      className="text-primary underline underline-offset-4 outline-hidden hover:decoration-2 focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
+      className="text-primary focus-visible:outline-ring underline underline-offset-4 outline-hidden hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-2"
       href={href}
     >
       {children}

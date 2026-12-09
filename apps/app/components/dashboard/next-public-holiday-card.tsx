@@ -36,7 +36,7 @@ export function NextPublicHolidayCard({
     >
       {state.data.next ? (
         <div className="space-y-2">
-          <p className="font-semibold text-body-lg">{state.data.next.name}</p>
+          <p className="text-body-lg font-semibold">{state.data.next.name}</p>
           <p className="text-body-sm text-muted-foreground">
             {formatDate(state.data.next.holidayDate)}
             {state.data.next.startsAt

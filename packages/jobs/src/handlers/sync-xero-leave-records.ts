@@ -98,8 +98,8 @@ type JsonValue =
 const BATCH_SIZE = 50;
 const LEAVE_PAGE_SIZE = 20;
 const PROBE_PAGE_SIZE = 21;
-const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-const UUID_REGEX = /^[0-9a-fA-F-]{36}$/;
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/u;
+const UUID_REGEX = /^[0-9a-fA-F-]{36}$/u;
 const FailedRecordTypeSchema = z.enum([
   "people",
   "leave_records",

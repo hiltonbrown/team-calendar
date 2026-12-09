@@ -95,7 +95,7 @@ type ScopedXeroConnection = Extract<
     ok: true;
   }
 >["value"];
-const UUID_REGEX = /^[0-9a-fA-F-]{36}$/;
+const UUID_REGEX = /^[0-9a-fA-F-]{36}$/u;
 const BALANCE_PAGE_SIZE = 40;
 const PROBE_PAGE_SIZE = BALANCE_PAGE_SIZE + 1;
 const BALANCE_BATCH_SIZE = 50;

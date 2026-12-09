@@ -13,7 +13,7 @@ const KEEP_ALIVE_INTERVAL_MS = 25_000;
 const MAX_CONSECUTIVE_POLL_FAILURES = 3;
 const SESSION_REVALIDATE_INTERVAL_MS = 30_000;
 
-const REDIS_STREAM_ID_PATTERN = /^\d+-\d+$/;
+const REDIS_STREAM_ID_PATTERN = /^\d+-\d+$/u;
 
 const encoder = new TextEncoder();
 

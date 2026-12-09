@@ -123,7 +123,7 @@ export async function exportLeaveReportsCsvAction(input: {
         let cursor: string | null | undefined;
         const maxRecords = 10_000;
 
-        for (;;) {
+        while (true) {
           const result = await listLeaveReportRecordsForDrilldown(
             {
               accountId,

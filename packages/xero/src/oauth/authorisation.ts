@@ -4,7 +4,7 @@ import {
   saveXeroAuthorisation,
 } from "@repo/database/queries/xero-authorisation";
 
-const SCOPE_SEPARATOR = /\s+/;
+const SCOPE_SEPARATOR = /\s+/u;
 
 import "server-only";
 import type { Result } from "@repo/core";

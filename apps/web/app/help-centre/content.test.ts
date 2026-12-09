@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type HelpRole, helpPhases, helpSupport, helpTasks } from "./content";
 
-const mailtoPattern = /^mailto:support@teamcalendar\.online\?/;
+const mailtoPattern = /^mailto:support@teamcalendar\.online\?/u;
 const shippedRoles = new Set<HelpRole>(["Owner", "Admin", "Manager", "Viewer"]);
 
 describe("help content contract", () => {

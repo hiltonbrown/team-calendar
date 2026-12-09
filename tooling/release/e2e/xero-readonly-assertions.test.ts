@@ -30,7 +30,7 @@ import {
   type XeroReadonlyLayoutFacts,
 } from "./xero-readonly-assertions.js";
 
-const hashFormat = /^[a-f0-9]{64}$/;
+const hashFormat = /^[a-f0-9]{64}$/u;
 const uid = "synthetic-stable@ical.teamcalendar.online";
 function event(
   overrides: Partial<XeroFeedPublicationExpectation["events"][number]> = {}
@@ -61,10 +61,10 @@ function expected(
 function body(entries = [event()]) {
   const text = (value: string) =>
     value
-      .replace(/\\/g, "\\\\")
-      .replace(/\n/g, "\\n")
-      .replace(/,/g, "\\,")
-      .replace(/;/g, "\\;");
+      .replace(/\\/gu, "\\\\")
+      .replace(/\n/gu, "\\n")
+      .replace(/,/gu, "\\,")
+      .replace(/;/gu, "\\;");
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

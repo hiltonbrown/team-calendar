@@ -4,9 +4,9 @@ import { FeedOversightList, type OversightFeed } from "./feed-oversight-list";
 
 const now = new Date("2026-10-09T10:00:00.000Z");
 const ORG = "00000000-0000-4000-8000-000000000001";
-const FRESH_FETCH = /2 days ago/;
-const NO_MATCH = /No feeds match these filters/;
-const NO_FEEDS = /No feeds yet/;
+const FRESH_FETCH = /2 days ago/u;
+const NO_MATCH = /No feeds match these filters/u;
+const NO_FEEDS = /No feeds yet/u;
 
 function feed(overrides: Partial<OversightFeed> = {}): OversightFeed {
   return {

@@ -784,4 +784,4 @@ test("child RLS policies enforce same-company and same-account parent ownership"
 });
 
 const ACCOUNT_SETTINGS_INSERT_PATTERN =
-  /INSERT INTO "account_settings"[\s\S]+?ON CONFLICT \("clerk_org_id"\) DO NOTHING;/;
+  /INSERT INTO "account_settings"[\s\S]+?ON CONFLICT \("clerk_org_id"\) DO NOTHING;/u;

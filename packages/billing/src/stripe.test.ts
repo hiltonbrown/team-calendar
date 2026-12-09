@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   getSubscriptionForAccount: vi.fn(),
   subscriptionRetrieve: vi.fn(),
 }));
-const CHECKOUT_IDEMPOTENCY_KEY = /^team-calendar:checkout:[a-f0-9]{64}$/;
+const CHECKOUT_IDEMPOTENCY_KEY = /^team-calendar:checkout:[a-f0-9]{64}$/u;
 
 vi.mock("server-only", () => ({}));
 vi.mock("@repo/database/tenant-client", () => ({

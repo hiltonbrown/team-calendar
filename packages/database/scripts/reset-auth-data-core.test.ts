@@ -6,9 +6,9 @@ import {
   resetAuthData,
 } from "./reset-auth-data-core";
 
-const countSqlPattern = /FROM "public"\."([^"]+)" t$/;
-const deleteSqlPattern = /DELETE FROM "public"\."([^"]+)"/;
-const mutationPattern = /^(DELETE|CREATE|LOCK)/;
+const countSqlPattern = /FROM "public"\."([^"]+)" t$/u;
+const deleteSqlPattern = /DELETE FROM "public"\."([^"]+)"/u;
+const mutationPattern = /^(DELETE|CREATE|LOCK)/u;
 const identity = {
   branch_id: "br-fixture-123",
   database: "fixture",

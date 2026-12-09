@@ -172,14 +172,14 @@ export function PublicHolidaysList({
         groups.map((group) => (
           <section
             aria-label={`Public holidays for ${group.name}`}
-            className="rounded-2xl bg-muted p-3 xl:p-0"
+            className="bg-muted rounded-2xl p-3 xl:p-0"
             key={group.locationId ?? "organisation"}
           >
-            <h2 className="px-1 pb-2 font-semibold text-title-sm xl:px-4 xl:pt-4">
+            <h2 className="text-title-sm px-1 pb-2 font-semibold xl:px-4 xl:pt-4">
               {group.name}
             </h2>
             {group.holidays.length === 0 ? (
-              <p className="px-1 pb-3 text-body-sm text-muted-foreground xl:px-4 xl:pb-4">
+              <p className="text-body-sm text-muted-foreground px-1 pb-3 xl:px-4 xl:pb-4">
                 No public holidays apply here in {filters.year}.
               </p>
             ) : (
@@ -241,7 +241,7 @@ function HolidayTable({
           return (
             <TableRow
               className={cn(
-                "grid gap-3 rounded-2xl bg-background p-4 xl:table-row xl:rounded-none xl:bg-transparent xl:p-0",
+                "bg-background grid gap-3 rounded-2xl p-4 xl:table-row xl:rounded-none xl:bg-transparent xl:p-0",
                 holiday.hidden && "text-muted-foreground"
               )}
               key={rowKey}
@@ -251,7 +251,7 @@ function HolidayTable({
               <Cell label="Type">
                 <div className="flex flex-wrap gap-2">
                   <Badge
-                    className="whitespace-nowrap font-normal"
+                    className="font-normal whitespace-nowrap"
                     variant="secondary"
                   >
                     {kindLabel(holiday)}
@@ -297,8 +297,8 @@ function Cell({
   label: string;
 }) {
   return (
-    <TableCell className="whitespace-normal break-words xl:table-cell xl:p-2">
-      <span className="mb-1 block text-label-md text-muted-foreground xl:hidden">
+    <TableCell className="break-words whitespace-normal xl:table-cell xl:p-2">
+      <span className="text-label-md text-muted-foreground mb-1 block xl:hidden">
         {label}
       </span>
       {children}
@@ -445,7 +445,7 @@ function HolidayActions({
           title="Delete custom holiday"
           variant="ghost"
         >
-          <TrashIcon className="size-4 text-destructive" />
+          <TrashIcon className="text-destructive size-4" />
         </Button>
       ) : null}
     </div>
@@ -454,10 +454,10 @@ function HolidayActions({
 
 function ManagementBar({ organisationId }: { organisationId: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl bg-muted p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="bg-muted flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="font-medium text-body-sm">Holiday administration</p>
-        <p className="mt-1 text-body-sm text-muted-foreground">
+        <p className="text-body-sm font-medium">Holiday administration</p>
+        <p className="text-body-sm text-muted-foreground mt-1">
           Official holidays apply automatically for each location&apos;s state
           or region. Switch on local days in{" "}
           <Link
@@ -546,9 +546,9 @@ function FilterBar({
   setFilterParams: (params: Partial<PublicHolidayFilters>) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-muted p-4">
+    <div className="bg-muted flex flex-wrap items-end gap-3 rounded-2xl p-4">
       <label
-        className="flex flex-col gap-1 text-label-lg"
+        className="text-label-lg flex flex-col gap-1"
         htmlFor="holiday-year-filter"
       >
         <span className="font-medium">Year</span>
@@ -557,7 +557,7 @@ function FilterBar({
           onValueChange={(value) => setFilterParams({ year: Number(value) })}
         >
           <SelectTrigger
-            className="min-h-11 min-w-28 rounded-xl bg-background"
+            className="bg-background min-h-11 min-w-28 rounded-xl"
             id="holiday-year-filter"
           >
             <SelectValue />
@@ -572,7 +572,7 @@ function FilterBar({
         </Select>
       </label>
       <label
-        className="flex flex-col gap-1 text-label-lg"
+        className="text-label-lg flex flex-col gap-1"
         htmlFor="holiday-location-filter"
       >
         <span className="font-medium">Location</span>
@@ -585,7 +585,7 @@ function FilterBar({
           }
         >
           <SelectTrigger
-            className="min-h-11 min-w-44 rounded-xl bg-background"
+            className="bg-background min-h-11 min-w-44 rounded-xl"
             id="holiday-location-filter"
           >
             <SelectValue />
@@ -600,7 +600,7 @@ function FilterBar({
           </SelectContent>
         </Select>
       </label>
-      <label className="flex min-h-11 items-center gap-2 text-label-lg">
+      <label className="text-label-lg flex min-h-11 items-center gap-2">
         <input
           checked={filters.includeHidden}
           onChange={(event) =>

@@ -85,7 +85,7 @@ function SocialButtons({
 }) {
   return (
     <fieldset className="space-y-3" disabled={form.pending}>
-      <legend className="mb-3 w-full text-center text-body-sm text-muted-foreground">
+      <legend className="text-body-sm text-muted-foreground mb-3 w-full text-center">
         Or continue with
       </legend>
       {providers.map(({ id, label }) => (
@@ -182,7 +182,7 @@ export function SignInForm({
           name="password"
           type="password"
         />
-        <div className="text-right text-body-sm">
+        <div className="text-body-sm text-right">
           <AuthLink href={authLink("/forgot-password", destination)}>
             Forgot your password?
           </AuthLink>
@@ -195,7 +195,7 @@ export function SignInForm({
         </SubmitButton>
       </form>
       <SocialButtons destination={destination} form={form} />
-      <div className="space-y-3 text-center text-body-sm text-muted-foreground">
+      <div className="text-body-sm text-muted-foreground space-y-3 text-center">
         <p>
           <AuthLink href={authLink("/magic-link", destination)}>
             Email me a sign-in link
@@ -288,7 +288,7 @@ export function SignUpForm({ invitationId, returnTo }: Destination) {
         </SubmitButton>
       </form>
       <SocialButtons destination={destination} form={form} />
-      <p className="text-center text-body-sm text-muted-foreground">
+      <p className="text-body-sm text-muted-foreground text-center">
         Already have a sign-in?{" "}
         <AuthLink href={authLink("/sign-in", destination)}>Sign in</AuthLink>
       </p>
@@ -350,7 +350,7 @@ export function VerifyEmailForm({
           Resend verification email
         </SubmitButton>
       </form>
-      <p className="text-center text-body-sm">
+      <p className="text-body-sm text-center">
         <AuthLink href={authLink("/sign-in", { returnTo })}>
           Back to sign in
         </AuthLink>
@@ -415,7 +415,7 @@ export function ForgotPasswordForm() {
           Send another link
         </Button>
       )}
-      <p className="text-center text-body-sm">
+      <p className="text-body-sm text-center">
         <AuthLink href="/sign-in">Back to sign in</AuthLink>
       </p>
     </AuthFrame>
@@ -447,7 +447,7 @@ export function ResetPasswordForm({
         <AuthStatus>
           Your password has been reset. Sign in with your new password.
         </AuthStatus>
-        <p className="text-center text-body-sm">
+        <p className="text-body-sm text-center">
           <AuthLink href="/sign-in">Sign in</AuthLink>
         </p>
       </AuthFrame>
@@ -457,13 +457,13 @@ export function ResetPasswordForm({
     return (
       <AuthFrame {...authCopy.resetPassword}>
         <p
-          className="rounded-xl bg-error-container p-3 text-body-md text-on-error-container"
+          className="bg-error-container text-body-md text-on-error-container rounded-xl p-3"
           role="alert"
         >
           Request a new password reset link. This link is missing, invalid or
           has expired.
         </p>
-        <p className="text-center text-body-sm">
+        <p className="text-body-sm text-center">
           <AuthLink href="/forgot-password">Request a new link</AuthLink>
         </p>
       </AuthFrame>
@@ -570,7 +570,7 @@ export function MagicLinkForm({ invitationId, returnTo }: Destination) {
           Send another link
         </Button>
       )}
-      <p className="text-center text-body-sm">
+      <p className="text-body-sm text-center">
         <AuthLink href={authLink("/sign-in", { invitationId, returnTo })}>
           Sign in with a password
         </AuthLink>

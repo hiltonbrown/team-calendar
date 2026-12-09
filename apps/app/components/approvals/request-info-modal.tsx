@@ -64,7 +64,7 @@ export function RequestInfoModal({
           , {formatDateRange(record.startsAt, record.endsAt)}
         </p>
         <div className="space-y-2">
-          <label className="font-medium text-label-lg" htmlFor="info-question">
+          <label className="text-label-lg font-medium" htmlFor="info-question">
             Question
           </label>
           <Textarea

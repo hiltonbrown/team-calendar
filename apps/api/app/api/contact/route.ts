@@ -11,7 +11,7 @@ import {
   rememberEarlyAccessApplication,
 } from "@/lib/rate-limit/early-access-rate-limit";
 
-const idempotencyKeyPattern = /^[A-Za-z0-9_-]{1,128}$/;
+const idempotencyKeyPattern = /^[A-Za-z0-9_-]{1,128}$/u;
 
 const base = {
   email: z

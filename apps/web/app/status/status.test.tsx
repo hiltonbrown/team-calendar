@@ -53,10 +53,10 @@ describe("public status page", () => {
       "Report an issue",
     ];
 
-    expect(html.match(/<main/g)).toHaveLength(1);
+    expect(html.match(/<main/gu)).toHaveLength(1);
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
-    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html.match(/<h1/gu)).toHaveLength(1);
     expect(headings.map((heading) => html.indexOf(heading))).toEqual(
       [...headings.map((heading) => html.indexOf(heading))].sort(
         (a, b) => a - b
@@ -66,7 +66,7 @@ describe("public status page", () => {
 
   it("renders exactly five services in their canonical order", () => {
     const html = renderSuccess();
-    expect(html.match(/data-status-component="true"/g)).toHaveLength(5);
+    expect(html.match(/data-status-component="true"/gu)).toHaveLength(5);
     expect(snapshot.components.map(({ name }) => html.indexOf(name))).toEqual(
       [...snapshot.components.map(({ name }) => html.indexOf(name))].sort(
         (a, b) => a - b
@@ -95,7 +95,9 @@ describe("public status page", () => {
     expect(html).toContain("Outage");
     expect(html).toContain("Maintenance");
     expect(html).toContain("Unknown");
-    expect(html.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(html.match(/aria-hidden="true"/gu)?.length).toBeGreaterThanOrEqual(
+      6
+    );
   });
 
   it("distinguishes a successful empty incident list from unavailable history", () => {
@@ -166,7 +168,7 @@ describe("public status page", () => {
 
     expect(html).toContain("Status unknown");
     expect(html).toContain("No verified check time available");
-    expect(html.match(/Unknown/g)?.length).toBeGreaterThanOrEqual(5);
+    expect(html.match(/Unknown/gu)?.length).toBeGreaterThanOrEqual(5);
     expect(html).toContain("View hosted status");
     expect(html).toContain("Incident history is temporarily unavailable");
   });

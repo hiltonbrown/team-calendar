@@ -25,16 +25,16 @@ const AuthLayout = ({ children }: AuthLayoutProps) => (
         {children}
         <nav
           aria-label="Legal"
-          className="flex flex-wrap justify-center gap-x-6 text-body-sm text-muted-foreground"
+          className="text-body-sm text-muted-foreground flex flex-wrap justify-center gap-x-6"
         >
           <a
-            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-2"
+            className="hover:text-foreground focus-visible:outline-primary inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2"
             href={new URL("/privacy-policy", resolveCanonicalWebUrl()).href}
           >
             Privacy policy
           </a>
           <a
-            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-2"
+            className="hover:text-foreground focus-visible:outline-primary inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2"
             href={new URL("/terms-of-service", resolveCanonicalWebUrl()).href}
           >
             Terms of service

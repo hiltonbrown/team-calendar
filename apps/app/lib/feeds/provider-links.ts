@@ -6,7 +6,7 @@ const GOOGLE_ADD_BY_URL =
   "https://calendar.google.com/calendar/u/0/r/settings/addbyurl";
 const OUTLOOK_WEB_ADD_CALENDAR =
   "https://outlook.office.com/calendar/addcalendar";
-const HTTP_SCHEME = /^https?:\/\//;
+const HTTP_SCHEME = /^https?:\/\//u;
 
 export type FeedProvider = "apple" | "google" | "outlookDesktop" | "outlookWeb";
 

@@ -210,7 +210,7 @@ export function AlternativeContactsPanel({
 
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className="font-semibold text-foreground text-title-sm">
+          <h3 className="text-foreground text-title-sm font-semibold">
             Alternative contacts
           </h3>
           <p className="text-body-sm text-muted-foreground">
@@ -226,13 +226,13 @@ export function AlternativeContactsPanel({
       </div>
 
       {error ? (
-        <div className="rounded-2xl bg-destructive/10 p-3 text-destructive text-label-lg">
+        <div className="bg-destructive/10 text-destructive text-label-lg rounded-2xl p-3">
           {error}
         </div>
       ) : null}
 
       {formOpen && canManage ? (
-        <div className="rounded-2xl bg-surface-container-high p-4">
+        <div className="bg-surface-container-high rounded-2xl p-4">
           <div className="grid gap-3 md:grid-cols-2">
             <Field label="Name">
               <Input
@@ -317,11 +317,11 @@ export function AlternativeContactsPanel({
       ) : null}
 
       {contacts.length === 0 ? (
-        <div className="rounded-2xl bg-surface-container-high p-6 text-label-lg text-muted-foreground">
+        <div className="bg-surface-container-high text-label-lg text-muted-foreground rounded-2xl p-6">
           No alternative contacts.
           {canManage ? (
             <button
-              className="ml-2 font-medium text-primary"
+              className="text-primary ml-2 font-medium"
               onClick={startAdd}
               type="button"
             >
@@ -335,7 +335,7 @@ export function AlternativeContactsPanel({
           {contacts.map((contact, index) => (
             // biome-ignore lint/a11y/noNoninteractiveElementInteractions: HTML drag/drop needs a stable drop target around the contact row.
             <li
-              className="rounded-2xl bg-surface-container-high p-4"
+              className="bg-surface-container-high rounded-2xl p-4"
               draggable={canManage && !isPending}
               key={contact.id}
               onDragOver={(event) => event.preventDefault()}
@@ -351,21 +351,21 @@ export function AlternativeContactsPanel({
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     {canManage ? (
-                      <GripVerticalIcon className="size-4 text-muted-foreground" />
+                      <GripVerticalIcon className="text-muted-foreground size-4" />
                     ) : null}
-                    <p className="font-medium text-body-sm">{contact.name}</p>
+                    <p className="text-body-sm font-medium">{contact.name}</p>
                   </div>
                   {contact.role ? (
                     <p className="text-label-md text-muted-foreground">
                       {contact.role}
                     </p>
                   ) : null}
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-label-md text-muted-foreground">
+                  <div className="text-label-md text-muted-foreground mt-2 flex flex-wrap gap-x-4 gap-y-1">
                     {contact.email ? <span>{contact.email}</span> : null}
                     {contact.phone ? <span>{contact.phone}</span> : null}
                   </div>
                   {contact.notes ? (
-                    <p className="mt-2 text-body-sm text-muted-foreground">
+                    <p className="text-body-sm text-muted-foreground mt-2">
                       {contact.notes}
                     </p>
                   ) : null}
@@ -416,7 +416,7 @@ export function AlternativeContactsPanel({
                 ) : null}
               </div>
               {deleteTarget?.id === contact.id && (
-                <div className="mt-3 rounded-2xl bg-destructive/10 p-3 text-label-lg">
+                <div className="bg-destructive/10 text-label-lg mt-3 rounded-2xl p-3">
                   <p className="text-destructive">
                     Delete {contact.name}? This cannot be undone.
                   </p>
@@ -460,7 +460,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <span className="mb-2 block text-label-md text-muted-foreground uppercase tracking-wider">
+      <span className="text-label-md text-muted-foreground mb-2 block tracking-wider uppercase">
         {label}
       </span>
       {children}

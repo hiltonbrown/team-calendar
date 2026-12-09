@@ -35,7 +35,7 @@ const optionalDateOnly = z.preprocess(
   (value) => (value === "" ? undefined : value),
   z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .regex(/^\d{4}-\d{2}-\d{2}$/u)
     .optional()
 );
 

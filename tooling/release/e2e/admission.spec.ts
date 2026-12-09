@@ -20,7 +20,7 @@ for (const [state, invitationUrl] of [
   test(`${state} invitation cannot create a session`, async ({ page }) => {
     await page.goto(invitationUrl);
     await expect(
-      page.getByText(/expired|revoked|invalid|no longer/i).first()
+      page.getByText(/expired|revoked|invalid|no longer/iu).first()
     ).toBeVisible();
   });
 }

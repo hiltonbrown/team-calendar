@@ -11,7 +11,7 @@ import {
 
 const runId = "11111111-1111-4111-8111-111111111111";
 const fixtureUuidPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/u;
 const manifestPath = join(
   process.env.TMPDIR ?? "/tmp",
   `team-calendar-live-fixture-${process.pid}.json`

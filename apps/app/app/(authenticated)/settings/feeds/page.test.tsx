@@ -110,7 +110,7 @@ vi.mock("next/navigation", () => ({
 
 const Page = (await import("./page")).default;
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const COUNTS = /5 feeds active or paused, including 3 personal feeds/;
+const COUNTS = /5 feeds active or paused, including 3 personal feeds/u;
 
 function feed(index: number) {
   return {

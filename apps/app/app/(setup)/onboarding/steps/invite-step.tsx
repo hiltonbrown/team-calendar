@@ -252,7 +252,7 @@ function InviteRowItem({
 }) {
   const label = row.name ?? (row.email || "New invitation");
   return (
-    <li className="grid gap-3 rounded-lg bg-surface-container-low p-3 sm:grid-cols-[auto_minmax(0,1fr)_9rem] sm:items-center">
+    <li className="bg-surface-container-low grid gap-3 rounded-lg p-3 sm:grid-cols-[auto_minmax(0,1fr)_9rem] sm:items-center">
       <Checkbox
         aria-label={`Invite ${label}`}
         checked={row.selected}
@@ -262,8 +262,8 @@ function InviteRowItem({
       <div className="min-w-0">
         {row.name ? (
           <>
-            <p className="truncate font-medium text-body-sm">{row.name}</p>
-            <p className="truncate text-label-md text-muted-foreground">
+            <p className="text-body-sm truncate font-medium">{row.name}</p>
+            <p className="text-label-md text-muted-foreground truncate">
               {row.email}
             </p>
           </>

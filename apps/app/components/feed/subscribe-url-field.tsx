@@ -34,9 +34,9 @@ export function SubscribeUrlField({
   return (
     <div className="space-y-2">
       <div>
-        <div className="font-medium text-label-lg">Subscribe URL</div>
+        <div className="text-label-lg font-medium">Subscribe URL</div>
         {description ? (
-          <p className="mt-1 text-label-md text-muted-foreground">
+          <p className="text-label-md text-muted-foreground mt-1">
             {description}
           </p>
         ) : null}
@@ -45,7 +45,7 @@ export function SubscribeUrlField({
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             aria-label={`Subscribe URL for ${feedName}`}
-            className="min-w-0 font-mono text-label-md"
+            className="text-label-md min-w-0 font-mono"
             onFocus={(event) => event.currentTarget.select()}
             readOnly
             value={url}
@@ -60,7 +60,7 @@ export function SubscribeUrlField({
           </Button>
         </div>
       ) : (
-        <p className="rounded-xl bg-background p-3 text-body-sm text-muted-foreground">
+        <p className="bg-background text-body-sm text-muted-foreground rounded-xl p-3">
           No active subscribe URL
         </p>
       )}

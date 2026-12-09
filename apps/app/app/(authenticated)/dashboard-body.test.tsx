@@ -92,7 +92,7 @@ vi.mock("@/components/dashboard/viewer-view", () => ({
 }));
 
 const { DashboardBody } = await import("./dashboard-body");
-const ONBOARDING_SURFACE = /Getting started|Dismiss onboarding|Setup/;
+const ONBOARDING_SURFACE = /Getting started|Dismiss onboarding|Setup/u;
 const companyId = "00000000-0000-4000-8000-000000000001";
 const props = {
   accountId: "org_1" as never,

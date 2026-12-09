@@ -125,7 +125,7 @@ vi.mock("./steps/finish-step", () => ({
 
 const Page = (await import("./page")).default;
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const ANY_STEP = /step/;
+const ANY_STEP = /step/u;
 
 function snapshot(overrides: Record<string, unknown> = {}) {
   return {

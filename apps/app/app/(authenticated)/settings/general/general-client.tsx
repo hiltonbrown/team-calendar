@@ -215,7 +215,7 @@ export const GeneralClient = ({
           </div>
 
           {regionCode !== (organisation.regionCode ?? "") && (
-            <div className="rounded-xl bg-muted/50 p-3 text-label-lg">
+            <div className="bg-muted/50 text-label-lg rounded-xl p-3">
               Changing the region affects public-holiday coverage. Existing
               custom and suppressed records are preserved.
             </div>

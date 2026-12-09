@@ -2,8 +2,8 @@ import { log } from "@repo/observability/log";
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
-const POSITIVE_VERSION_REGEX = /^[1-9]\d*$/;
-const BASE64_REGEX = /^[a-zA-Z0-9+/]*={0,2}$/;
+const POSITIVE_VERSION_REGEX = /^[1-9]\d*$/u;
+const BASE64_REGEX = /^[a-zA-Z0-9+/]*={0,2}$/u;
 
 export function validateEncryptionKey(key: string | undefined): void {
   if (!key) {

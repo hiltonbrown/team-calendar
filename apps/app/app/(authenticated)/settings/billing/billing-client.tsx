@@ -131,18 +131,18 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
         </Alert>
       ) : null}
       {summary.isOverLimit ? (
-        <div className="rounded-2xl bg-destructive/10 p-4 text-destructive text-label-lg">
+        <div className="bg-destructive/10 text-destructive text-label-lg rounded-2xl p-4">
           This account is over one or more plan limits.
         </div>
       ) : null}
       {!earlyAccess && summary.billingSyncUnhealthy ? (
-        <div className="space-y-2 rounded-2xl bg-warning-container p-4 text-label-lg text-on-warning-container">
+        <div className="bg-warning-container text-label-lg text-on-warning-container space-y-2 rounded-2xl p-4">
           <p>
             Billing changes are still being reconciled. Basic plan access
             applies until the latest Stripe event is repaired.
           </p>
           {summary.failedStripeEvents.length > 0 ? (
-            <ul className="space-y-1 font-mono text-label-md">
+            <ul className="text-label-md space-y-1 font-mono">
               {summary.failedStripeEvents.map((event) => (
                 <li key={event.eventId}>
                   {event.eventId}: {event.errorCategory}
@@ -163,7 +163,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
         </CardHeader>
         <CardContent className="flex items-center justify-between gap-4">
           <div>
-            <p className="font-semibold text-title-lg">{summary.plan.label}</p>
+            <p className="text-title-lg font-semibold">{summary.plan.label}</p>
             <p className="text-body-sm text-muted-foreground">
               Billing period ends{" "}
               {summary.plan.currentPeriodEnd
@@ -191,7 +191,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
             const barColour = usageBarColour(percentage);
             return (
               <div key={item.metricKey}>
-                <div className="mb-2 flex items-center justify-between text-label-lg">
+                <div className="text-label-lg mb-2 flex items-center justify-between">
                   <span>{item.label}</span>
                   <span>
                     {item.currentValue} / {unlimited ? "Unlimited" : item.limit}{" "}
@@ -199,7 +199,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
                   </span>
                 </div>
                 {!unlimited && (
-                  <div className="h-2 rounded-full bg-muted">
+                  <div className="bg-muted h-2 rounded-full">
                     <div
                       className={`h-2 rounded-full ${barColour}`}
                       style={{ width: `${percentage}%` }}
@@ -213,7 +213,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
       </Card>
       {earlyAccess ? (
         <Card
-          className="rounded-xl border border-warning/20 bg-warning-container/50"
+          className="border-warning/20 bg-warning-container/50 rounded-xl border"
           variant="plain"
         >
           <CardHeader>
@@ -223,7 +223,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
               actions are disabled during closed early access.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-2 text-label-lg text-muted-foreground">
+          <CardContent className="text-label-lg text-muted-foreground space-y-2">
             <p>
               Your organisation is participating in closed early access for
               Australian Xero Payroll teams. Pricing and commercial terms will
@@ -232,7 +232,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
             <p>
               For support or questions regarding your rollout, contact{" "}
               <a
-                className="font-medium text-primary underline"
+                className="text-primary font-medium underline"
                 href="mailto:support@teamcalendar.online"
               >
                 support@teamcalendar.online

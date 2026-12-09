@@ -17,12 +17,12 @@ test("admin runs a controlled people import through the live Xero connection", a
     page.getByRole("heading", { name: "Xero Payroll" })
   ).toBeVisible();
   const syncPeople = page
-    .getByRole("button", { name: /Sync people( now)?/ })
+    .getByRole("button", { name: /Sync people( now)?/u })
     .first();
   await expect(syncPeople).toBeVisible();
   await syncPeople.click();
   await expect(page.getByRole("status")).toContainText(
-    /Sync (queued|succeeded|completed)/i
+    /Sync (queued|succeeded|completed)/iu
   );
   await context.close();
 });

@@ -31,7 +31,7 @@ export function OtherFeedsList({
   return (
     <section aria-labelledby="other-feeds-heading">
       <h2
-        className="font-semibold text-foreground text-title-md"
+        className="text-foreground text-title-md font-semibold"
         id="other-feeds-heading"
       >
         Other feeds you can use
@@ -39,12 +39,12 @@ export function OtherFeedsList({
       <ul className="mt-3 space-y-2">
         {feeds.map((feed) => (
           <li
-            className="flex min-h-14 flex-col gap-3 rounded-lg bg-surface-container-low px-4 py-3 sm:flex-row sm:items-center"
+            className="bg-surface-container-low flex min-h-14 flex-col gap-3 rounded-lg px-4 py-3 sm:flex-row sm:items-center"
             key={feed.id}
           >
             <div className="min-w-0 flex-1">
               <Link
-                className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
+                className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
                 href={withOrg(`/feeds/${feed.id}`, orgQueryValue)}
               >
                 {feed.name}
@@ -53,7 +53,7 @@ export function OtherFeedsList({
               <p className="text-label-md text-muted-foreground">
                 {feed.scopeSummary} · {feedPrivacyLabel(feed.privacyMode)}
                 {feed.status === "paused" ? (
-                  <span className="ml-2 inline-flex items-center gap-1 text-foreground">
+                  <span className="text-foreground ml-2 inline-flex items-center gap-1">
                     <PauseIcon aria-hidden="true" className="size-3.5" />
                     Paused, not updating
                   </span>
@@ -75,7 +75,7 @@ export function OtherFeedsList({
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" className="w-80 rounded-lg">
-                  <p className="mb-3 font-medium text-label-lg">
+                  <p className="text-label-lg mb-3 font-medium">
                     Add {feed.name}
                   </p>
                   <FeedProviderButtons

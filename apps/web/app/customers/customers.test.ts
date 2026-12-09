@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import CustomersPage, { metadata } from "./page";
 
-const fabricatedProofPattern = /case study|testimonial|customer quote/i;
-const applicationActionPattern = />Apply(?:<|\s)/i;
+const fabricatedProofPattern = /case study|testimonial|customer quote/iu;
+const applicationActionPattern = />Apply(?:<|\s)/iu;
 const malformedProposition = [
   "The Xero Payroll small businesses",
   "Team Calendar is built for",
@@ -29,10 +29,10 @@ describe("Who it’s for page", () => {
   it("renders one focusable main landmark and a logical heading structure", () => {
     const html = renderToStaticMarkup(React.createElement(CustomersPage));
 
-    expect(html.match(/<main/g) ?? []).toHaveLength(1);
+    expect(html.match(/<main/gu) ?? []).toHaveLength(1);
     expect(html).toContain('<main class="fmkt-page');
     expect(html).toContain('id="main-content" tabindex="-1"');
-    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html.match(/<h1/gu)).toHaveLength(1);
     expect(html).toContain("Who it’s for");
     expect(html).not.toContain(">Customers<");
   });
@@ -43,7 +43,9 @@ describe("Who it’s for page", () => {
     expect(html).toContain("Team size and admin burden");
     expect(html).toContain("Calendar-led planning");
     expect(html).toContain("Mixed payroll and non-payroll availability");
-    expect(html.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(html.match(/aria-hidden="true"/gu)?.length).toBeGreaterThanOrEqual(
+      4
+    );
   });
 
   it("explains the product workflow in source-to-destination order", () => {

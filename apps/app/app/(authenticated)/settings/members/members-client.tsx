@@ -73,7 +73,7 @@ const ROLE_OPTIONS: { value: OrgRole; label: string }[] = [
   { label: "Viewer", value: "viewer" },
 ];
 
-const NAME_WORD_SEPARATOR = /\s+/;
+const NAME_WORD_SEPARATOR = /\s+/u;
 
 const getInitials = (name: string | null, email: string) => {
   const words = name?.trim().split(NAME_WORD_SEPARATOR).filter(Boolean) ?? [];
@@ -246,15 +246,15 @@ export const MembersClient = ({
                           </AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-medium text-body-sm leading-none">
+                          <p className="text-body-sm leading-none font-medium">
                             {displayName}
                             {isSelf && (
-                              <span className="ml-2 text-label-md text-muted-foreground">
+                              <span className="text-label-md text-muted-foreground ml-2">
                                 (you)
                               </span>
                             )}
                           </p>
-                          <p className="mt-0.5 text-label-md text-muted-foreground">
+                          <p className="text-label-md text-muted-foreground mt-0.5">
                             {member.email}
                           </p>
                         </div>
@@ -271,7 +271,7 @@ export const MembersClient = ({
                           }
                           value={member.role}
                         >
-                          <SelectTrigger className="h-11 w-32 text-label-md">
+                          <SelectTrigger className="text-label-md h-11 w-32">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -299,7 +299,7 @@ export const MembersClient = ({
                     <TableCell className="py-4 pr-4 text-right">
                       {!isSelf && (
                         <Button
-                          className="h-11 w-11 text-muted-foreground hover:text-destructive"
+                          className="text-muted-foreground hover:text-destructive h-11 w-11"
                           disabled={isUpdating}
                           onClick={() => setRemoveTarget(member)}
                           size="icon"
@@ -348,7 +348,7 @@ export const MembersClient = ({
                     <TableCell className="py-4 pl-6">
                       <div className="flex items-center gap-2">
                         <MailIcon
-                          className="h-4 w-4 shrink-0 text-muted-foreground"
+                          className="text-muted-foreground h-4 w-4 shrink-0"
                           strokeWidth={1.75}
                         />
                         <span className="text-label-lg">
@@ -359,7 +359,7 @@ export const MembersClient = ({
                     <TableCell className="py-4">
                       <RoleBadge role={inv.role} />
                     </TableCell>
-                    <TableCell className="py-4 text-label-lg text-muted-foreground">
+                    <TableCell className="text-label-lg text-muted-foreground py-4">
                       {new Date(inv.createdAt).toLocaleDateString()}
                     </TableCell>
                   </TableRow>

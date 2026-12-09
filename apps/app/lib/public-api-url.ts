@@ -1,5 +1,5 @@
 const LOCAL_API_ORIGIN = "http://localhost:3002";
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
 export function getPublicApiOrigin(): string | null {
   const configuredOrigin = process.env.NEXT_PUBLIC_API_URL?.trim();

@@ -129,7 +129,7 @@ export function AccountPicker({ returnTo = "/" }: { returnTo?: string }) {
             <li key={account.id}>
               <Button
                 aria-busy={pendingId === account.id}
-                className="h-auto min-h-14 w-full justify-between whitespace-normal rounded-xl bg-surface-container px-4 py-4 text-left"
+                className="bg-surface-container h-auto min-h-14 w-full justify-between rounded-xl px-4 py-4 text-left whitespace-normal"
                 disabled={
                   pendingId !== null || account.provisioningStatus !== "ready"
                 }
@@ -144,16 +144,16 @@ export function AccountPicker({ returnTo = "/" }: { returnTo?: string }) {
                 variant="ghost"
               >
                 <span className="min-w-0 space-y-1">
-                  <span className="block break-words font-medium text-foreground">
+                  <span className="text-foreground block font-medium break-words">
                     {account.name}
                   </span>
                   {account.countryCode ? (
-                    <span className="block font-normal text-muted-foreground text-sm">
+                    <span className="text-muted-foreground block text-sm font-normal">
                       {account.countryCode}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 pl-3 text-primary text-sm">
+                <span className="text-primary shrink-0 pl-3 text-sm">
                   {accountActionLabel(
                     account.id,
                     session?.accountId,

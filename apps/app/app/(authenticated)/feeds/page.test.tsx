@@ -97,9 +97,9 @@ const organisationId = "00000000-0000-4000-8000-000000000001";
 const MANAGE_ALL = "Manage all feeds";
 const CREATE_PERSONAL = "Create my calendar feed";
 const CREATE_TEAM = "Create my team feed";
-const ANY_MANAGE = /Manage /;
-const NOT_LINKED = /not linked to a person yet/;
-const PAUSED = /is paused and not updating/;
+const ANY_MANAGE = /Manage /u;
+const NOT_LINKED = /not linked to a person yet/u;
+const PAUSED = /is paused and not updating/u;
 
 function feed(overrides: Record<string, unknown> = {}) {
   return {

@@ -41,9 +41,9 @@ vi.mock("./_actions", () => ({
   removeCompanyAction: mocks.removeCompanyAction,
   resumeTenantSyncAction: mocks.resumeTenantSyncAction,
 }));
-const OAUTH_ACTION_REGEX = /^(Connect|Reconnect) Xero$/;
-const ROLLING_REFRESH_REGEX = /Rolling refresh in progress since/i;
-const DISCONNECT_CONFIRMATION_REGEX = /Type Acme Corp to confirm/i;
+const OAUTH_ACTION_REGEX = /^(Connect|Reconnect) Xero$/u;
+const ROLLING_REFRESH_REGEX = /Rolling refresh in progress since/iu;
+const DISCONNECT_CONFIRMATION_REGEX = /Type Acme Corp to confirm/iu;
 describe("XeroClient component", () => {
   afterEach(() => {
     cleanup();

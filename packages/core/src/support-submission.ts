@@ -112,7 +112,7 @@ export function sanitizeTitleText(
 ): string {
   const cleaned = text
     .replace(/\p{Cc}/gu, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\s+/gu, " ")
     .trim();
 
   if (!cleaned) {
@@ -136,7 +136,7 @@ export function createDynamicCodeFence(
   content: string,
   tag = "untrusted-user-text"
 ): { close: string; open: string } {
-  const backtickMatches = content.match(/`+/g);
+  const backtickMatches = content.match(/`+/gu);
   let maxBackticks = 0;
   if (backtickMatches) {
     for (const match of backtickMatches) {
@@ -166,7 +166,7 @@ export function wrapUntrustedContent(
 function sanitizeMetadataValue(value: string): string {
   return value
     .replace(/\p{Cc}/gu, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\s+/gu, " ")
     .trim();
 }
 

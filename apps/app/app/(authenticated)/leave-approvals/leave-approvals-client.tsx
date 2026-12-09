@@ -235,7 +235,7 @@ export function LeaveApprovalsClient({
     <div className="flex flex-1 flex-col gap-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <h2 className="font-semibold text-foreground text-title-lg tracking-tight">
+          <h2 className="text-foreground text-title-lg font-semibold tracking-tight">
             Leave approvals
           </h2>
           <p className="text-label-md text-muted-foreground">
@@ -257,7 +257,7 @@ export function LeaveApprovalsClient({
       </div>
 
       {syncResults.length > 0 ? (
-        <ul aria-live="polite" className="space-y-1 text-label-lg">
+        <ul aria-live="polite" className="text-label-lg space-y-1">
           {syncResults.map((item) => (
             <li key={item.companyId}>
               {item.companyName}: {syncResultMessage(item.result)}
@@ -267,9 +267,9 @@ export function LeaveApprovalsClient({
       ) : null}
       <QueueSummary summary={summary} />
 
-      <div className="flex flex-col gap-3 rounded-2xl bg-muted p-4 md:flex-row md:items-center">
+      <div className="bg-muted flex flex-col gap-3 rounded-2xl p-4 md:flex-row md:items-center">
         <label
-          className="grid gap-1 text-label-lg"
+          className="text-label-lg grid gap-1"
           htmlFor="approvals-status-filter"
         >
           <span className="font-medium">Status</span>
@@ -286,7 +286,7 @@ export function LeaveApprovalsClient({
             }
           >
             <SelectTrigger
-              className="h-10 min-w-48 rounded-xl bg-background"
+              className="bg-background h-10 min-w-48 rounded-xl"
               id="approvals-status-filter"
             >
               <SelectValue />
@@ -301,7 +301,7 @@ export function LeaveApprovalsClient({
             </SelectContent>
           </Select>
         </label>
-        <label className="mt-5 flex items-center gap-2 text-label-lg">
+        <label className="text-label-lg mt-5 flex items-center gap-2">
           <input
             checked={filters.includeFailed}
             onChange={(event) =>
@@ -321,8 +321,8 @@ export function LeaveApprovalsClient({
           title="No approvals to review"
         />
       ) : (
-        <div className="rounded-2xl bg-background">
-          <p className="flex flex-wrap items-center gap-1.5 px-4 pt-3 text-label-md text-muted-foreground">
+        <div className="bg-background rounded-2xl">
+          <p className="text-label-md text-muted-foreground flex flex-wrap items-center gap-1.5 px-4 pt-3">
             <span>Tab to a row, then</span>
             <Kbd>A</Kbd>
             <span>approve</span>
@@ -333,7 +333,7 @@ export function LeaveApprovalsClient({
           </p>
           <table aria-label="Leave approval queue" className="block w-full">
             <thead className="hidden lg:block">
-              <tr className="hidden grid-cols-[1.2fr_0.8fr_1fr_1.1fr_0.8fr_auto] gap-4 px-4 py-3 text-label-md text-muted-foreground lg:grid">
+              <tr className="text-label-md text-muted-foreground hidden grid-cols-[1.2fr_0.8fr_1fr_1.1fr_0.8fr_auto] gap-4 px-4 py-3 lg:grid">
                 <th className="text-left font-normal" scope="col">
                   Person
                 </th>
@@ -367,7 +367,7 @@ export function LeaveApprovalsClient({
                       aria-busy={isRecordPending}
                       aria-controls={detailId}
                       aria-expanded={isExpanded}
-                      className="grid cursor-pointer gap-4 px-4 py-5 focus-visible:bg-accent focus-visible:outline-[3px] focus-visible:outline-ring focus-visible:-outline-offset-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1.1fr_0.8fr_auto] lg:items-center"
+                      className="focus-visible:bg-accent focus-visible:outline-ring grid cursor-pointer gap-4 px-4 py-5 focus-visible:outline-[3px] focus-visible:-outline-offset-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1.1fr_0.8fr_auto] lg:items-center"
                       onClick={(event) => {
                         if (
                           event.target instanceof Element &&
@@ -390,7 +390,7 @@ export function LeaveApprovalsClient({
                       </QueueDatum>
                       <QueueDatum label="Dates">
                         {formatDateRange(record.startsAt, record.endsAt)}
-                        <span className="block text-label-md text-muted-foreground">
+                        <span className="text-label-md text-muted-foreground block">
                           {record.durationWorkingDays === null
                             ? "Duration unavailable"
                             : `${record.durationWorkingDays} working days`}
@@ -506,22 +506,22 @@ function QueueSummary({ summary }: { summary: ApprovalSummaryCounts }) {
   return (
     <section
       aria-labelledby="approval-queue-summary"
-      className="flex flex-col gap-4 rounded-xl bg-muted p-5 sm:flex-row sm:items-center sm:justify-between"
+      className="bg-muted flex flex-col gap-4 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div>
-        <h3 className="font-semibold text-title-sm" id="approval-queue-summary">
+        <h3 className="text-title-sm font-semibold" id="approval-queue-summary">
           Approval queue
         </h3>
-        <p className="mt-1 font-semibold text-headline-md tabular-nums">
+        <p className="text-headline-md mt-1 font-semibold tabular-nums">
           {summary.pending}
-          <span className="ml-2 font-normal text-label-lg text-muted-foreground">
+          <span className="text-label-lg text-muted-foreground ml-2 font-normal">
             pending
           </span>
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         {summary.failedSync > 0 ? (
-          <span className="rounded-xl bg-error-container px-3 py-2 font-medium text-label-lg text-on-error-container">
+          <span className="bg-error-container text-label-lg text-on-error-container rounded-xl px-3 py-2 font-medium">
             {summary.failedSync} failed sync
           </span>
         ) : (
@@ -530,10 +530,10 @@ function QueueSummary({ summary }: { summary: ApprovalSummaryCounts }) {
           </span>
         )}
         <details className="text-label-lg">
-          <summary className="cursor-pointer rounded-xl px-3 py-2 font-medium focus-visible:outline-[3px] focus-visible:outline-ring">
+          <summary className="focus-visible:outline-ring cursor-pointer rounded-xl px-3 py-2 font-medium focus-visible:outline-[3px]">
             This month
           </summary>
-          <p className="mt-2 text-muted-foreground">
+          <p className="text-muted-foreground mt-2">
             {summary.approvedThisMonth} approved, {summary.declinedThisMonth}{" "}
             declined
           </p>
@@ -551,8 +551,8 @@ function QueueDatum({
   label: string;
 }) {
   return (
-    <td className="block min-w-0 text-label-lg">
-      <span className="mb-1 block text-label-md text-muted-foreground lg:hidden">
+    <td className="text-label-lg block min-w-0">
+      <span className="text-label-md text-muted-foreground mb-1 block lg:hidden">
         {label}
       </span>
       {children}
@@ -596,7 +596,7 @@ function ActionButtons({
 }) {
   if (record.mutedActionNote) {
     return (
-      <span className="max-w-48 text-label-md text-muted-foreground">
+      <span className="text-label-md text-muted-foreground max-w-48">
         {record.mutedActionNote}
       </span>
     );
@@ -710,7 +710,7 @@ function DetailPanel({
 }) {
   const retrySlot = retrySlotForRecord(record, onInlineAction);
   return (
-    <div className="grid gap-4 rounded-2xl bg-muted p-4">
+    <div className="bg-muted grid gap-4 rounded-2xl p-4">
       {record.xeroWriteError ? (
         <XeroSyncFailedState
           failedAction={normaliseFailedAction(record.failedAction)}
@@ -730,7 +730,7 @@ function DetailPanel({
           }
         />
       ) : null}
-      <div className="grid gap-2 text-label-lg md:grid-cols-3">
+      <div className="text-label-lg grid gap-2 md:grid-cols-3">
         <DetailItem label="Employee notes">
           {record.notesInternal?.trim() || "No notes provided."}
         </DetailItem>
@@ -783,7 +783,7 @@ function DetailItem({
 }) {
   return (
     <div>
-      <div className="font-medium text-label-md text-muted-foreground uppercase tracking-wider">
+      <div className="text-label-md text-muted-foreground font-medium tracking-wider uppercase">
         {label}
       </div>
       <div>{children}</div>

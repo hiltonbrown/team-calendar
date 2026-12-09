@@ -7,7 +7,7 @@ import {
 } from "./dashboard-view-fixtures";
 import { EmployeeView } from "./employee-view";
 
-const CONNECT_XERO = /connect xero/i;
+const CONNECT_XERO = /connect xero/iu;
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 

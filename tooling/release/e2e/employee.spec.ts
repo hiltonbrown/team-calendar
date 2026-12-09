@@ -26,13 +26,13 @@ test.describe
       recordIntendedCreate("manual_availability", correlationId);
       await page.goto(withOrg("/plans/new", fixtures.organisations.primary));
       await page.getByLabel("Record type").click();
-      await page.getByRole("option", { name: /Training:/ }).click();
+      await page.getByRole("option", { name: /Training:/u }).click();
       await page.getByLabel("Starts").fill(tomorrow);
       await page.getByLabel("Ends").fill(afterTomorrow);
       const note = `T1 manual ${runId} ${correlationId}`;
       await page.getByLabel("Notes").fill(note);
       await page.getByRole("button", { name: "Save" }).click();
-      await expect(page).toHaveURL(/\/plans/);
+      await expect(page).toHaveURL(/\/plans/u);
       const recordId = await findCreatedRecordId({
         notes: note,
         personId: fixtures.people.viewer,
@@ -40,14 +40,14 @@ test.describe
       persistReturnedId(correlationId, recordId);
       const row = rowForRecord(page, recordId);
       await expect(row).toBeVisible();
-      const edit = row.getByRole("link", { name: /edit/i });
+      const edit = row.getByRole("link", { name: /edit/iu });
       await edit.click();
       await page
         .getByLabel("Notes")
         .fill(`T1 manual edited ${process.env.TC_RELEASE_RUN_ID}`);
       await page.getByRole("button", { name: "Save changes" }).click();
-      await expect(page.getByText(/T1 manual edited/)).toBeVisible();
-      await row.getByRole("button", { name: /archive/i }).click();
+      await expect(page.getByText(/T1 manual edited/u)).toBeVisible();
+      await row.getByRole("button", { name: /archive/iu }).click();
       await expect(row).toHaveCount(0);
       reconcileCreate(correlationId);
       await context.close();
@@ -59,13 +59,13 @@ test.describe
       recordIntendedCreate("payroll_leave", correlationId);
       await page.goto(withOrg("/plans/new", fixtures.organisations.primary));
       await page.getByLabel("Record type").click();
-      await page.getByRole("option", { name: /Annual leave:/ }).click();
+      await page.getByRole("option", { name: /Annual leave:/u }).click();
       await page.getByLabel("Starts").fill(tomorrow);
       await page.getByLabel("Ends").fill(afterTomorrow);
       const note = `T1 payroll ${runId} ${correlationId}`;
       await page.getByLabel("Notes").fill(note);
       await page.getByRole("button", { name: "Save draft" }).click();
-      await expect(page).toHaveURL(/\/plans/);
+      await expect(page).toHaveURL(/\/plans/u);
       const recordId = await findCreatedRecordId({
         notes: note,
         personId: fixtures.people.viewer,
@@ -73,9 +73,9 @@ test.describe
       persistReturnedId(correlationId, recordId);
       const row = rowForRecord(page, recordId);
       await expect(row).toBeVisible();
-      await row.getByRole("button", { name: /submit/i }).click();
+      await row.getByRole("button", { name: /submit/iu }).click();
       await page
-        .getByRole("button", { name: /confirm|submit/i })
+        .getByRole("button", { name: /confirm|submit/iu })
         .last()
         .click();
       await expect(row).toContainText("Submitted");

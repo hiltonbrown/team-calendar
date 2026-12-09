@@ -83,7 +83,7 @@ export function FeedSettingsForm({
         />
       </div>
       <fieldset className="space-y-2">
-        <legend className="font-medium text-label-lg">Privacy</legend>
+        <legend className="text-label-lg font-medium">Privacy</legend>
         <RadioGroup
           className="space-y-2"
           onValueChange={(value) => {
@@ -98,7 +98,7 @@ export function FeedSettingsForm({
         >
           {feedPrivacyOptions.map((option) => (
             <div
-              className="flex items-start gap-3 rounded-sm bg-surface-container px-4 py-3"
+              className="bg-surface-container flex items-start gap-3 rounded-sm px-4 py-3"
               key={option.value}
             >
               <RadioGroupItem
@@ -122,7 +122,7 @@ export function FeedSettingsForm({
           ))}
         </RadioGroup>
       </fieldset>
-      <div className="flex items-center justify-between gap-4 rounded-sm bg-surface-container px-4 py-3">
+      <div className="bg-surface-container flex items-center justify-between gap-4 rounded-sm px-4 py-3">
         <Label htmlFor="feed-settings-holidays">Include public holidays</Label>
         <Switch
           checked={includesPublicHolidays}

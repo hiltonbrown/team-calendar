@@ -172,14 +172,14 @@ export function NotificationsBell({
       <PopoverTrigger asChild>
         <Button
           aria-label={`Notifications, ${unreadCount} unread`}
-          className="relative size-11 rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="text-muted-foreground hover:bg-muted hover:text-foreground relative size-11 rounded-xl"
           size="icon"
           type="button"
           variant="ghost"
         >
           <BellIcon className="size-4" />
           {badge && (
-            <span className="absolute top-0.5 right-0.5 min-w-5 rounded-full bg-destructive px-1.5 py-0.5 text-center font-semibold text-destructive-foreground text-label-md">
+            <span className="bg-destructive text-destructive-foreground text-label-md absolute top-0.5 right-0.5 min-w-5 rounded-full px-1.5 py-0.5 text-center font-semibold">
               {badge}
             </span>
           )}
@@ -187,13 +187,13 @@ export function NotificationsBell({
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 rounded-2xl p-0">
         <div className="border-border border-b p-4">
-          <p className="font-semibold text-body-sm">Notifications</p>
+          <p className="text-body-sm font-semibold">Notifications</p>
           <p className="text-label-md text-muted-foreground">
             {unreadCount > 0 ? `${unreadCount} unread` : "No new notifications"}
           </p>
           {status === "connecting" ? (
             <p
-              className="mt-2 text-label-md text-muted-foreground"
+              className="text-label-md text-muted-foreground mt-2"
               role="status"
             >
               Connecting to live notifications…
@@ -201,7 +201,7 @@ export function NotificationsBell({
           ) : null}
           {status === "closed" ? (
             <p
-              className="mt-2 text-label-md text-muted-foreground"
+              className="text-label-md text-muted-foreground mt-2"
               role="status"
             >
               Live notifications are unavailable. Updates may be delayed.
@@ -210,7 +210,7 @@ export function NotificationsBell({
           {message ? (
             <p
               aria-live={message.tone === "error" ? "assertive" : "polite"}
-              className="mt-2 text-label-md"
+              className="text-label-md mt-2"
               role={message.tone === "error" ? "alert" : "status"}
             >
               {message.text}
@@ -218,28 +218,28 @@ export function NotificationsBell({
           ) : null}
         </div>
         {recent.length === 0 ? (
-          <div className="p-4 text-label-lg text-muted-foreground">
+          <div className="text-label-lg text-muted-foreground p-4">
             No new notifications
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-border divide-y">
             {recent.map((item) => (
               <li key={item.id}>
                 <button
-                  className="flex w-full items-start gap-3 p-4 text-left transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="hover:bg-muted focus-visible:ring-ring flex w-full items-start gap-3 p-4 text-left transition focus-visible:ring-2 focus-visible:outline-none"
                   disabled={isPending}
                   onClick={() => openNotification(item)}
                   type="button"
                 >
                   <NotificationIcon iconKey={item.iconKey} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium text-label-lg">
+                    <span className="text-label-lg block truncate font-medium">
                       {item.title}
                     </span>
-                    <span className="block truncate text-label-md text-muted-foreground">
+                    <span className="text-label-md text-muted-foreground block truncate">
                       {item.body}
                     </span>
-                    <span className="mt-1 block text-label-md text-muted-foreground">
+                    <span className="text-label-md text-muted-foreground mt-1 block">
                       {item.organisationName} · {relativeTime(item.createdAt)}
                     </span>
                   </span>
@@ -248,7 +248,7 @@ export function NotificationsBell({
             ))}
           </ul>
         )}
-        <div className="flex items-center justify-between border-border border-t p-3">
+        <div className="border-border flex items-center justify-between border-t p-3">
           <Button
             disabled={isPending || unreadCount === 0}
             onClick={markAll}
@@ -269,7 +269,7 @@ export function NotificationsBell({
 function NotificationIcon({ iconKey }: { iconKey: string }) {
   const Icon = iconComponent(iconKey);
   return (
-    <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
+    <span className="bg-muted text-primary mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-xl">
       <Icon className="size-4" />
     </span>
   );

@@ -104,10 +104,10 @@ export const RecurrenceFields = ({
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl bg-muted/40 p-4">
+    <div className="bg-muted/40 flex flex-col gap-3 rounded-2xl p-4">
       <div className="flex flex-col gap-2">
         <Label
-          className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+          className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
           htmlFor="recurrence-frequency"
         >
           Repeat
@@ -136,7 +136,7 @@ export const RecurrenceFields = ({
               <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-3">
                 <div className="flex flex-col gap-2">
                   <Label
-                    className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                    className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                     htmlFor="recurrence-interval"
                   >
                     Every
@@ -156,7 +156,7 @@ export const RecurrenceFields = ({
                 </div>
                 <div className="flex flex-col gap-2">
                   <Label
-                    className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                    className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                     htmlFor="recurrence-unit"
                   >
                     Unit
@@ -189,7 +189,7 @@ export const RecurrenceFields = ({
 
               {rule.unit === "week" && (
                 <div className="flex flex-col gap-2">
-                  <span className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider">
+                  <span className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase">
                     Weekdays
                   </span>
                   <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
@@ -199,7 +199,7 @@ export const RecurrenceFields = ({
                         <button
                           aria-pressed={active}
                           className={cn(
-                            "h-9 rounded-lg border px-2 font-bold text-label-sm uppercase tracking-wider transition-colors",
+                            "text-label-sm h-9 rounded-lg border px-2 font-bold tracking-wider uppercase transition-colors",
                             active
                               ? "border-primary bg-primary text-primary-foreground"
                               : "border-border bg-background text-muted-foreground hover:bg-accent"
@@ -219,7 +219,7 @@ export const RecurrenceFields = ({
               {(rule.unit === "month" || rule.unit === "year") && (
                 <div className="flex flex-col gap-2">
                   <Label
-                    className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                    className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                     htmlFor="recurrence-month-mode"
                   >
                     Month mode
@@ -255,7 +255,7 @@ export const RecurrenceFields = ({
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-3">
             <div className="flex flex-col gap-2">
               <Label
-                className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                 htmlFor="recurrence-end-mode"
               >
                 Ends
@@ -285,7 +285,7 @@ export const RecurrenceFields = ({
             {rule.endMode === "count" ? (
               <div className="flex flex-col gap-2">
                 <Label
-                  className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                  className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                   htmlFor="recurrence-count"
                 >
                   Occurrences
@@ -307,7 +307,7 @@ export const RecurrenceFields = ({
             ) : (
               <div className="flex flex-col gap-2">
                 <Label
-                  className="font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                  className="text-label-sm text-muted-foreground font-bold tracking-wider uppercase"
                   htmlFor="recurrence-until-date"
                 >
                   Repeat until
@@ -325,10 +325,10 @@ export const RecurrenceFields = ({
             )}
           </div>
 
-          <div className="rounded-xl bg-background/70 p-3">
+          <div className="bg-background/70 rounded-xl p-3">
             {preview?.ok ? (
               <div className="flex flex-col gap-2">
-                <p className="font-medium text-body-sm text-foreground">
+                <p className="text-body-sm text-foreground font-medium">
                   {describeRecurrenceRule(rule)} creates{" "}
                   {preview.occurrences.length}{" "}
                   {preview.occurrences.length === 1 ? "entry" : "entries"}.
@@ -339,7 +339,7 @@ export const RecurrenceFields = ({
                 <div className="flex flex-wrap gap-1.5">
                   {preview.occurrences.slice(0, 5).map((occurrence) => (
                     <span
-                      className="rounded-sm bg-muted px-2 py-1 font-bold text-label-sm text-muted-foreground uppercase tracking-wider"
+                      className="bg-muted text-label-sm text-muted-foreground rounded-sm px-2 py-1 font-bold tracking-wider uppercase"
                       key={occurrence.startDate}
                     >
                       {formatPreviewDate(occurrence.startDate)}
@@ -348,7 +348,7 @@ export const RecurrenceFields = ({
                 </div>
               </div>
             ) : (
-              <p className="font-medium text-body-sm text-destructive">
+              <p className="text-body-sm text-destructive font-medium">
                 {preview?.error ?? "Check the recurrence settings"}
               </p>
             )}

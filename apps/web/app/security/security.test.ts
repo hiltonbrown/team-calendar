@@ -10,10 +10,10 @@ describe("Security evidence surface", () => {
   it("renders one focusable main and a reviewed evidence summary", () => {
     const html = renderPage();
 
-    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(html.match(/<main\b/gu)).toHaveLength(1);
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
-    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain("Trust and safeguards");
     expect(html).toContain('dateTime="2026-08-30"');
   });
@@ -29,7 +29,7 @@ describe("Security evidence surface", () => {
     ]) {
       expect(html).toContain(topic);
     }
-    expect(html.match(/data-security-topic="true"/g)).toHaveLength(4);
+    expect(html.match(/data-security-topic="true"/gu)).toHaveLength(4);
     expect(html).toContain("<ol");
     expect(html).toContain("Xero Payroll");
     expect(html).toContain("Team Calendar tenant boundary");

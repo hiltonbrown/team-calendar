@@ -8,8 +8,8 @@ import {
   REPORTING_ENDPOINTS_HEADER,
 } from "./proxy";
 
-const BASE64_PATTERN = /^[A-Za-z0-9+/=]+$/;
-const NONCE_EXTRACTION_PATTERN = /'nonce-([A-Za-z0-9+/=]+)'/;
+const BASE64_PATTERN = /^[A-Za-z0-9+/=]+$/u;
+const NONCE_EXTRACTION_PATTERN = /'nonce-([A-Za-z0-9+/=]+)'/u;
 
 describe("Proxy nonce and CSP generation", () => {
   it.each([

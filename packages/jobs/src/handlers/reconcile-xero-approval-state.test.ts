@@ -727,47 +727,54 @@ describe("reconcile Xero approval state bounding", () => {
       source_remote_id: `xero-leave-${i}`,
       xero_approval_checked_at: null as Date | null,
     }));
-    mocks.availabilityRecordFindMany.mockImplementation((args: any) => {
-      const orderBy = args?.orderBy;
-      const records = [...candidateStore];
-      if (Array.isArray(orderBy)) {
-        records.sort((a, b) => {
-          for (const clause of orderBy) {
-            if ("xero_approval_checked_at" in clause) {
-              const aVal =
-                a.xero_approval_checked_at?.getTime() ??
-                Number.NEGATIVE_INFINITY;
-              const bVal =
-                b.xero_approval_checked_at?.getTime() ??
-                Number.NEGATIVE_INFINITY;
-              if (aVal !== bVal) {
-                return aVal - bVal;
+    mocks.availabilityRecordFindMany.mockImplementation(
+      (args?: { orderBy?: Record<string, unknown>[]; take?: number }) => {
+        const orderBy = args?.orderBy;
+        const records = [...candidateStore];
+        if (Array.isArray(orderBy)) {
+          records.sort((a, b) => {
+            for (const clause of orderBy) {
+              if ("xero_approval_checked_at" in clause) {
+                const aVal =
+                  a.xero_approval_checked_at?.getTime() ??
+                  Number.NEGATIVE_INFINITY;
+                const bVal =
+                  b.xero_approval_checked_at?.getTime() ??
+                  Number.NEGATIVE_INFINITY;
+                if (aVal !== bVal) {
+                  return aVal - bVal;
+                }
+              } else if ("approval_status" in clause) {
+                if (a.approval_status !== b.approval_status) {
+                  return a.approval_status.localeCompare(b.approval_status);
+                }
+              } else if ("id" in clause) {
+                return a.id.localeCompare(b.id);
               }
-            } else if ("approval_status" in clause) {
-              if (a.approval_status !== b.approval_status) {
-                return a.approval_status.localeCompare(b.approval_status);
-              }
-            } else if ("id" in clause) {
-              return a.id.localeCompare(b.id);
+            }
+            return 0;
+          });
+        }
+        return records.slice(0, args?.take ?? records.length);
+      }
+    );
+    mocks.availabilityRecordUpdateMany.mockImplementation(
+      (args?: {
+        data?: { xero_approval_checked_at?: Date };
+        where?: { id?: string };
+      }) => {
+        if (args?.data?.xero_approval_checked_at) {
+          const id = args.where?.id;
+          if (id) {
+            const rec = candidateStore.find((r) => r.id === id);
+            if (rec) {
+              rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
             }
           }
-          return 0;
-        });
-      }
-      return records.slice(0, args?.take ?? records.length);
-    });
-    mocks.availabilityRecordUpdateMany.mockImplementation((args: any) => {
-      if (args?.data?.xero_approval_checked_at) {
-        const id = args.where?.id;
-        if (id) {
-          const rec = candidateStore.find((r) => r.id === id);
-          if (rec) {
-            rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
-          }
         }
+        return { count: 1 };
       }
-      return { count: 1 };
-    });
+    );
     mocks.fetchLeaveApplicationStatusForRegion.mockResolvedValue({
       ok: true,
       value: { approvedAt: null, rawResponse: {}, status: "APPROVED" },
@@ -776,14 +783,20 @@ describe("reconcile Xero approval state bounding", () => {
     await vi.runAllTimersAsync();
     await run1Promise;
     const firstRunFetchedIds = (
-      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as any[]
+      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as [
+        unknown,
+        { xeroLeaveApplicationId?: string },
+      ][]
     ).map((c) => c[1]?.xeroLeaveApplicationId);
     mocks.fetchLeaveApplicationStatusForRegion.mockClear();
     const run2Promise = reconcileXeroApprovalState(input());
     await vi.runAllTimersAsync();
     await run2Promise;
     const secondRunFetchedIds = (
-      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as any[]
+      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as [
+        unknown,
+        { xeroLeaveApplicationId?: string },
+      ][]
     ).map((c) => c[1]?.xeroLeaveApplicationId);
     vi.useRealTimers();
     expect(firstRunFetchedIds).toHaveLength(500);
@@ -801,32 +814,39 @@ describe("reconcile Xero approval state bounding", () => {
       source_remote_id: `xero-leave-${i}`,
       xero_approval_checked_at: null as Date | null,
     }));
-    mocks.availabilityRecordFindMany.mockImplementation((args: any) => {
-      const records = [...candidateStore];
-      records.sort((a, b) => {
-        const aVal =
-          a.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
-        const bVal =
-          b.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
-        if (aVal !== bVal) {
-          return aVal - bVal;
-        }
-        return a.id.localeCompare(b.id);
-      });
-      return records.slice(0, args?.take ?? records.length);
-    });
-    mocks.availabilityRecordUpdateMany.mockImplementation((args: any) => {
-      if (args?.data?.xero_approval_checked_at) {
-        const id = args.where?.id;
-        if (id) {
-          const rec = candidateStore.find((r) => r.id === id);
-          if (rec) {
-            rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
+    mocks.availabilityRecordFindMany.mockImplementation(
+      (args?: { orderBy?: Record<string, unknown>[]; take?: number }) => {
+        const records = [...candidateStore];
+        records.sort((a, b) => {
+          const aVal =
+            a.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
+          const bVal =
+            b.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
+          if (aVal !== bVal) {
+            return aVal - bVal;
+          }
+          return a.id.localeCompare(b.id);
+        });
+        return records.slice(0, args?.take ?? records.length);
+      }
+    );
+    mocks.availabilityRecordUpdateMany.mockImplementation(
+      (args?: {
+        data?: { xero_approval_checked_at?: Date };
+        where?: { id?: string };
+      }) => {
+        if (args?.data?.xero_approval_checked_at) {
+          const id = args.where?.id;
+          if (id) {
+            const rec = candidateStore.find((r) => r.id === id);
+            if (rec) {
+              rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
+            }
           }
         }
+        return { count: 1 };
       }
-      return { count: 1 };
-    });
+    );
     mocks.fetchLeaveApplicationStatusForRegion.mockResolvedValue({
       ok: true,
       value: { approvedAt: null, rawResponse: {}, status: "APPROVED" },
@@ -838,8 +858,10 @@ describe("reconcile Xero approval state bounding", () => {
       await vi.runAllTimersAsync();
       await promise;
       for (const call of mocks.fetchLeaveApplicationStatusForRegion.mock
-        .calls as any[]) {
-        checkedRemoteIds.add(call[1]?.xeroLeaveApplicationId);
+        .calls as [unknown, { xeroLeaveApplicationId?: string }][]) {
+        if (call[1]?.xeroLeaveApplicationId) {
+          checkedRemoteIds.add(call[1].xeroLeaveApplicationId);
+        }
       }
       mocks.fetchLeaveApplicationStatusForRegion.mockClear();
     }

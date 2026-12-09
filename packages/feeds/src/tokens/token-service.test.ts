@@ -114,9 +114,9 @@ const baseInput = {
   feedId: "71000000-0000-4000-8000-000000000001",
   organisationId: "71000000-0000-4000-8000-000000000002",
 };
-const TOKEN_HASH_PATTERN = /^[a-f0-9]{64}$/;
-const TOKEN_PATTERN = /^[A-Za-z0-9_-]{40}$/;
-const SIGNED_TOKEN_PATTERN = /^tc1\.[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/;
+const TOKEN_HASH_PATTERN = /^[a-f0-9]{64}$/u;
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{40}$/u;
+const SIGNED_TOKEN_PATTERN = /^tc1\.[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/u;
 
 beforeEach(() => {
   vi.clearAllMocks();

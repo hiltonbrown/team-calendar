@@ -7,6 +7,10 @@
   ],
   "linter": {
     "rules": {
+      "correctness": {
+        // False positive on component fixtures defined inside vi.hoisted().
+        "noComponentHookFactories": "off"
+      },
       "performance": {
         "noBarrelFile": "off",
         // 240 sites. React 19 with the React Compiler makes manual useCallback
@@ -18,6 +22,25 @@
         // concurrent requests per organisation, so the rule's suggested
         // Promise.all rewrite would breach the documented limit.
         "noAwaitInLoops": "off"
+      },
+      "style": {
+        "noExcessiveClassesPerFile": "off",
+        "useDomQuerySelector": "off",
+        // Vitest files intentionally place vi.mock() / vi.hoisted() before imports.
+        "useImportsFirst": "off",
+        "useNamedCaptureGroup": "off",
+        "useThisInClassMethods": "off",
+        "useUnicodeRegex": "off",
+        "useVarsOnTop": "off"
+      },
+      "suspicious": {
+        // Flags intentional CSS features (e.g. view-transition-name, transform-box).
+        "useBaseline": "off",
+        "noDuplicateSelectors": "off",
+        "noImportCycles": "off",
+        "noLoopFunc": "off",
+        // Flags intentional `while (true)` pagination/iteration loops.
+        "noUnnecessaryConditions": "off"
       }
     }
   },

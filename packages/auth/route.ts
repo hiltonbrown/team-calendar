@@ -37,12 +37,12 @@ const publicMemberFields = [
   "role",
   "createdAt",
 ];
-const authPathPrefix = /^\/api\/auth/;
+const authPathPrefix = /^\/api\/auth/u;
 const allowedPaths = [
-  /^\/(?:ok|error|sign-up\/email|get-session|sign-out|sign-in\/(?:email|social|magic-link)|magic-link\/verify|send-verification-email|verify-email|request-password-reset|reset-password|change-password|link-social|unlink-account|list-accounts|update-user)$/,
-  /^\/reset-password\/[^/]+$/,
-  /^\/callback\/(?:xero-auth)$/,
-  /^\/organization\/(?:list|get-full-organization|get-active-member|get-active-member-role|set-active)$/,
+  /^\/(?:ok|error|sign-up\/email|get-session|sign-out|sign-in\/(?:email|social|magic-link)|magic-link\/verify|send-verification-email|verify-email|request-password-reset|reset-password|change-password|link-social|unlink-account|list-accounts|update-user)$/u,
+  /^\/reset-password\/[^/]+$/u,
+  /^\/callback\/(?:xero-auth)$/u,
+  /^\/organization\/(?:list|get-full-organization|get-active-member|get-active-member-role|set-active)$/u,
 ];
 const record = (value: unknown): value is Record<string, unknown> =>
   Boolean(value && typeof value === "object" && !Array.isArray(value));

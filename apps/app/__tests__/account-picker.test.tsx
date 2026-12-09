@@ -43,9 +43,9 @@ const accounts = [
   },
 ];
 
-const firstAccount = /Acme Account/;
-const secondAccount = /Second Account/;
-const noAccount = /No account is available/;
+const firstAccount = /Acme Account/u;
+const secondAccount = /Second Account/u;
+const noAccount = /No account is available/u;
 
 describe("account selection", () => {
   beforeEach(() => {

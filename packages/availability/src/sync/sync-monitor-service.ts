@@ -246,7 +246,7 @@ type DispatchManualSyncInput = z.infer<typeof DispatchManualSyncSchema>;
 type ExportFailedRecordsCsvInput = z.infer<typeof ExportFailedRecordsCsvSchema>;
 type CancelRunInput = z.infer<typeof CancelRunSchema>;
 const CSV_EXPORT_LIMIT = 50_000;
-const CSV_ESCAPE_PATTERN = /[",\r\n]/;
+const CSV_ESCAPE_PATTERN = /[",\r\n]/u;
 const SUCCESS_STATUSES: SyncRunStatus[] = ["succeeded", "partial_success"];
 const syncRunTypes: SyncRunType[] = [
   "approval_state_reconciliation",

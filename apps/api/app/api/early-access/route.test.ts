@@ -30,7 +30,7 @@ vi.mock("@repo/analytics/server", () => ({
 vi.mock("@repo/observability/log", () => ({ log: { error: vi.fn() } }));
 
 const { POST } = await import("./route");
-const earlyAccessReferencePattern = /^EA-/;
+const earlyAccessReferencePattern = /^EA-/u;
 const valid = {
   calendarClient: "google",
   companySize: "8-30",

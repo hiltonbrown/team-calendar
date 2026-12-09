@@ -3,10 +3,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CalendarEventChip } from "./calendar-event-chip";
 
 const LEAVE_EVENT_NAME =
-  /Ari Report, Annual leave.*Source: Team Calendar leave.*Status: Approved/i;
+  /Ari Report, Annual leave.*Source: Team Calendar leave.*Status: Approved/iu;
 const MANUAL_EVENT_NAME =
-  /Kai Manual, Training.*Source: Manual availability.*Status: Approved/i;
-const FAILED_EVENT_NAME = /Ari Report, Annual leave.*Status: Sync failed/i;
+  /Kai Manual, Training.*Source: Manual availability.*Status: Approved/iu;
+const FAILED_EVENT_NAME = /Ari Report, Annual leave.*Status: Sync failed/iu;
 
 describe("CalendarEventChip", () => {
   afterEach(() => cleanup());

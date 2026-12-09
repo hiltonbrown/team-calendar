@@ -53,7 +53,7 @@ const organisationId = "00000000-0000-4000-8000-000000000001";
 const connectionId = "00000000-0000-4000-8000-000000000002";
 const personId = "00000000-0000-4000-8000-000000000003";
 const teamId = "00000000-0000-4000-8000-000000000004";
-const JANE_DOE_PATTERN = /Jane Doe/;
+const JANE_DOE_PATTERN = /Jane Doe/u;
 const defaultFilters: PeopleFilterInput = PeopleFilterSchema.parse({});
 const samplePerson: PersonListItem = {
   archivedAt: null,

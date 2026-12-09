@@ -8,9 +8,9 @@ import {
   REQUIRED_GLOBAL_KEY_COUNTS,
 } from "./manifest-fixtures.js";
 
-const PLAN_ID_KEY = /^plan_id:[0-9a-f-]{36}$/;
-const PROVIDER_APP_KEY = /^provider_app:release_provider_app_/;
-const STRIPE_EVENT_KEY = /^stripe_event:evt_release_/;
+const PLAN_ID_KEY = /^plan_id:[0-9a-f-]{36}$/u;
+const PROVIDER_APP_KEY = /^provider_app:release_provider_app_/u;
+const STRIPE_EVENT_KEY = /^stripe_event:evt_release_/u;
 const runId = "018f47d8-3c0a-7f95-8c77-44f4be5c3210";
 let sequence = 0;
 const uuid = () => {

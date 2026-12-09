@@ -138,7 +138,7 @@ const OnboardingPage = async ({ searchParams }: OnboardingPageProps) => {
       />
       {previous ? (
         <Link
-          className="inline-flex min-h-11 w-fit items-center gap-1 font-medium text-label-lg text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="text-label-lg text-muted-foreground hover:text-foreground inline-flex min-h-11 w-fit items-center gap-1 font-medium underline-offset-4 hover:underline"
           href={withOrg(`/onboarding?step=${previous.id}`, orgQueryValue)}
         >
           <ChevronLeftIcon aria-hidden="true" className="size-4" />

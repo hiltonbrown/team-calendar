@@ -174,7 +174,7 @@ export function FeedDetail({
       {message && !confirmation ? (
         <p
           aria-live={message.tone === "error" ? "assertive" : "polite"}
-          className="rounded-xl bg-muted p-3 text-body-sm"
+          className="bg-muted text-body-sm rounded-xl p-3"
           role={message.tone === "error" ? "alert" : "status"}
         >
           {message.text}
@@ -187,11 +187,11 @@ export function FeedDetail({
             {feedPrivacyLabel(detail.privacyMode)}
           </Badge>
         </div>
-        <h2 className="mt-3 font-semibold text-foreground text-title-lg">
+        <h2 className="text-foreground text-title-lg mt-3 font-semibold">
           {detail.name}
         </h2>
         {detail.description ? (
-          <p className="mt-1 text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground mt-1">
             {detail.description}
           </p>
         ) : null}
@@ -210,13 +210,13 @@ export function FeedDetail({
 
       <section
         aria-labelledby="feed-subscribe-heading"
-        className="space-y-4 rounded-xl bg-muted p-5"
+        className="bg-muted space-y-4 rounded-xl p-5"
       >
-        <h3 className="font-semibold text-title-md" id="feed-subscribe-heading">
+        <h3 className="text-title-md font-semibold" id="feed-subscribe-heading">
           Add to your calendar
         </h3>
         {detail.status === "paused" ? (
-          <p className="flex items-center gap-2 text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground flex items-center gap-2">
             <PauseIcon aria-hidden="true" className="size-4" />
             This feed is paused and not updating subscribed calendars.
           </p>
@@ -243,7 +243,7 @@ export function FeedDetail({
       </section>
 
       {canManage && detail.status !== "archived" ? (
-        <details className="rounded-xl bg-muted p-5 text-label-lg">
+        <details className="bg-muted text-label-lg rounded-xl p-5">
           <summary className="cursor-pointer font-semibold">
             Feed settings
           </summary>
@@ -262,12 +262,12 @@ export function FeedDetail({
         </details>
       ) : null}
 
-      <section className="rounded-xl bg-muted p-5">
-        <h3 className="font-semibold text-title-md">Preview and visibility</h3>
+      <section className="bg-muted rounded-xl p-5">
+        <h3 className="text-title-md font-semibold">Preview and visibility</h3>
         <PreviewTabs errors={previewErrors} previews={previews} />
       </section>
 
-      <details className="rounded-xl bg-muted p-5 text-label-lg">
+      <details className="bg-muted text-label-lg rounded-xl p-5">
         <summary className="cursor-pointer font-semibold">
           Scope and privacy
         </summary>
@@ -283,10 +283,10 @@ export function FeedDetail({
           </section>
           <section>
             <h3 className="font-medium">Privacy</h3>
-            <p className="mt-1 text-muted-foreground">
+            <p className="text-muted-foreground mt-1">
               {feedPrivacyDescription(detail.privacyMode)}
             </p>
-            <p className="mt-1 text-muted-foreground">
+            <p className="text-muted-foreground mt-1">
               Public holidays are{" "}
               {detail.includesPublicHolidays ? "included" : "not included"}.
             </p>
@@ -338,7 +338,7 @@ function TokenLifecycle({
   onTransition: (action: "archive" | "pause" | "restore" | "resume") => void;
 }) {
   return (
-    <details className="rounded-xl bg-muted p-5 text-label-lg">
+    <details className="bg-muted text-label-lg rounded-xl p-5">
       <summary className="cursor-pointer font-semibold">
         Token history and lifecycle
       </summary>
@@ -346,7 +346,7 @@ function TokenLifecycle({
         <ul className="mt-4 space-y-2">
           {detail.tokenHistory.map((token) => (
             <li
-              className="flex flex-wrap items-center justify-between gap-2 text-label-md"
+              className="text-label-md flex flex-wrap items-center justify-between gap-2"
               key={token.id}
             >
               <span className="font-mono">••••{token.id.slice(-4)}</span>
@@ -360,9 +360,9 @@ function TokenLifecycle({
           ))}
         </ul>
       ) : (
-        <p className="mt-4 text-muted-foreground">No prior tokens.</p>
+        <p className="text-muted-foreground mt-4">No prior tokens.</p>
       )}
-      <p className="mt-4 text-label-md text-muted-foreground">
+      <p className="text-label-md text-muted-foreground mt-4">
         {detail.activeTokenHint
           ? `Active token created ${formatDate(detail.activeTokenHint.createdAt)}${detail.activeTokenHint.lastUsedAt ? `, last used ${formatDate(detail.activeTokenHint.lastUsedAt)}` : ", never used"}`
           : "This feed has no active token."}
@@ -626,16 +626,16 @@ function PreviewContents({
     <>
       {events.map((event) => (
         <div
-          className="rounded-2xl bg-background p-3 text-label-lg"
+          className="bg-background text-label-lg rounded-2xl p-3"
           key={event.sourceRecordId}
         >
           <div className="font-medium">{event.summary}</div>
-          <div className="mt-1 text-label-md text-muted-foreground">
+          <div className="text-label-md text-muted-foreground mt-1">
             {formatDate(new Date(event.startsAt))} to{" "}
             {formatDate(new Date(event.endsAt))}
           </div>
           {event.description ? (
-            <p className="mt-2 text-muted-foreground">{event.description}</p>
+            <p className="text-muted-foreground mt-2">{event.description}</p>
           ) : null}
         </div>
       ))}

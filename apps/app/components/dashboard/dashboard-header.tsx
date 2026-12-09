@@ -58,12 +58,12 @@ export function DashboardHeader({
   secondaryAction,
 }: DashboardHeaderProps) {
   return (
-    <section className="-mx-4 flex flex-wrap items-end justify-between gap-4 bg-surface-container-low px-4 py-6 sm:-mx-6 sm:px-6">
+    <section className="bg-surface-container-low -mx-4 flex flex-wrap items-end justify-between gap-4 px-4 py-6 sm:-mx-6 sm:px-6">
       <div className="min-w-0 space-y-1.5">
-        <p className="font-medium text-label-lg text-on-surface-variant">
+        <p className="text-label-lg text-on-surface-variant font-medium">
           {[dateLabel, locationLabel].filter(Boolean).join(" · ")}
         </p>
-        <h1 className="text-balance font-semibold text-headline-md text-on-surface leading-tight tracking-tight">
+        <h1 className="text-headline-md text-on-surface leading-tight font-semibold tracking-tight text-balance">
           Dashboard
         </h1>
         <p className="text-body-md text-on-surface-variant">{scopeLine}</p>

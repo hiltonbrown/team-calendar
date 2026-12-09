@@ -5,7 +5,7 @@ const TIMELINE_ROW_COUNT = 6;
 function Block({ className }: { className: string }) {
   return (
     <div
-      className={`animate-pulse rounded-xl bg-muted motion-reduce:animate-none ${className}`}
+      className={`bg-muted animate-pulse rounded-xl motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -19,12 +19,12 @@ export function DashboardSkeleton() {
   return (
     <div aria-busy="true" className="space-y-6" role="status">
       <span className="sr-only">Loading dashboard</span>
-      <div className="-mx-4 space-y-2 bg-surface-container-low px-4 py-6 sm:-mx-6 sm:px-6">
+      <div className="bg-surface-container-low -mx-4 space-y-2 px-4 py-6 sm:-mx-6 sm:px-6">
         <Block className="h-4 w-64" />
         <Block className="h-8 w-44" />
         <Block className="h-4 w-52" />
       </div>
-      <div className="space-y-3 rounded-xl bg-surface-container-low p-6">
+      <div className="bg-surface-container-low space-y-3 rounded-xl p-6">
         <div className="flex items-center gap-2.5">
           <Block className="size-11 rounded-md" />
           <Block className="size-11 rounded-md" />

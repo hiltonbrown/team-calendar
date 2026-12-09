@@ -355,7 +355,7 @@ export async function sendInvitesAction(
   return { ok: true, value: { results } };
 }
 
-const ALREADY_INVITED = /already/i;
+const ALREADY_INVITED = /already/iu;
 
 function inviteFailureReason(message: string): string {
   return ALREADY_INVITED.test(message)

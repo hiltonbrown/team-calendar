@@ -25,9 +25,9 @@ vi.mock("@/app/(authenticated)/feeds/_actions", () => ({
 
 const { CalendarStep } = await import("./calendar-step");
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const ORG_INSTEAD = /organisation's calendar instead/;
-const FEED_LIMIT = /active feed limit/;
-const EXISTING_PAUSED = /paused or has no active link/;
+const ORG_INSTEAD = /organisation's calendar instead/u;
+const FEED_LIMIT = /active feed limit/u;
+const EXISTING_PAUSED = /paused or has no active link/u;
 const orgFeed = {
   name: "All staff",
   subscribeUrl: "https://api.test/ical/org.ics",

@@ -153,9 +153,9 @@ if (!(tenant.accountId && otherTenant.accountId && fixture.tenants[2])) {
   throw new Error("Feeds live fixture tenants were not allocated");
 }
 const accountIds = [tenant.accountId, otherTenant.accountId];
-const TOKEN_PATTERN = /^tc1\.[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/;
+const TOKEN_PATTERN = /^tc1\.[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/u;
 const INITIAL_TOKEN_EXISTS_PATTERN =
-  /^This feed already has (an active )?token\.$/;
+  /^This feed already has (an active )?token\.$/u;
 
 describe("feed services", () => {
   beforeEach(async () => {
@@ -236,8 +236,8 @@ describe("feed services", () => {
       throw new Error(rendered.error.message);
     }
     expect(rendered.value.status).toBe("active");
-    expect(rendered.value.body.match(/BEGIN:VEVENT/g)).toHaveLength(2);
-    const uidLines = rendered.value.body.match(/^UID:.+$/gm) ?? [];
+    expect(rendered.value.body.match(/BEGIN:VEVENT/gu)).toHaveLength(2);
+    const uidLines = rendered.value.body.match(/^UID:.+$/gmu) ?? [];
     expect(new Set(uidLines).size).toBe(2);
     expect(rendered.value.body).not.toContain("private payroll note");
     expect(rendered.value.body).not.toContain("private salary");
@@ -1764,7 +1764,7 @@ describe("feed services", () => {
     if (!rendered.ok) {
       throw new Error(rendered.error.message);
     }
-    expect(rendered.value.body.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+    expect(rendered.value.body.match(/BEGIN:VEVENT/gu)).toHaveLength(2);
     await expect(
       withTestTenantResult(
         tenantTestAccount({

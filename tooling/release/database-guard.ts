@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 
-const LEADING_SLASH = /^\//;
-const TRAILING_SLASH = /\/$/;
+const LEADING_SLASH = /^\//u;
+const TRAILING_SLASH = /\/$/u;
 
 export const LIVE_DATABASE_ACKNOWLEDGEMENT =
   "I_ACKNOWLEDGE_LIVE_MUTATION" as const;
@@ -10,7 +10,7 @@ export const LIVE_DATABASE_ACKNOWLEDGEMENT =
 const manifestSchema = z
   .object({
     active: z.literal(true),
-    candidateSha: z.string().regex(/^[0-9a-f]{7,40}$/),
+    candidateSha: z.string().regex(/^[0-9a-f]{7,40}$/u),
     consumerIsolation: z
       .object({
         activeApps: z.literal(0),
@@ -26,7 +26,7 @@ const manifestSchema = z
       .optional(),
     durableManifestConfirmed: z.literal(true),
     mode: z.literal("database-fixture").optional(),
-    namespace: z.string().regex(/^release:run:[0-9a-f-]{36}$/),
+    namespace: z.string().regex(/^release:run:[0-9a-f-]{36}$/u),
     owned: z.object({
       accountIds: z.array(z.string()).default([]),
       globalKeys: z.array(z.string()).default([]),

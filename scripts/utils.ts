@@ -5,7 +5,7 @@ import { join } from "node:path";
 export const url = "https://github.com/vercel/next-forge";
 
 export const cleanFileName = (file: string) =>
-  file.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\\/g, "/");
+  file.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"').replace(/\\/gu, "/");
 
 export const shellOption = process.platform === "win32";
 
@@ -51,13 +51,13 @@ export const allInternalContent = [
   ...internalContentFiles,
 ];
 
-export const semver = /^\d+\.\d+\.\d+$/;
+export const semver = /^\d+\.\d+\.\d+$/u;
 
 export const tempDirName = "next-forge-update";
 
 export const getAvailableVersions = async (): Promise<string[]> => {
   const changelog = await readFile("CHANGELOG.md", "utf-8");
-  const versionRegex = /# v(\d+\.\d+\.\d+)/g;
+  const versionRegex = /# v(\d+\.\d+\.\d+)/gu;
   const matches = [...changelog.matchAll(versionRegex)];
 
   return matches

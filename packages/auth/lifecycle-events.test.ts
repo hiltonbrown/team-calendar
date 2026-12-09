@@ -17,7 +17,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@repo/analytics/server", () => ({ analytics: mocks.analytics }));
 vi.mock("@repo/observability/log", () => ({ log: { error: mocks.error } }));
 const eventUuidPattern =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const identity = {
   auditId: "ce2b6f3c-80d8-4fd7-b20b-2b9fb28f9c83",
   occurredAt: new Date("2026-10-25T05:00:00.000Z"),

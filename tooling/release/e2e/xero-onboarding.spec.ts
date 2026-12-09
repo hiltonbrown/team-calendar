@@ -2,13 +2,13 @@ import { withOrg } from "../../../apps/app/lib/navigation/org-url.js";
 import { releaseEnvironment } from "./environment.js";
 import { expect, test, useRole } from "./fixture.js";
 
-const CONNECT_HEADING_REGEX = /Connect Xero Payroll|Xero Payroll/i;
-const CONNECT_BUTTON_REGEX = /Connect Organisation|Connect Xero/i;
-const SETTINGS_XERO_URL_REGEX = /.*\/settings\/integrations\/xero/;
-const MATCHES_HEADING_REGEX = /Review People Matches|Review People/i;
-const RESOLVE_BUTTON_REGEX = /Link records|Keep separate/i;
-const NO_MATCHES_COPY_REGEX = /No people need review|All people matched/i;
-const STATUS_COPY_REGEX = /Leave synced|Sync delayed|Xero is not connected/i;
+const CONNECT_HEADING_REGEX = /Connect Xero Payroll|Xero Payroll/iu;
+const CONNECT_BUTTON_REGEX = /Connect Organisation|Connect Xero/iu;
+const SETTINGS_XERO_URL_REGEX = /.*\/settings\/integrations\/xero/u;
+const MATCHES_HEADING_REGEX = /Review People Matches|Review People/iu;
+const RESOLVE_BUTTON_REGEX = /Link records|Keep separate/iu;
+const NO_MATCHES_COPY_REGEX = /No people need review|All people matched/iu;
+const STATUS_COPY_REGEX = /Leave synced|Sync delayed|Xero is not connected/iu;
 
 // Plan 159 Step 8: E2E assertions for guided Xero onboarding and shared connection.
 // Requires the deployed candidate and explicitly owned release fixtures.

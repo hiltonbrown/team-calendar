@@ -1,4 +1,4 @@
-const WHITESPACE_PATTERN = /\s+/;
+const WHITESPACE_PATTERN = /\s+/u;
 
 export interface CurrentUserProfileInput {
   avatarUrl?: string | null;

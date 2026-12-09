@@ -5,7 +5,7 @@ import {
   blogPostRegistry,
 } from "@/src/content/blog/posts";
 
-const calendarDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+const calendarDatePattern = /^\d{4}-\d{2}-\d{2}$/u;
 const blogDateFormatter = new Intl.DateTimeFormat("en-AU", {
   day: "numeric",
   month: "long",

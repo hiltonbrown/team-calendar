@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const ORIGINAL_ENV = { ...process.env };
-const SIGNING_KEY_ERROR = /INNGEST_SIGNING_KEY/;
-const EVENT_KEY_ERROR = /INNGEST_EVENT_KEY/;
+const SIGNING_KEY_ERROR = /INNGEST_SIGNING_KEY/u;
+const EVENT_KEY_ERROR = /INNGEST_EVENT_KEY/u;
 
 beforeEach(() => {
   vi.resetModules();

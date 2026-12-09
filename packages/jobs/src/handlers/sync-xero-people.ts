@@ -65,7 +65,7 @@ type JsonValue =
       [key: string]: JsonValue;
     };
 const BATCH_SIZE = 50;
-const UUID_REGEX = /^[0-9a-fA-F-]{36}$/;
+const UUID_REGEX = /^[0-9a-fA-F-]{36}$/u;
 export const syncXeroPeopleFunction: InngestFunction.Any =
   inngest.createFunction(
     {

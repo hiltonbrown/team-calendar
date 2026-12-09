@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CalendarMonthView } from "./calendar-month-view";
 
-const TRUNCATION_COPY = /Showing 1 of 250 people/;
+const TRUNCATION_COPY = /Showing 1 of 250 people/u;
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),

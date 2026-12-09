@@ -11,10 +11,10 @@ const migration = readFileSync(
 );
 
 const destructiveSql =
-  /\b(?:DROP|TRUNCATE|DELETE|UPDATE)\b(?! CASCADE| RESTRICT| SET NULL)/;
-const tenantAuthGrant = /GRANT[\s\S]*team_calendar_app/i;
+  /\b(?:DROP|TRUNCATE|DELETE|UPDATE)\b(?! CASCADE| RESTRICT| SET NULL)/u;
+const tenantAuthGrant = /GRANT[\s\S]*team_calendar_app/iu;
 const unwantedAuthTables =
-  /CREATE TABLE "(?:teams|team_members|organization_roles)"/;
+  /CREATE TABLE "(?:teams|team_members|organization_roles)"/u;
 const authTables = [
   "account_invitations",
   "account_members",
@@ -30,12 +30,12 @@ const authTables = [
 describe("Better Auth server migration", () => {
   it("adds only the isolated auth storage, preserving Clerk-era domain data", () => {
     const created = Array.from(
-      migration.matchAll(/CREATE TABLE "([a-z_]+)"/g),
+      migration.matchAll(/CREATE TABLE "([a-z_]+)"/gu),
       (match) => match[1]
     );
     expect(created.sort()).toEqual(authTables);
     expect(migration).not.toMatch(destructiveSql);
-    for (const match of migration.matchAll(/ALTER TABLE "([a-z_]+)"/g)) {
+    for (const match of migration.matchAll(/ALTER TABLE "([a-z_]+)"/gu)) {
       expect(authTables).toContain(match[1]);
     }
   });

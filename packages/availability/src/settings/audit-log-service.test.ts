@@ -2,7 +2,7 @@ import { withTenantResult as withTestTenantResult } from "@repo/database/tenant-
 import { tenantTestAccount } from "@repo/database/test-fixtures/tenant-scope";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const AUDIT_FILENAME_PATTERN = /^audit-log-\d{4}-\d{2}-\d{2}-/;
+const AUDIT_FILENAME_PATTERN = /^audit-log-\d{4}-\d{2}-\d{2}-/u;
 
 const mocks = vi.hoisted(() => ({
   auditCount: vi.fn(),

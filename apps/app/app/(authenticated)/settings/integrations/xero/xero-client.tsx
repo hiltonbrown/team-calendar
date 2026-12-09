@@ -177,7 +177,7 @@ export const XeroClient = ({
       ) : null}
       {disconnectMessage !== null && (
         <Alert
-          className="rounded-[20px] border-0 bg-surface-container"
+          className="bg-surface-container rounded-[20px] border-0"
           role="status"
         >
           <AlertDescription>{disconnectMessage}</AlertDescription>
@@ -299,8 +299,8 @@ export const XeroClient = ({
               </div>
 
               {tenant ? (
-                <details className="rounded-xl bg-muted/30 p-4">
-                  <summary className="cursor-pointer rounded-xl font-medium text-label-lg focus-visible:outline-[3px] focus-visible:outline-ring">
+                <details className="bg-muted/30 rounded-xl p-4">
+                  <summary className="text-label-lg focus-visible:outline-ring cursor-pointer rounded-xl font-medium focus-visible:outline-[3px]">
                     Manual sync options
                   </summary>
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -327,8 +327,8 @@ export const XeroClient = ({
               ) : null}
 
               {connection ? (
-                <details className="rounded-xl bg-muted/30 p-4">
-                  <summary className="cursor-pointer rounded-xl font-medium text-label-lg focus-visible:outline-[3px] focus-visible:outline-ring">
+                <details className="bg-muted/30 rounded-xl p-4">
+                  <summary className="text-label-lg focus-visible:outline-ring cursor-pointer rounded-xl font-medium focus-visible:outline-[3px]">
                     Connection controls
                   </summary>
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -449,9 +449,9 @@ function formatTimestamp(value: Date | null): string {
 }
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted/30 p-3">
+    <div className="bg-muted/30 rounded-xl p-3">
       <p className="text-label-md text-muted-foreground">{label}</p>
-      <p className="font-medium text-body-sm">{value}</p>
+      <p className="text-body-sm font-medium">{value}</p>
     </div>
   );
 }

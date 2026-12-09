@@ -52,7 +52,7 @@ export function AcceptInvitationForm({
     >
       {Boolean(problem) && (
         <p
-          className="rounded-xl bg-error-container p-3 text-body-sm text-on-error-container"
+          className="bg-error-container text-body-sm text-on-error-container rounded-xl p-3"
           role="alert"
         >
           {problem}
@@ -67,14 +67,14 @@ export function AcceptInvitationForm({
       >
         {pending ? "Joining Account…" : "Accept invitation"}
       </Button>
-      <p className="text-center text-body-sm">
+      <p className="text-body-sm text-center">
         <AuthLink
           href={`/sign-in?${new URLSearchParams({ invitationId, returnTo: `/accept-invitation/${invitationId}` })}`}
         >
           Use a different email
         </AuthLink>
       </p>
-      <p className="text-center text-body-sm">
+      <p className="text-body-sm text-center">
         <AuthLink href="/select-account">Choose another Account</AuthLink>
       </p>
     </AuthFrame>

@@ -2,11 +2,11 @@ import { withOrg } from "../../../apps/app/lib/navigation/org-url.js";
 import { releaseEnvironment } from "./environment.js";
 import { expect, test, useRole } from "./fixture.js";
 
-const APPROVALS_HEADING_REGEX = /Leave Approvals|Approvals/i;
-const APPROVE_BUTTON_REGEX = /Approve/i;
-const CONFIRM_MODAL_REGEX = /Confirm Approval|Approve/i;
-const CONFIRM_BUTTON_REGEX = /Confirm|Approve/i;
-const APPROVED_STATUS_REGEX = /Approved|Leave approved/i;
+const APPROVALS_HEADING_REGEX = /Leave Approvals|Approvals/iu;
+const APPROVE_BUTTON_REGEX = /Approve/iu;
+const CONFIRM_MODAL_REGEX = /Confirm Approval|Approve/iu;
+const CONFIRM_BUTTON_REGEX = /Confirm|Approve/iu;
+const APPROVED_STATUS_REGEX = /Approved|Leave approved/iu;
 
 // Plan 159 Step 8: E2E assertions for two-way Xero leave lifecycle and approval workflow roundtrip.
 // Requires the deployed candidate and explicitly owned release fixtures.

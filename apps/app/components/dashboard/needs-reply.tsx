@@ -41,11 +41,11 @@ export function NeedsReply({ orgQueryValue, state }: NeedsReplyProps) {
       <ul className="space-y-2">
         {notifications.map((notification) => (
           <li
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-surface-container-low px-4 py-3"
+            className="bg-surface-container-low flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg px-4 py-3"
             key={notification.notificationId}
           >
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="font-medium text-on-surface text-title-sm">
+              <p className="text-on-surface text-title-sm font-medium">
                 {notification.title}
               </p>
               <p className="text-body-sm text-on-surface-variant">

@@ -2,12 +2,12 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CalendarSyncStatus } from "./calendar-sync-status";
 
-const LEAVE_SYNCED_REGEX = /Leave synced/;
-const NOT_LINKED_REGEX = /Your account is not linked/;
+const LEAVE_SYNCED_REGEX = /Leave synced/u;
+const NOT_LINKED_REGEX = /Your account is not linked/u;
 const NOT_LINKED_FULL_REGEX =
-  /Your account is not linked to a person in this organisation/;
-const STALE_NOTICE_REGEX = /Sync delayed: leave may be stale/;
-const SYNC_ERROR_REGEX = /Sync issue: Rate limit exceeded/;
+  /Your account is not linked to a person in this organisation/u;
+const STALE_NOTICE_REGEX = /Sync delayed: leave may be stale/u;
+const SYNC_ERROR_REGEX = /Sync issue: Rate limit exceeded/u;
 
 describe("CalendarSyncStatus", () => {
   afterEach(() => cleanup());

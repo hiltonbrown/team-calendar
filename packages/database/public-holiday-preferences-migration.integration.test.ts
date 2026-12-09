@@ -10,7 +10,7 @@ import { assertTestDatabaseConnectionAllowed } from "./src/live-test-guard";
 // Runs the bundled-holiday data migration against a throwaway database so the
 // pre-migration shape (jurisdictions, assignments, Nager rows) can be seeded.
 const DATA_MIGRATION = "20261009025909_replace_imported_public_holidays";
-const MIGRATION_DIRECTORY = /^\d{14}_/;
+const MIGRATION_DIRECTORY = /^\d{14}_/u;
 const migrationsDir = join(import.meta.dirname, "prisma", "migrations");
 const migrations = readdirSync(migrationsDir)
   .filter((name) => MIGRATION_DIRECTORY.test(name))

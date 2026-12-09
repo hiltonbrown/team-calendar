@@ -145,12 +145,12 @@ const FeedsPage = async ({ searchParams }: FeedsPageProps) => {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2
-              className="font-semibold text-foreground text-title-lg"
+              className="text-foreground text-title-lg font-semibold"
               id="all-feeds-heading"
             >
               All feeds
             </h2>
-            <p className="mt-1 text-body-sm text-muted-foreground">
+            <p className="text-body-sm text-muted-foreground mt-1">
               {total} {total === 1 ? "feed" : "feeds"} active or paused,
               including {personal} personal {personal === 1 ? "feed" : "feeds"}.
               Last fetched shows when a calendar app last updated from the feed.

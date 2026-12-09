@@ -16,7 +16,7 @@ interface Depth {
   parentheses: number;
   typeBraces: number;
 }
-const CLOSING_ANGLES = /^>{1,3}$/;
+const CLOSING_ANGLES = /^>{1,3}$/u;
 const TYPE_PREFIXES = new Set([
   SyntaxKind.ColonToken,
   SyntaxKind.BarToken,

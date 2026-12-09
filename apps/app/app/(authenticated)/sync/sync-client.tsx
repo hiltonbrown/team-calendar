@@ -195,7 +195,7 @@ export function SyncClient({
       {message ? (
         <div
           aria-live={message.tone === "error" ? "assertive" : "polite"}
-          className="rounded-2xl bg-muted px-4 py-3 text-label-lg"
+          className="bg-muted text-label-lg rounded-2xl px-4 py-3"
           role={message.tone === "error" ? "alert" : "status"}
         >
           {message.text}
@@ -228,7 +228,7 @@ export function SyncClient({
       <section className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-semibold text-title-lg">Run history</h2>
+            <h2 className="text-title-lg font-semibold">Run history</h2>
             <p className="text-body-sm text-muted-foreground">
               Runs are ordered from newest to oldest.
             </p>
@@ -261,7 +261,7 @@ export function SyncClient({
             }
           />
         ) : (
-          <div className="overflow-hidden rounded-2xl bg-muted">
+          <div className="bg-muted overflow-hidden rounded-2xl">
             <div className="space-y-3 p-3 md:hidden">
               {runs.map((run) => (
                 <RunHistoryCard
@@ -274,14 +274,14 @@ export function SyncClient({
             <section
               aria-describedby="sync-history-scroll-hint"
               aria-label="Sync run history table"
-              className="hidden overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:block"
+              className="focus-visible:ring-ring hidden overflow-x-auto focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:block"
               // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to scroll the wide history table
               tabIndex={0}
             >
               <p className="sr-only" id="sync-history-scroll-hint">
                 Scroll horizontally to review every run detail column.
               </p>
-              <table className="w-full min-w-[920px] text-left text-label-lg">
+              <table className="text-label-lg w-full min-w-[920px] text-left">
                 <thead className="text-muted-foreground">
                   <tr>
                     <th className="p-4 font-medium">Tenant</th>
@@ -295,7 +295,7 @@ export function SyncClient({
                     <th className="p-4 font-medium">View</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-background">
+                <tbody className="divide-background divide-y">
                   {runs.map((run) => (
                     <tr key={run.id}>
                       <td className="p-4">{run.tenantName}</td>
@@ -315,7 +315,7 @@ export function SyncClient({
                         <span
                           className={
                             run.recordsFailed > 0
-                              ? "font-medium text-destructive"
+                              ? "text-destructive font-medium"
                               : ""
                           }
                         >
@@ -384,7 +384,7 @@ function TenantCard({
   return (
     <article
       aria-labelledby={titleId}
-      className="space-y-4 rounded-2xl bg-muted p-5"
+      className="bg-muted space-y-4 rounded-2xl p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -440,10 +440,10 @@ function TenantCard({
 
       {hasPartialSuccessWarning ? (
         <div
-          className="flex flex-col gap-3 rounded-2xl bg-warning-container p-4 text-on-warning-container"
+          className="bg-warning-container text-on-warning-container flex flex-col gap-3 rounded-2xl p-4"
           role="alert"
         >
-          <div className="flex items-center gap-2 font-medium text-label-lg">
+          <div className="text-label-lg flex items-center gap-2 font-medium">
             <AlertTriangleIcon aria-hidden="true" className="size-4" />
             Xero sync partially completed
           </div>
@@ -474,10 +474,10 @@ function TenantCard({
 
       <div className="space-y-2">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-          <label className="grid flex-1 gap-1 text-label-lg" htmlFor={selectId}>
+          <label className="text-label-lg grid flex-1 gap-1" htmlFor={selectId}>
             <span className="text-muted-foreground">Sync type</span>
             <select
-              className="h-9 w-full rounded-xl bg-background px-3 text-label-lg outline-none ring-ring focus-visible:ring-2"
+              className="bg-background text-label-lg ring-ring h-9 w-full rounded-xl px-3 outline-none focus-visible:ring-2"
               disabled={pendingSelected}
               id={selectId}
               onChange={(event) => {
@@ -530,7 +530,7 @@ function RunHistoryCard({
   run: RunListItem;
 }) {
   return (
-    <article className="space-y-3 rounded-xl bg-background p-4">
+    <article className="bg-background space-y-3 rounded-xl p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="truncate font-medium">{run.tenantName}</h3>
@@ -540,7 +540,7 @@ function RunHistoryCard({
         </div>
         <StatusBadge status={run.status} />
       </div>
-      <dl className="grid grid-cols-2 gap-3 text-label-lg">
+      <dl className="text-label-lg grid grid-cols-2 gap-3">
         <div>
           <dt className="text-muted-foreground">Started</dt>
           <dd>{formatDateTime(run.startedAt)}</dd>
@@ -654,7 +654,7 @@ function FilterBar({
   };
 
   return (
-    <div className="space-y-3 rounded-2xl bg-muted p-3">
+    <div className="bg-muted space-y-3 rounded-2xl p-3">
       <div className="flex flex-wrap items-end gap-2">
         <SelectFilter
           label="Tenant"
@@ -733,13 +733,13 @@ function SelectFilter({
   options: Array<{ label: string; value: string }>;
   value: string;
 }) {
-  const fieldId = `sync-filter-${label.toLowerCase().replace(/\s+/g, "-")}`;
+  const fieldId = `sync-filter-${label.toLowerCase().replace(/\s+/gu, "-")}`;
   return (
-    <label className="grid gap-1 text-label-lg" htmlFor={fieldId}>
+    <label className="text-label-lg grid gap-1" htmlFor={fieldId}>
       <span className="text-muted-foreground">{label}</span>
       <Select onValueChange={onChange} value={value}>
         <SelectTrigger
-          className="min-w-40 rounded-xl bg-background"
+          className="bg-background min-w-40 rounded-xl"
           id={fieldId}
         >
           <SelectValue />
@@ -758,9 +758,9 @@ function SelectFilter({
 
 function SummaryCell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-background p-3">
+    <div className="bg-background rounded-xl p-3">
       <dt className="text-label-md text-muted-foreground">{label}</dt>
-      <dd className="mt-1 font-medium text-body-sm">{value}</dd>
+      <dd className="text-body-sm mt-1 font-medium">{value}</dd>
     </div>
   );
 }
@@ -779,7 +779,7 @@ function ConnectionDot({
   }[status];
   return (
     <span
-      className="inline-flex items-center gap-2 text-label-lg text-muted-foreground"
+      className="text-label-lg text-muted-foreground inline-flex items-center gap-2"
       title={
         status === "disconnected"
           ? "Reconnect from the Xero integrations settings"

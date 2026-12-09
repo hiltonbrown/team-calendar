@@ -57,7 +57,7 @@ export function BalancesCard({
     );
   } else {
     content = (
-      <div className="space-y-3 text-body-sm">
+      <div className="text-body-sm space-y-3">
         {state.data.rows.map((row) => (
           <div className="flex items-center justify-between gap-4" key={row.id}>
             <span>{row.leaveTypeName ?? row.recordType ?? "Leave"}</span>

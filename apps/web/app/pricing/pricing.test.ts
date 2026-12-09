@@ -16,7 +16,7 @@ describe("pricing experience", () => {
     const html = renderMode("early_access");
     expect(html).toContain("closed, guided cohort");
     expect(html).toContain("Enquire about early access");
-    expect(html.match(/marketing-btn--primary/g)).toHaveLength(1);
+    expect(html.match(/marketing-btn--primary/gu)).toHaveLength(1);
     expect(html).not.toContain("$9");
     expect(html).not.toContain("Compare Australian plans");
     expect(html).not.toContain("Get started");
@@ -56,7 +56,7 @@ describe("pricing experience", () => {
     expect(html).toContain("Premium includes up to five");
     expect(html).toContain("Enterprise includes unlimited connections");
     expect(html).not.toContain("Xero Payroll AU");
-    expect(html.match(/Get started/g)).toHaveLength(2);
+    expect(html.match(/Get started/gu)).toHaveLength(2);
   });
 
   it("provides accessible comparison and native FAQ semantics", () => {

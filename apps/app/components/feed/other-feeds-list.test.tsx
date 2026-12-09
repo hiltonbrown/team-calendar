@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OtherFeedsList } from "./other-feeds-list";
 
-const ADD_SALES_TO_GOOGLE = /Add to Google Calendar: Sales team/;
+const ADD_SALES_TO_GOOGLE = /Add to Google Calendar: Sales team/u;
 
 const active = {
   id: "11111111-1111-4111-8111-111111111111",

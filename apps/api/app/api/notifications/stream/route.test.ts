@@ -47,7 +47,7 @@ vi.mock("@repo/observability/log", () => ({
 const { GET } = await import("./route");
 
 const ORIGINAL_ENV = { ...process.env };
-const WALL_CLOCK_FALLBACK_PATTERN = /^\d+-0$/;
+const WALL_CLOCK_FALLBACK_PATTERN = /^\d+-0$/u;
 
 describe("notifications stream route", () => {
   beforeEach(() => {

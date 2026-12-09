@@ -8,12 +8,12 @@ const inventoryFrom = (source: string, name: string): string[] => {
   if (!section) {
     throw new Error(`Cleanup inventory ${name} is missing`);
   }
-  return [...section.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  return [...section.matchAll(/"([^"]+)"/gu)].map((match) => match[1]);
 };
-const MODEL_PATTERN = /^model\s+(\w+)\s*\{([\s\S]+?)^\}/gm;
-const REQUIRED_ACCOUNT_PATTERN = /^\s+account_id\s+String(?!\?)(?:\s|$)/m;
-const COMPANY_PATTERN = /^\s+organisation_id\s+String/m;
-const TABLE_PATTERN = /@@map\("([^"]+)"\)/;
+const MODEL_PATTERN = /^model\s+(\w+)\s*\{([\s\S]+?)^\}/gmu;
+const REQUIRED_ACCOUNT_PATTERN = /^\s+account_id\s+String(?!\?)(?:\s|$)/mu;
+const COMPANY_PATTERN = /^\s+organisation_id\s+String/mu;
+const TABLE_PATTERN = /@@map\("([^"]+)"\)/u;
 const schemaModels = () => {
   const schema = readFileSync(
     new URL("../../packages/database/prisma/schema.prisma", import.meta.url),

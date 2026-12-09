@@ -261,7 +261,7 @@ const PlansPage = async ({ searchParams }: PlansPageProps) => {
       <Header page="Plans" />
       <div className="flex flex-1 flex-col gap-6 p-6 pt-0">
         {xeroConnectionState === "not_connected" && (
-          <div className="rounded-2xl bg-muted p-5 text-label-lg text-muted-foreground">
+          <div className="bg-muted text-label-lg text-muted-foreground rounded-2xl p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <p>
                 Xero is not connected. Leave saves in Team Calendar only, so it
@@ -270,7 +270,7 @@ const PlansPage = async ({ searchParams }: PlansPageProps) => {
               </p>
               {isAdminOrOwner(sessionRole) && (
                 <a
-                  className="font-medium text-primary"
+                  className="text-primary font-medium"
                   href={withOrg("/settings/integrations/xero", orgQueryValue)}
                 >
                   Connect Xero to submit leave

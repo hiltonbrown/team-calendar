@@ -4,7 +4,7 @@ import type { OnboardingState } from "@/lib/server/load-onboarding-state";
 import { OnboardingChecklist } from "./onboarding-checklist";
 
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const SETUP_COMPLETE = /Setup is complete/;
+const SETUP_COMPLETE = /Setup is complete/u;
 
 describe("OnboardingChecklist", () => {
   afterEach(cleanup);

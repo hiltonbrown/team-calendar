@@ -24,7 +24,7 @@ const SetupLayout = async ({ children }: SetupLayoutProps) => {
           <div className="ml-auto flex items-center gap-2">
             <SignOutButton>
               <button
-                className="min-h-11 rounded-md px-3 font-medium text-label-lg text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                className="text-label-lg text-muted-foreground hover:text-foreground min-h-11 rounded-md px-3 font-medium underline-offset-4 hover:underline"
                 type="button"
               >
                 Sign out

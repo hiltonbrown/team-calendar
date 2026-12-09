@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const CSV_ESCAPE_PATTERN = /[",\r\n]/;
+const CSV_ESCAPE_PATTERN = /[",\r\n]/u;
 
 export const OrganisationSettingsSchema = z.object({
   accountId: z.string().min(1),

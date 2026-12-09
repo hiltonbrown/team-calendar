@@ -22,7 +22,7 @@ try {
             Reflect.set(
               process.env,
               cleanKey,
-              value.trim().replace(/^['"]|['"]$/g, "")
+              value.trim().replace(/^['"]|['"]$/gu, "")
             );
           }
         }

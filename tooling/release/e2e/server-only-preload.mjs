@@ -1,6 +1,6 @@
 import { plugin } from "bun";
 
-const SERVER_ONLY = /server-only\/index\.js$/;
+const SERVER_ONLY = /server-only\/index\.js$/u;
 
 plugin({
   name: "release-server-only",

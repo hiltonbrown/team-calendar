@@ -21,7 +21,7 @@ import {
   safeCurrentUserProfilePatch,
 } from "./profile-normalisation";
 
-const WHITESPACE_PATTERN = /\s+/;
+const WHITESPACE_PATTERN = /\s+/u;
 
 export interface TenantContext {
   accountId: AccountId;

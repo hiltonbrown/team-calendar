@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import CalendarError from "./error";
 import CalendarLoading from "./loading";
 
-const FILTER_CONTEXT_PATTERN = /filters are still in place/i;
+const FILTER_CONTEXT_PATTERN = /filters are still in place/iu;
 
 vi.mock("../components/header", () => ({
   Header: ({ page }: { page: string }) => <header>{page}</header>,

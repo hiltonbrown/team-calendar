@@ -114,27 +114,27 @@ const BillingPage = async ({ searchParams }: BillingPageProps) => {
           usage: summary.usage,
         }}
       />
-      <section className="rounded-xl bg-muted p-6">
-        <h2 className="font-semibold text-title-lg">Activation operations</h2>
-        <p className="mb-4 text-muted-foreground">
+      <section className="bg-muted rounded-xl p-6">
+        <h2 className="text-title-lg font-semibold">Activation operations</h2>
+        <p className="text-muted-foreground mb-4">
           Durable milestones and current failures requiring attention.
         </p>
         <dl className="grid gap-3 sm:grid-cols-3">
           <div>
             <dt>Completed milestones</dt>
-            <dd className="font-semibold text-title-lg">
+            <dd className="text-title-lg font-semibold">
               {Object.values(activation.milestones).filter(Boolean).length}/6
             </dd>
           </div>
           <div>
             <dt>Sync and Xero failures</dt>
-            <dd className="font-semibold text-title-lg">
+            <dd className="text-title-lg font-semibold">
               {activation.failures.syncRecords + activation.failures.xeroWrites}
             </dd>
           </div>
           <div>
             <dt>Stripe delivery failures</dt>
-            <dd className="font-semibold text-title-lg">
+            <dd className="text-title-lg font-semibold">
               {activation.failures.stripeDeliveries}
             </dd>
           </div>

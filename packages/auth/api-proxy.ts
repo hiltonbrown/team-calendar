@@ -8,19 +8,19 @@ import {
 } from "./cookie-transport";
 
 const routes: readonly { methods: readonly string[]; path: RegExp }[] = [
-  { methods: ["GET"], path: /^\/api\/notifications\/stream$/ },
+  { methods: ["GET"], path: /^\/api\/notifications\/stream$/u },
   {
     methods: ["POST"],
-    path: /^\/api\/notifications\/[a-f0-9-]{36}\/mark-read$/i,
+    path: /^\/api\/notifications\/[a-f0-9-]{36}\/mark-read$/iu,
   },
-  { methods: ["POST"], path: /^\/api\/sync\/dispatch$/ },
-  { methods: ["POST"], path: /^\/api\/support\/github-issue$/ },
-  { methods: ["POST"], path: /^\/api\/availability$/ },
+  { methods: ["POST"], path: /^\/api\/sync\/dispatch$/u },
+  { methods: ["POST"], path: /^\/api\/support\/github-issue$/u },
+  { methods: ["POST"], path: /^\/api\/availability$/u },
   {
     methods: ["PATCH", "DELETE"],
-    path: /^\/api\/availability\/[a-f0-9-]{36}$/i,
+    path: /^\/api\/availability\/[a-f0-9-]{36}$/iu,
   },
-  { methods: ["GET"], path: /^\/api\/xero\/oauth\/(?:start|callback)$/ },
+  { methods: ["GET"], path: /^\/api\/xero\/oauth\/(?:start|callback)$/u },
 ];
 const responseHeaderNames = [
   "content-type",

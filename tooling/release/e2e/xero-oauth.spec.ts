@@ -1,6 +1,6 @@
-const OAUTH_BUTTON = /^(Connect|Reconnect) Xero$/;
+const OAUTH_BUTTON = /^(Connect|Reconnect) Xero$/u;
 const CONSENT_URL =
-  /^https:\/\/login\.xero\.com\/identity\/connect\/authorize\?/;
+  /^https:\/\/login\.xero\.com\/identity\/connect\/authorize\?/u;
 
 import { withOrg } from "../../../apps/app/lib/navigation/org-url.js";
 import { releaseEnvironment } from "./environment.js";

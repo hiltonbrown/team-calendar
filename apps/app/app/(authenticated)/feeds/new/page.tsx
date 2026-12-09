@@ -76,7 +76,7 @@ const NewFeedPage = async ({ searchParams }: NewFeedPageProps) => {
     <>
       <Header organisationId={organisationId} page="New feed" />
       <div className="flex flex-1 flex-col p-6 pt-0">
-        <div className="max-w-3xl rounded-2xl bg-background p-6">
+        <div className="bg-background max-w-3xl rounded-2xl p-6">
           <FeedCreateForm
             canCreateOrgScope
             organisationId={organisationId}

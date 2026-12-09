@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const MAX_BODY_SIZE_BYTES = 16 * 1024; // 16 KiB
 
 const numericField = z
-  .union([z.number(), z.string().regex(/^\d+$/).transform(Number)])
+  .union([z.number(), z.string().regex(/^\d+$/u).transform(Number)])
   .optional();
 
 const LegacyCspReportInnerSchema = z

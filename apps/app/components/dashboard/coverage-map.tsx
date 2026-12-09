@@ -67,7 +67,7 @@ export function CoverageMapCard({
                 return (
                   <span
                     className={cn(
-                      "text-center font-medium text-label-sm uppercase tracking-wide",
+                      "text-label-sm text-center font-medium tracking-wide uppercase",
                       day.isToday ? "text-primary" : "text-on-surface-variant"
                     )}
                     key={day.dateKey}
@@ -117,10 +117,10 @@ function CoverageTeamRow({
   return (
     <li className="space-y-1.5">
       <p className="flex items-baseline justify-between gap-2">
-        <span className="truncate font-medium text-on-surface text-title-sm">
+        <span className="text-on-surface text-title-sm truncate font-medium">
           {row.teamName}
         </span>
-        <span className="shrink-0 text-label-md text-on-surface-variant">
+        <span className="text-label-md text-on-surface-variant shrink-0">
           {row.minimum === null
             ? `${row.teamSize} people`
             : `${row.teamSize} people, minimum ${row.minimum}`}
@@ -156,13 +156,13 @@ function CoverageCellView({
   );
   const content = (
     <>
-      <span className="font-semibold text-label-lg">
+      <span className="text-label-lg font-semibold">
         {cell.state === "holiday"
           ? "Holiday"
           : `${cell.inCount} of ${row.teamSize}`}
       </span>
       {label && cell.state !== "holiday" ? (
-        <span className="inline-flex items-center gap-1 text-label-sm leading-tight">
+        <span className="text-label-sm inline-flex items-center gap-1 leading-tight">
           {cell.state === "short" || cell.state === "peak" ? (
             <TriangleAlertIcon aria-hidden="true" className="size-3 shrink-0" />
           ) : null}
@@ -184,7 +184,7 @@ function CoverageCellView({
       aria-label={ariaLabel}
       className={cn(
         className,
-        "outline-hidden transition-[filter] duration-150 hover:brightness-95 focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2 motion-reduce:transition-none"
+        "focus-visible:outline-ring outline-hidden transition-[filter] duration-150 hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
       )}
       href={withOrg(
         `/calendar?scopeType=team&scopeValue=${encodeURIComponent(row.teamId)}&view=day&anchor=${cell.dateKey}`,
@@ -229,7 +229,7 @@ function CoverageKey() {
   return (
     <ul
       aria-label="Coverage key"
-      className="flex flex-wrap gap-x-4 gap-y-2 text-label-md text-on-surface-variant"
+      className="text-label-md text-on-surface-variant flex flex-wrap gap-x-4 gap-y-2"
     >
       {KEY_ITEMS.map((item) => (
         <li className="inline-flex items-center gap-2" key={item.state}>

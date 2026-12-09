@@ -665,7 +665,7 @@ async function getRecoveryOperation(
   }
 }
 
-const REMOTE_TRANSITION_PATH = /\/(approve|reject)$/;
+const REMOTE_TRANSITION_PATH = /\/(approve|reject)$/u;
 function isRemoteTransition(operation: {
   request_url?: string | null;
   known_remote_id?: string | null;

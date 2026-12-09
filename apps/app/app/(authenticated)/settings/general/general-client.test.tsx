@@ -7,7 +7,7 @@ vi.mock("./_actions", () => ({
   updateOrganisationAction: vi.fn(),
 }));
 
-const CONFIRM_COUNTRY_REGEX = /Confirm changing/i;
+const CONFIRM_COUNTRY_REGEX = /Confirm changing/iu;
 
 describe("GeneralClient", () => {
   afterEach(cleanup);

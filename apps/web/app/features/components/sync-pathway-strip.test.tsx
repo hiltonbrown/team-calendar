@@ -15,9 +15,9 @@ describe("SyncPathwayStrip motion paths", () => {
       expect(html).toContain(`id="${pathId}"`);
       expect(html).toContain(`href="#${pathId}"`);
     }
-    expect(html.match(/pathLength="1"/g)).toHaveLength(3);
-    expect(html.match(/<animateMotion/g)).toHaveLength(3);
-    expect(html.match(/keyPoints="0;0;1;1"/g)).toHaveLength(3);
+    expect(html.match(/pathLength="1"/gu)).toHaveLength(3);
+    expect(html.match(/<animateMotion/gu)).toHaveLength(3);
+    expect(html.match(/keyPoints="0;0;1;1"/gu)).toHaveLength(3);
   });
 
   it("uses normalised draw lengths without a second CSS motion path", () => {
@@ -30,9 +30,9 @@ describe("SyncPathwayStrip motion paths", () => {
       "utf8"
     );
 
-    expect(features.match(/stroke-dasharray: 1;/g)).toHaveLength(3);
+    expect(features.match(/stroke-dasharray: 1;/gu)).toHaveLength(3);
     expect(features).not.toContain("offset-path:");
     expect(motion).not.toContain("fmkt-packet-travel");
-    expect(motion.match(/--fmkt-sync-draw-[123]: 1;/g)).toHaveLength(3);
+    expect(motion.match(/--fmkt-sync-draw-[123]: 1;/gu)).toHaveLength(3);
   });
 });

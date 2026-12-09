@@ -9,7 +9,7 @@ import { Footer } from "./footer";
 describe("Marketing footer", () => {
   it("links every static public page and resolves feature fragments", () => {
     const html = renderToStaticMarkup(React.createElement(Footer));
-    const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map(
+    const hrefs = [...html.matchAll(/href="(\/[^"]*)"/gu)].map(
       (match) => match[1]
     );
     const appDirectory = path.resolve(import.meta.dirname, "..");
