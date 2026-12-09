@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const hashedEmailKeyPattern = /early-access:email:[0-9a-f]{64}/;
+const hashedEmailKeyPattern = /early-access:email:[0-9a-f]{64}/u;
 
 const mocks = vi.hoisted(() => ({ execute: vi.fn() }));
 vi.mock("@repo/core", () => ({ executeRedisRestCommand: mocks.execute }));

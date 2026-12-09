@@ -9,10 +9,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactPageContent } from "./components/contact-page-content";
 
-const enquiryPattern = /Make an enquiry/;
-const supportPattern = /Get support/;
-const bugPattern = /Report a bug/;
-const confirmationPattern = /Email me a confirmation/;
+const enquiryPattern = /Make an enquiry/u;
+const supportPattern = /Get support/u;
+const bugPattern = /Report a bug/u;
+const confirmationPattern = /Email me a confirmation/u;
 const name = "Test Visitor";
 const email = "visitor@example.com";
 const message = "I would like to learn more about Team Calendar.";

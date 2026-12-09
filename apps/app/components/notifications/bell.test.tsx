@@ -8,7 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NotificationsBell } from "./bell";
 
-const LEAVE_SUBMITTED_REGEX = /Leave submitted/i;
+const LEAVE_SUBMITTED_REGEX = /Leave submitted/iu;
 
 const mocks = vi.hoisted(() => ({
   connection: {
@@ -175,4 +175,4 @@ describe("NotificationsBell", () => {
   });
 });
 
-const COMPANY_B_PATTERN = /Company B/;
+const COMPANY_B_PATTERN = /Company B/u;

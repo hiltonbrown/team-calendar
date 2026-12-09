@@ -93,17 +93,17 @@ export function AnalyticsFilters({
   };
 
   return (
-    <div className="flex flex-wrap items-end gap-4 rounded-xl bg-muted p-4">
+    <div className="bg-muted flex flex-wrap items-end gap-4 rounded-xl p-4">
       <div className="flex flex-col gap-1.5">
         <Label
-          className="text-label-md text-muted-foreground uppercase tracking-wider"
+          className="text-label-md text-muted-foreground tracking-wider uppercase"
           htmlFor="analytics-period"
         >
           Period
         </Label>
         <Select onValueChange={setLocalPreset} value={localPreset}>
           <SelectTrigger
-            className="min-w-48 rounded-xl bg-background"
+            className="bg-background min-w-48 rounded-xl"
             id="analytics-period"
           >
             <SelectValue />
@@ -120,7 +120,7 @@ export function AnalyticsFilters({
       {personType ? (
         <div className="flex flex-col gap-1.5">
           <Label
-            className="text-label-md text-muted-foreground uppercase tracking-wider"
+            className="text-label-md text-muted-foreground tracking-wider uppercase"
             htmlFor="analytics-person-type"
           >
             People
@@ -132,7 +132,7 @@ export function AnalyticsFilters({
             value={localPersonType}
           >
             <SelectTrigger
-              className="min-w-40 rounded-xl bg-background"
+              className="bg-background min-w-40 rounded-xl"
               id="analytics-person-type"
             >
               <SelectValue />
@@ -159,7 +159,7 @@ export function AnalyticsFilters({
                 errors.start ? "analytics-from-error" : undefined
               }
               aria-invalid={Boolean(errors.start)}
-              className="rounded-xl bg-background"
+              className="bg-background rounded-xl"
               id="analytics-from"
               onChange={(e) => setLocalStart(e.target.value)}
               type="date"
@@ -185,7 +185,7 @@ export function AnalyticsFilters({
             <Input
               aria-describedby={errors.end ? "analytics-to-error" : undefined}
               aria-invalid={Boolean(errors.end)}
-              className="rounded-xl bg-background"
+              className="bg-background rounded-xl"
               id="analytics-to"
               onChange={(e) => setLocalEnd(e.target.value)}
               type="date"

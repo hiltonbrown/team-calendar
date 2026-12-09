@@ -13,7 +13,7 @@ import {
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
-const NO_TEAM = /No team/;
+const NO_TEAM = /No team/u;
 const DAY_KEYS = [
   "2026-10-12",
   "2026-10-13",

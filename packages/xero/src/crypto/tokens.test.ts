@@ -6,7 +6,7 @@ import {
   tryDecryptXeroToken,
 } from "./tokens";
 
-const MISSING_TOKEN_COMPONENTS_ERROR = /missing its IV or auth tag/;
+const MISSING_TOKEN_COMPONENTS_ERROR = /missing its IV or auth tag/u;
 
 describe("validateEncryptionKey", () => {
   it("throws an error if key is absent (undefined)", () => {

@@ -8,7 +8,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SubmitConfirmationModal } from "./submit-confirmation-modal";
 
-const APPROVAL_QUEUE_COPY = /puts it in the manager approval queue/;
+const APPROVAL_QUEUE_COPY = /puts it in the manager approval queue/u;
 
 const mocks = vi.hoisted(() => ({
   retrySubmissionAction: vi.fn(),

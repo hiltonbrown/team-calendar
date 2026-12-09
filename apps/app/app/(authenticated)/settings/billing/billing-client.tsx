@@ -1,6 +1,10 @@
 "use client";
 
 import type { BillingSummary } from "@repo/availability";
+import {
+  Alert,
+  AlertDescription,
+} from "@repo/design-system/components/ui/alert";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
@@ -11,6 +15,7 @@ import {
   CardTitle,
 } from "@repo/design-system/components/ui/card";
 import { isEarlyAccess } from "@repo/next-config/launch-mode";
+import { useState, useTransition } from "react";
 import { SettingsSectionHeader } from "../components/settings-section-header";
 import { startCheckout, startPortal } from "./actions";
 
@@ -50,8 +55,69 @@ const usageBarColour = (percentage: number) => {
   return "bg-primary";
 };
 
+function isNextRedirect(error: unknown): boolean {
+  if (!error || typeof error !== "object") {
+    return false;
+  }
+  if ("message" in error && error.message === "NEXT_REDIRECT") {
+    return true;
+  }
+  if (
+    "digest" in error &&
+    typeof error.digest === "string" &&
+    error.digest.startsWith("NEXT_REDIRECT")
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export const BillingClient = ({ summary }: BillingClientProps) => {
   const earlyAccess = isEarlyAccess();
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const handlePortal = () => {
+    setActionError(null);
+    startTransition(async () => {
+      try {
+        const result = await startPortal();
+        if (!result.ok) {
+          setActionError(result.error.message);
+        }
+      } catch (error) {
+        if (isNextRedirect(error)) {
+          throw error;
+        }
+        setActionError(
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred."
+        );
+      }
+    });
+  };
+
+  const handleCheckout = (planKey: "basic" | "premium") => {
+    setActionError(null);
+    startTransition(async () => {
+      try {
+        const result = await startCheckout(planKey);
+        if (!result.ok) {
+          setActionError(result.error.message);
+        }
+      } catch (error) {
+        if (isNextRedirect(error)) {
+          throw error;
+        }
+        setActionError(
+          error instanceof Error
+            ? error.message
+            : "An unexpected error occurred."
+        );
+      }
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -59,19 +125,24 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
         description="Review your organisation billing status and usage limits."
         title="Billing"
       />
+      {actionError ? (
+        <Alert variant="destructive">
+          <AlertDescription>{actionError}</AlertDescription>
+        </Alert>
+      ) : null}
       {summary.isOverLimit ? (
-        <div className="rounded-2xl bg-destructive/10 p-4 text-destructive text-label-lg">
+        <div className="bg-destructive/10 text-destructive text-label-lg rounded-2xl p-4">
           This account is over one or more plan limits.
         </div>
       ) : null}
       {!earlyAccess && summary.billingSyncUnhealthy ? (
-        <div className="space-y-2 rounded-2xl bg-warning-container p-4 text-label-lg text-on-warning-container">
+        <div className="bg-warning-container text-label-lg text-on-warning-container space-y-2 rounded-2xl p-4">
           <p>
             Billing changes are still being reconciled. Basic plan access
             applies until the latest Stripe event is repaired.
           </p>
           {summary.failedStripeEvents.length > 0 ? (
-            <ul className="space-y-1 font-mono text-label-md">
+            <ul className="text-label-md space-y-1 font-mono">
               {summary.failedStripeEvents.map((event) => (
                 <li key={event.eventId}>
                   {event.eventId}: {event.errorCategory}
@@ -92,7 +163,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
         </CardHeader>
         <CardContent className="flex items-center justify-between gap-4">
           <div>
-            <p className="font-semibold text-title-lg">{summary.plan.label}</p>
+            <p className="text-title-lg font-semibold">{summary.plan.label}</p>
             <p className="text-body-sm text-muted-foreground">
               Billing period ends{" "}
               {summary.plan.currentPeriodEnd
@@ -120,7 +191,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
             const barColour = usageBarColour(percentage);
             return (
               <div key={item.metricKey}>
-                <div className="mb-2 flex items-center justify-between text-label-lg">
+                <div className="text-label-lg mb-2 flex items-center justify-between">
                   <span>{item.label}</span>
                   <span>
                     {item.currentValue} / {unlimited ? "Unlimited" : item.limit}{" "}
@@ -128,7 +199,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
                   </span>
                 </div>
                 {!unlimited && (
-                  <div className="h-2 rounded-full bg-muted">
+                  <div className="bg-muted h-2 rounded-full">
                     <div
                       className={`h-2 rounded-full ${barColour}`}
                       style={{ width: `${percentage}%` }}
@@ -142,7 +213,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
       </Card>
       {earlyAccess ? (
         <Card
-          className="rounded-xl border border-warning/20 bg-warning-container/50"
+          className="border-warning/20 bg-warning-container/50 rounded-xl border"
           variant="plain"
         >
           <CardHeader>
@@ -152,7 +223,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
               actions are disabled during closed early access.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-2 text-label-lg text-muted-foreground">
+          <CardContent className="text-label-lg text-muted-foreground space-y-2">
             <p>
               Your organisation is participating in closed early access for
               Australian Xero Payroll teams. Pricing and commercial terms will
@@ -161,7 +232,7 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
             <p>
               For support or questions regarding your rollout, contact{" "}
               <a
-                className="font-medium text-primary underline"
+                className="text-primary font-medium underline"
                 href="mailto:support@teamcalendar.online"
               >
                 support@teamcalendar.online
@@ -172,12 +243,15 @@ export const BillingClient = ({ summary }: BillingClientProps) => {
         </Card>
       ) : (
         <div className="flex flex-wrap gap-3">
-          <form action={startPortal}>
-            <Button variant="outline">Manage billing</Button>
-          </form>
-          <form action={startCheckout.bind(null, "premium")}>
-            <Button>Upgrade to Premium</Button>
-          </form>
+          <Button disabled={isPending} onClick={handlePortal} variant="outline">
+            Manage billing
+          </Button>
+          <Button
+            disabled={isPending}
+            onClick={() => handleCheckout("premium")}
+          >
+            Upgrade to Premium
+          </Button>
         </div>
       )}
     </div>

@@ -5,7 +5,7 @@ import {
   sharedStoreFixtureEpoch,
 } from "../../packages/database/src/live-shared-store-fixture.js";
 
-const SAFE_EPOCH = /^[a-f0-9]{32}$/;
+const SAFE_EPOCH = /^[a-f0-9]{32}$/u;
 const namespace = "release_shared_store_a_run_marker_01";
 const epoch = sharedStoreFixtureEpoch(namespace);
 const input = { globalKeys: [`shared_store_namespace:${namespace}`] };

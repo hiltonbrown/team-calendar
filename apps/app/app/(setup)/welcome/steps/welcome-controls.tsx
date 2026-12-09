@@ -47,7 +47,7 @@ export function SkipToDashboard({
         Skip to dashboard
       </Button>
       {error ? (
-        <p className="text-center text-body-sm text-destructive" role="alert">
+        <p className="text-body-sm text-destructive text-center" role="alert">
           {error}
         </p>
       ) : null}

@@ -86,7 +86,7 @@ export function FinishStep({
         <ul className="space-y-2">
           {STAGE_ORDER.map((key) => (
             <li
-              className="flex items-center justify-between gap-3 rounded-lg bg-surface-container-low px-4 py-3 text-body-sm"
+              className="bg-surface-container-low text-body-sm flex items-center justify-between gap-3 rounded-lg px-4 py-3"
               key={key}
             >
               <span className="font-medium">{STAGE_LABELS[key]}</span>
@@ -112,7 +112,7 @@ export function FinishStep({
         </Button>
         {leaveReady ? null : (
           <>
-            <p className="text-center text-label-md text-muted-foreground">
+            <p className="text-label-md text-muted-foreground text-center">
               Your calendar opens when leave has been imported.
             </p>
             <Button
@@ -155,14 +155,14 @@ function StageBadge({ status }: { status: StageStatus }) {
     />
   );
   if (status === "complete") {
-    icon = <CheckIcon aria-hidden="true" className="size-3.5 text-primary" />;
+    icon = <CheckIcon aria-hidden="true" className="text-primary size-3.5" />;
   } else if (status === "failed") {
     icon = (
-      <CircleAlertIcon aria-hidden="true" className="size-3.5 text-error" />
+      <CircleAlertIcon aria-hidden="true" className="text-error size-3.5" />
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+    <span className="text-muted-foreground inline-flex items-center gap-1.5">
       {icon}
       {STATUS_LABELS[status]}
     </span>

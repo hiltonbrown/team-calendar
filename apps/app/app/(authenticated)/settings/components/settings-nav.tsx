@@ -106,7 +106,7 @@ export const SettingsNav = ({ orgQueryValue }: SettingsNavProps) => {
           <SheetTrigger asChild>
             <Button
               aria-label="Open Settings navigation"
-              className="min-h-11 w-full justify-between rounded-xl bg-muted"
+              className="bg-muted min-h-11 w-full justify-between rounded-xl"
               variant="ghost"
             >
               <span className="flex min-w-0 items-center gap-2">
@@ -121,7 +121,7 @@ export const SettingsNav = ({ orgQueryValue }: SettingsNavProps) => {
             </Button>
           </SheetTrigger>
           <SheetContent
-            className="w-[min(22rem,90vw)] bg-background"
+            className="bg-background w-[min(22rem,90vw)]"
             side="left"
           >
             <SheetHeader>
@@ -139,7 +139,7 @@ export const SettingsNav = ({ orgQueryValue }: SettingsNavProps) => {
         </Sheet>
       </div>
 
-      <aside className="hidden w-60 shrink-0 bg-muted/40 p-4 lg:block">
+      <aside className="bg-muted/40 hidden w-60 shrink-0 p-4 lg:block">
         <SettingsNavigation
           orgQueryValue={activeOrgQueryValue}
           pathname={pathname}
@@ -162,7 +162,7 @@ function SettingsNavigation({
     <nav aria-label="Settings sections" className="space-y-6 px-4 pb-6">
       {NAV_GROUPS.map((group) => (
         <div className="space-y-2" key={group.label}>
-          <p className="px-3 font-medium text-label-md text-muted-foreground uppercase tracking-wide">
+          <p className="text-label-md text-muted-foreground px-3 font-medium tracking-wide uppercase">
             {group.label}
           </p>
           <ul className="space-y-1">
@@ -174,8 +174,8 @@ function SettingsNavigation({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "flex min-h-11 items-center gap-3 rounded-xl bg-background px-3 font-medium text-foreground text-label-lg"
-                      : "flex min-h-11 items-center gap-3 rounded-xl px-3 text-label-lg text-muted-foreground hover:bg-background/70 hover:text-foreground"
+                      ? "bg-background text-foreground text-label-lg flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium"
+                      : "text-label-lg text-muted-foreground hover:bg-background/70 hover:text-foreground flex min-h-11 items-center gap-3 rounded-xl px-3"
                   }
                   href={withOrg(item.href, orgQueryValue)}
                 >

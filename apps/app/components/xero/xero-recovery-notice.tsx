@@ -20,7 +20,7 @@ export function XeroRecoveryNotice({
 }: XeroRecoveryNoticeProps) {
   return (
     <Alert
-      className="rounded-[20px] border-0 bg-surface-container"
+      className="bg-surface-container rounded-[20px] border-0"
       role="status"
     >
       <AlertDescription>

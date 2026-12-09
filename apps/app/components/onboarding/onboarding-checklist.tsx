@@ -27,27 +27,27 @@ export function OnboardingChecklist({
   return (
     <section
       aria-labelledby="setup-checklist-title"
-      className="rounded-2xl bg-muted p-5 sm:p-6"
+      className="bg-muted rounded-2xl p-5 sm:p-6"
     >
       <div className="max-w-2xl">
         <h2
-          className="font-semibold text-headline-md tracking-tight"
+          className="text-headline-md font-semibold tracking-tight"
           id="setup-checklist-title"
         >
           {state.isComplete ? "You're all set" : "Recommended next steps"}
         </h2>
-        <p className="mt-2 text-body-sm text-muted-foreground">
+        <p className="text-body-sm text-muted-foreground mt-2">
           Setup is complete. These steps are recommended next, and you can come
           back to them at any time.
         </p>
         <div className="mt-5 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-label-lg">
+          <div className="text-label-lg flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium">Recommended steps</span>
             <span className="text-muted-foreground">{progressLabel}</span>
           </div>
           <progress
             aria-label="Recommended steps progress"
-            className="h-2 w-full overflow-hidden rounded-full accent-primary"
+            className="accent-primary h-2 w-full overflow-hidden rounded-full"
             max={state.requiredCount}
             value={state.completedRequiredCount}
           />
@@ -59,8 +59,8 @@ export function OnboardingChecklist({
           <div className="flex min-w-0 gap-3">
             <StatusBadge status={nextStep.status} />
             <div className="min-w-0">
-              <h3 className="font-semibold text-title-md">{nextStep.title}</h3>
-              <p className="mt-1 text-body-sm text-muted-foreground">
+              <h3 className="text-title-md font-semibold">{nextStep.title}</h3>
+              <p className="text-body-sm text-muted-foreground mt-1">
                 {nextStep.description}
               </p>
             </div>
@@ -109,7 +109,7 @@ function StepGroup({
 }) {
   return (
     <details className="mt-4">
-      <summary className="flex min-h-11 cursor-pointer items-center font-medium text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <summary className="text-label-lg focus-visible:ring-ring flex min-h-11 cursor-pointer items-center font-medium focus-visible:ring-2 focus-visible:outline-none">
         {label}
       </summary>
       <ul className="space-y-1 pb-2">
@@ -121,8 +121,8 @@ function StepGroup({
             <div className="flex min-w-0 gap-3">
               <StatusBadge status={step.status} />
               <div className="min-w-0">
-                <h3 className="font-medium text-title-sm">{step.title}</h3>
-                <p className="mt-1 text-body-sm text-muted-foreground">
+                <h3 className="text-title-sm font-medium">{step.title}</h3>
+                <p className="text-body-sm text-muted-foreground mt-1">
                   {step.description}
                 </p>
               </div>
@@ -156,7 +156,7 @@ function StatusBadge({ status }: { status: OnboardingStepStatus }) {
 
   return (
     <span
-      className={`mt-0.5 inline-flex h-7 min-w-16 items-center justify-center rounded-xl px-3 font-medium text-label-md ${className}`}
+      className={`text-label-md mt-0.5 inline-flex h-7 min-w-16 items-center justify-center rounded-xl px-3 font-medium ${className}`}
     >
       {label}
     </span>

@@ -112,8 +112,8 @@ export const GeneralClient = ({
         <CardHeader>
           <CardTitle>Account</CardTitle>
           <CardDescription>
-            Account name is managed in Clerk. The slug is fixed when the account
-            is created.
+            Update your Account name here. The slug is fixed when the Account is
+            created.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -215,7 +215,7 @@ export const GeneralClient = ({
           </div>
 
           {regionCode !== (organisation.regionCode ?? "") && (
-            <div className="rounded-xl bg-muted/50 p-3 text-label-lg">
+            <div className="bg-muted/50 text-label-lg rounded-xl p-3">
               Changing the region affects public-holiday coverage. Existing
               custom and suppressed records are preserved.
             </div>

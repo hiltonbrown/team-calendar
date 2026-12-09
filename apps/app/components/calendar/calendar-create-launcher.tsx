@@ -14,7 +14,7 @@ interface CalendarCreateLauncherProps {
   startsAt: string;
 }
 
-const TIME_PART_PATTERN = /T(\d{2}):(\d{2})/;
+const TIME_PART_PATTERN = /T(\d{2}):(\d{2})/u;
 
 function formatAccessibleStart(startsAt: string, date?: Date): string {
   const dateLabel = date
@@ -76,7 +76,7 @@ export function CalendarCreateLauncher({
     <button
       aria-label={accessibleLabel}
       className={cn(
-        "inline-flex pointer-coarse:min-h-11 items-center justify-center gap-1 rounded-lg border border-border border-dashed px-2 py-1 font-medium text-label-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
+        "border-border text-label-md text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-ring inline-flex items-center justify-center gap-1 rounded-lg border border-dashed px-2 py-1 font-medium transition-colors outline-none focus-visible:ring-[3px] pointer-coarse:min-h-11",
         className
       )}
       onClick={navigate}

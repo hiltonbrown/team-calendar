@@ -14,7 +14,7 @@ if (!(outputPath && candidateSha && encoded)) {
     "Usage: write-protected-manifest.ts --output <path> --candidate-sha <sha> with TC_PROTECTED_MANIFEST_BASE64"
   );
 }
-if (!/^[0-9a-f]{40}$/.test(candidateSha)) {
+if (!/^[0-9a-f]{40}$/u.test(candidateSha)) {
   throw new Error("The protected candidate SHA must be a full Git commit SHA");
 }
 

@@ -41,9 +41,9 @@ vi.mock("./_actions", () => ({
   removeCompanyAction: mocks.removeCompanyAction,
   resumeTenantSyncAction: mocks.resumeTenantSyncAction,
 }));
-const OAUTH_ACTION_REGEX = /^(Connect|Reconnect) Xero$/;
-const ROLLING_REFRESH_REGEX = /Rolling refresh in progress since/i;
-const DISCONNECT_CONFIRMATION_REGEX = /Type Acme Corp to confirm/i;
+const OAUTH_ACTION_REGEX = /^(Connect|Reconnect) Xero$/u;
+const ROLLING_REFRESH_REGEX = /Rolling refresh in progress since/iu;
+const DISCONNECT_CONFIRMATION_REGEX = /Type Acme Corp to confirm/iu;
 describe("XeroClient component", () => {
   afterEach(() => {
     cleanup();
@@ -405,8 +405,13 @@ describe("XeroClient component", () => {
       expect(screen.queryByText("Disconnected from Xero.")).toBeNull();
       expect(mocks.toastMessage).not.toHaveBeenCalled();
       expect(mocks.refresh).not.toHaveBeenCalled();
-      const retry = within(dialog).getByRole("button", { name: confirmLabel });
-      expect(retry.hasAttribute("disabled")).toBe(false);
+      const retry = await waitFor(() => {
+        const button = within(dialog).getByRole("button", {
+          name: confirmLabel,
+        });
+        expect(button.hasAttribute("disabled")).toBe(false);
+        return button;
+      });
       mocks.disconnectXeroAction.mockResolvedValueOnce({
         ok: true,
         value: {

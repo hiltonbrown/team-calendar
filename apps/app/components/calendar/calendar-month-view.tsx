@@ -35,7 +35,7 @@ export function CalendarMonthView({
   return (
     <section className="space-y-3">
       {data.truncated ? (
-        <div className="rounded-2xl bg-muted p-4 text-label-lg text-muted-foreground">
+        <div className="bg-muted text-label-lg text-muted-foreground rounded-2xl p-4">
           Showing {data.people.length} of {data.totalPeopleInScope} people.
           Narrow the scope or filters to see everyone.
         </div>
@@ -43,12 +43,12 @@ export function CalendarMonthView({
 
       <section
         aria-label="Month calendar"
-        className="hidden overflow-x-auto rounded-2xl bg-muted p-1 md:block"
+        className="bg-muted hidden overflow-x-auto rounded-2xl p-1 md:block"
       >
         <div className="grid min-w-[56rem] grid-cols-7 gap-1">
           {dayLabels.map((label) => (
             <div
-              className="p-2 text-center font-medium text-label-md text-muted-foreground uppercase tracking-wide"
+              className="text-label-md text-muted-foreground p-2 text-center font-medium tracking-wide uppercase"
               key={label}
             >
               {label}
@@ -63,8 +63,8 @@ export function CalendarMonthView({
             return (
               <div
                 className={cn(
-                  "flex min-h-36 flex-col justify-between rounded-xl bg-background p-2",
-                  day.isToday && "ring-2 ring-primary/30",
+                  "bg-background flex min-h-36 flex-col justify-between rounded-xl p-2",
+                  day.isToday && "ring-primary/30 ring-2",
                   firstVisibleMonth !== undefined &&
                     day.date.getUTCMonth() !== firstVisibleMonth &&
                     "opacity-50"
@@ -75,17 +75,17 @@ export function CalendarMonthView({
                   <div className="flex items-center justify-between">
                     <span
                       className={cn(
-                        "flex size-7 items-center justify-center rounded-xl font-medium text-label-lg tabular-nums",
+                        "text-label-lg flex size-7 items-center justify-center rounded-xl font-medium tabular-nums",
                         day.isToday && "bg-primary text-primary-foreground",
                         day.publicHolidays.length > 0 &&
-                          "underline decoration-2 decoration-on-accent-container underline-offset-4"
+                          "decoration-on-accent-container underline decoration-2 underline-offset-4"
                       )}
                     >
                       {day.date.getUTCDate()}
                     </span>
                     {day.publicHolidays.length > 0 && (
                       <span
-                        className={`rounded-lg px-1.5 py-0.5 text-label-md ${statusToneClasses.holiday}`}
+                        className={`text-label-md rounded-lg px-1.5 py-0.5 ${statusToneClasses.holiday}`}
                       >
                         Holiday
                       </span>
@@ -132,7 +132,7 @@ export function CalendarMonthView({
       </section>
       <section
         aria-label="Month agenda"
-        className="space-y-3 rounded-xl bg-muted p-3 md:hidden"
+        className="bg-muted space-y-3 rounded-xl p-3 md:hidden"
       >
         {data.days.map((day) => {
           const dateOnly = day.date.toISOString().slice(0, 10);
@@ -146,13 +146,13 @@ export function CalendarMonthView({
           return (
             <article
               className={cn(
-                "min-w-0 rounded-xl bg-background p-3",
-                day.isToday && "ring-2 ring-primary/30"
+                "bg-background min-w-0 rounded-xl p-3",
+                day.isToday && "ring-primary/30 ring-2"
               )}
               key={dateOnly}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-semibold text-title-sm">{dateLabel}</h3>
+                <h3 className="text-title-sm font-semibold">{dateLabel}</h3>
                 <Button asChild size="sm" variant="ghost">
                   <Link
                     href={calendarDayHref(dateOnly, filters, orgQueryValue)}
@@ -163,7 +163,7 @@ export function CalendarMonthView({
               </div>
               {day.publicHolidays.map((holiday) => (
                 <p
-                  className={`mt-2 rounded-xl px-2.5 py-1.5 text-body-sm ${statusToneClasses.holiday}`}
+                  className={`text-body-sm mt-2 rounded-xl px-2.5 py-1.5 ${statusToneClasses.holiday}`}
                   key={holiday.name}
                 >
                   {publicHolidayLabel(holiday)}

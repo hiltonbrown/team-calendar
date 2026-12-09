@@ -11,11 +11,12 @@ const mocks = vi.hoisted(() => ({
   failedRecordCreate: vi.fn(),
   fetchLeaveApplicationStatusForRegion: vi.fn(),
   inngestSend: vi.fn(() => Promise.resolve({ ids: ["event_1"] })),
+  listAccountMembersForJob: vi.fn(),
   publishOrganisationNotificationEvent: vi.fn(),
   resolveXeroAccess: vi.fn(),
   scopeDatabase: null as Record<string, unknown> | null,
-  scopedTo: vi.fn((scope: { clerkOrgId: string; organisationId: string }) => ({
-    clerk_org_id: scope.clerkOrgId,
+  scopedTo: vi.fn((scope: { accountId: string; organisationId: string }) => ({
+    account_id: scope.accountId,
     organisation_id: scope.organisationId,
   })),
   syncRunCreate: vi.fn(),
@@ -32,7 +33,9 @@ vi.mock("../client", () => ({
     send: mocks.inngestSend,
   },
 }));
-vi.mock("@repo/auth/server", () => ({ clerkClient: vi.fn() }));
+vi.mock("@repo/auth/accounts", () => ({
+  listAccountMembersForJob: mocks.listAccountMembersForJob,
+}));
 vi.mock("@repo/database/tenant-client", () => ({
   referenceDatabase: {
     // Real scope ownership and effects are exercised against this area's delegate fake.
@@ -132,7 +135,7 @@ vi.mock("@repo/xero", async () => ({
   toPlainLanguageMessage: mocks.toPlainLanguageMessage,
   toResolvedXeroConnection: (scope, value) => ({
     ...value,
-    clerk_org_id: scope.clerkOrgId,
+    account_id: scope.accountId,
     id: value.connectionId,
     organisation_id: scope.organisationId,
     payroll_region: value.payrollRegion,
@@ -142,14 +145,14 @@ vi.mock("@repo/xero", async () => ({
 const { reconcileXeroApprovalState } = await import(
   "./reconcile-xero-approval-state"
 );
-const CLERK_ORG_ID = "org_reconciliation_guard";
+const ACCOUNT_ID = "org_reconciliation_guard";
 const ORGANISATION_ID = "30000000-0000-4000-8000-000000000001";
 const RUN_ID = "10000000-0000-4000-8000-000000000001";
 const XERO_CONNECTION_ID = "20000000-0000-4000-8000-000000000001";
 const RECORD_ID = "80000000-0000-4000-8000-000000000001";
 function input() {
   return {
-    clerkOrgId: CLERK_ORG_ID,
+    accountId: ACCOUNT_ID,
     connectionId: XERO_CONNECTION_ID,
     organisationId: ORGANISATION_ID,
     triggerType: "manual",
@@ -162,10 +165,10 @@ function record() {
     failed_action: null,
     id: RECORD_ID,
     person: {
-      clerk_user_id: "user_record_owner",
       first_name: "Ada",
       id: "70000000-0000-4000-8000-000000000001",
       last_name: "Lovelace",
+      user_id: "user_record_owner",
       xero_employee_id: "xero-employee-1",
     },
     record_type: "annual_leave",
@@ -179,6 +182,10 @@ describe("reconcile Xero approval state optimistic concurrency", () => {
       $executeRaw: vi.fn(async () => 1),
       $queryRaw: vi.fn(async () => []),
       $transaction: vi.fn(async (callback) => callback(database)),
+    });
+    mocks.listAccountMembersForJob.mockResolvedValue({
+      data: [],
+      totalCount: 0,
     });
     mocks.syncRunCreate.mockResolvedValue({ id: RUN_ID });
     mocks.syncRunFindFirst.mockResolvedValue(null);
@@ -206,6 +213,105 @@ describe("reconcile Xero approval state optimistic concurrency", () => {
       },
     });
   });
+  it("loads scheduled completion recipients by explicit Account and admits only sync permissions", async () => {
+    mocks.availabilityRecordFindMany.mockResolvedValue([]);
+    mocks.listAccountMembersForJob.mockResolvedValue({
+      data: ["owner", "admin", "manager", "viewer", null].map(
+        (role, index) => ({ role, userId: `recipient-${index}` })
+      ),
+      totalCount: 5,
+    });
+    const result = await reconcileXeroApprovalState({
+      ...input(),
+      triggerType: "scheduled",
+    });
+    expect(result.ok).toBe(true);
+    expect(mocks.listAccountMembersForJob).toHaveBeenCalledWith({
+      accountId: ACCOUNT_ID,
+      limit: 100,
+      offset: 0,
+    });
+    const recipients = mocks.dispatchNotification.mock.calls.map(
+      ([notification]) => notification.recipientUserId
+    );
+    expect(recipients).toEqual(["recipient-0", "recipient-1"]);
+    for (const [notification] of mocks.dispatchNotification.mock.calls) {
+      expect(notification).toMatchObject({
+        accountId: ACCOUNT_ID,
+        organisationId: ORGANISATION_ID,
+        type: "sync_reconciliation_complete",
+      });
+    }
+  });
+  it("paginates beyond 100 members, de-duplicates recipient IDs, and admits eligible owners/admins across multiple pages", async () => {
+    mocks.availabilityRecordFindMany.mockResolvedValue([]);
+    const page1Data = Array.from({ length: 100 }, (_, i) => ({
+      role: i === 0 ? "owner" : "viewer",
+      userId: `user-p1-${i}`,
+    }));
+    const page2Data = Array.from({ length: 50 }, (_, i) => {
+      let userId = `user-p2-${i}`;
+      if (i === 0) {
+        userId = "user-p2-admin";
+      } else if (i === 1) {
+        userId = "user-p1-0";
+      }
+      return {
+        role: i === 0 ? "admin" : "viewer",
+        userId,
+      };
+    });
+
+    mocks.listAccountMembersForJob
+      .mockResolvedValueOnce({
+        data: page1Data,
+        totalCount: 150,
+      })
+      .mockResolvedValueOnce({
+        data: page2Data,
+        totalCount: 150,
+      });
+
+    const result = await reconcileXeroApprovalState({
+      ...input(),
+      triggerType: "scheduled",
+    });
+
+    expect(result.ok).toBe(true);
+    expect(mocks.listAccountMembersForJob).toHaveBeenCalledTimes(2);
+    expect(mocks.listAccountMembersForJob).toHaveBeenNthCalledWith(1, {
+      accountId: ACCOUNT_ID,
+      limit: 100,
+      offset: 0,
+    });
+    expect(mocks.listAccountMembersForJob).toHaveBeenNthCalledWith(2, {
+      accountId: ACCOUNT_ID,
+      limit: 100,
+      offset: 100,
+    });
+
+    const recipients = mocks.dispatchNotification.mock.calls.map(
+      ([notification]) => notification.recipientUserId
+    );
+    expect(recipients).toEqual(["user-p1-0", "user-p2-admin"]);
+  });
+  it("uses the explicit triggering user without reading an ambient session or account directory", async () => {
+    mocks.availabilityRecordFindMany.mockResolvedValue([]);
+    const result = await reconcileXeroApprovalState({
+      ...input(),
+      triggeredByUserId: "triggering-user",
+    });
+    expect(result.ok).toBe(true);
+    expect(mocks.listAccountMembersForJob).not.toHaveBeenCalled();
+    expect(mocks.dispatchNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        accountId: ACCOUNT_ID,
+        recipientUserId: "triggering-user",
+      }),
+      undefined,
+      expect.anything()
+    );
+  });
   it("counts a stale declined transition as matched without auditing or notifying", async () => {
     mocks.availabilityRecordUpdateMany.mockResolvedValue({ count: 0 });
     const result = await reconcileXeroApprovalState(input());
@@ -231,7 +337,7 @@ describe("reconcile Xero approval state optimistic concurrency", () => {
     expect(mocks.availabilityRecordFindMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
-          clerk_org_id: CLERK_ORG_ID,
+          account_id: ACCOUNT_ID,
           OR: expect.arrayContaining([{ xero_write_claimed_at: null }]),
           organisation_id: ORGANISATION_ID,
         }),
@@ -258,8 +364,8 @@ describe("reconcile Xero approval state optimistic concurrency", () => {
     expect(mocks.availabilityRecordUpdateMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
+          account_id: ACCOUNT_ID,
           approval_status: "submitted",
-          clerk_org_id: CLERK_ORG_ID,
           derived_sequence: 4,
           organisation_id: ORGANISATION_ID,
         }),
@@ -327,6 +433,10 @@ describe("reconcile Xero approval state bounding", () => {
       $executeRaw: vi.fn(async () => 1),
       $queryRaw: vi.fn(async () => []),
       $transaction: vi.fn(async (callback) => callback(database)),
+    });
+    mocks.listAccountMembersForJob.mockResolvedValue({
+      data: [],
+      totalCount: 0,
     });
     mocks.syncRunCreate.mockResolvedValue({ id: RUN_ID });
     mocks.syncRunFindFirst.mockResolvedValue(null);
@@ -601,7 +711,7 @@ describe("reconcile Xero approval state bounding", () => {
           xero_approval_checked_at: expect.any(Date),
         }),
         where: expect.objectContaining({
-          clerk_org_id: CLERK_ORG_ID,
+          account_id: ACCOUNT_ID,
           id: RECORD_ID,
           organisation_id: ORGANISATION_ID,
         }),
@@ -617,47 +727,54 @@ describe("reconcile Xero approval state bounding", () => {
       source_remote_id: `xero-leave-${i}`,
       xero_approval_checked_at: null as Date | null,
     }));
-    mocks.availabilityRecordFindMany.mockImplementation((args: any) => {
-      const orderBy = args?.orderBy;
-      const records = [...candidateStore];
-      if (Array.isArray(orderBy)) {
-        records.sort((a, b) => {
-          for (const clause of orderBy) {
-            if ("xero_approval_checked_at" in clause) {
-              const aVal =
-                a.xero_approval_checked_at?.getTime() ??
-                Number.NEGATIVE_INFINITY;
-              const bVal =
-                b.xero_approval_checked_at?.getTime() ??
-                Number.NEGATIVE_INFINITY;
-              if (aVal !== bVal) {
-                return aVal - bVal;
+    mocks.availabilityRecordFindMany.mockImplementation(
+      (args?: { orderBy?: Record<string, unknown>[]; take?: number }) => {
+        const orderBy = args?.orderBy;
+        const records = [...candidateStore];
+        if (Array.isArray(orderBy)) {
+          records.sort((a, b) => {
+            for (const clause of orderBy) {
+              if ("xero_approval_checked_at" in clause) {
+                const aVal =
+                  a.xero_approval_checked_at?.getTime() ??
+                  Number.NEGATIVE_INFINITY;
+                const bVal =
+                  b.xero_approval_checked_at?.getTime() ??
+                  Number.NEGATIVE_INFINITY;
+                if (aVal !== bVal) {
+                  return aVal - bVal;
+                }
+              } else if ("approval_status" in clause) {
+                if (a.approval_status !== b.approval_status) {
+                  return a.approval_status.localeCompare(b.approval_status);
+                }
+              } else if ("id" in clause) {
+                return a.id.localeCompare(b.id);
               }
-            } else if ("approval_status" in clause) {
-              if (a.approval_status !== b.approval_status) {
-                return a.approval_status.localeCompare(b.approval_status);
-              }
-            } else if ("id" in clause) {
-              return a.id.localeCompare(b.id);
+            }
+            return 0;
+          });
+        }
+        return records.slice(0, args?.take ?? records.length);
+      }
+    );
+    mocks.availabilityRecordUpdateMany.mockImplementation(
+      (args?: {
+        data?: { xero_approval_checked_at?: Date };
+        where?: { id?: string };
+      }) => {
+        if (args?.data?.xero_approval_checked_at) {
+          const id = args.where?.id;
+          if (id) {
+            const rec = candidateStore.find((r) => r.id === id);
+            if (rec) {
+              rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
             }
           }
-          return 0;
-        });
-      }
-      return records.slice(0, args?.take ?? records.length);
-    });
-    mocks.availabilityRecordUpdateMany.mockImplementation((args: any) => {
-      if (args?.data?.xero_approval_checked_at) {
-        const id = args.where?.id;
-        if (id) {
-          const rec = candidateStore.find((r) => r.id === id);
-          if (rec) {
-            rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
-          }
         }
+        return { count: 1 };
       }
-      return { count: 1 };
-    });
+    );
     mocks.fetchLeaveApplicationStatusForRegion.mockResolvedValue({
       ok: true,
       value: { approvedAt: null, rawResponse: {}, status: "APPROVED" },
@@ -666,14 +783,20 @@ describe("reconcile Xero approval state bounding", () => {
     await vi.runAllTimersAsync();
     await run1Promise;
     const firstRunFetchedIds = (
-      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as any[]
+      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as [
+        unknown,
+        { xeroLeaveApplicationId?: string },
+      ][]
     ).map((c) => c[1]?.xeroLeaveApplicationId);
     mocks.fetchLeaveApplicationStatusForRegion.mockClear();
     const run2Promise = reconcileXeroApprovalState(input());
     await vi.runAllTimersAsync();
     await run2Promise;
     const secondRunFetchedIds = (
-      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as any[]
+      mocks.fetchLeaveApplicationStatusForRegion.mock.calls as [
+        unknown,
+        { xeroLeaveApplicationId?: string },
+      ][]
     ).map((c) => c[1]?.xeroLeaveApplicationId);
     vi.useRealTimers();
     expect(firstRunFetchedIds).toHaveLength(500);
@@ -691,32 +814,39 @@ describe("reconcile Xero approval state bounding", () => {
       source_remote_id: `xero-leave-${i}`,
       xero_approval_checked_at: null as Date | null,
     }));
-    mocks.availabilityRecordFindMany.mockImplementation((args: any) => {
-      const records = [...candidateStore];
-      records.sort((a, b) => {
-        const aVal =
-          a.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
-        const bVal =
-          b.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
-        if (aVal !== bVal) {
-          return aVal - bVal;
-        }
-        return a.id.localeCompare(b.id);
-      });
-      return records.slice(0, args?.take ?? records.length);
-    });
-    mocks.availabilityRecordUpdateMany.mockImplementation((args: any) => {
-      if (args?.data?.xero_approval_checked_at) {
-        const id = args.where?.id;
-        if (id) {
-          const rec = candidateStore.find((r) => r.id === id);
-          if (rec) {
-            rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
+    mocks.availabilityRecordFindMany.mockImplementation(
+      (args?: { orderBy?: Record<string, unknown>[]; take?: number }) => {
+        const records = [...candidateStore];
+        records.sort((a, b) => {
+          const aVal =
+            a.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
+          const bVal =
+            b.xero_approval_checked_at?.getTime() ?? Number.NEGATIVE_INFINITY;
+          if (aVal !== bVal) {
+            return aVal - bVal;
+          }
+          return a.id.localeCompare(b.id);
+        });
+        return records.slice(0, args?.take ?? records.length);
+      }
+    );
+    mocks.availabilityRecordUpdateMany.mockImplementation(
+      (args?: {
+        data?: { xero_approval_checked_at?: Date };
+        where?: { id?: string };
+      }) => {
+        if (args?.data?.xero_approval_checked_at) {
+          const id = args.where?.id;
+          if (id) {
+            const rec = candidateStore.find((r) => r.id === id);
+            if (rec) {
+              rec.xero_approval_checked_at = args.data.xero_approval_checked_at;
+            }
           }
         }
+        return { count: 1 };
       }
-      return { count: 1 };
-    });
+    );
     mocks.fetchLeaveApplicationStatusForRegion.mockResolvedValue({
       ok: true,
       value: { approvedAt: null, rawResponse: {}, status: "APPROVED" },
@@ -728,8 +858,10 @@ describe("reconcile Xero approval state bounding", () => {
       await vi.runAllTimersAsync();
       await promise;
       for (const call of mocks.fetchLeaveApplicationStatusForRegion.mock
-        .calls as any[]) {
-        checkedRemoteIds.add(call[1]?.xeroLeaveApplicationId);
+        .calls as [unknown, { xeroLeaveApplicationId?: string }][]) {
+        if (call[1]?.xeroLeaveApplicationId) {
+          checkedRemoteIds.add(call[1].xeroLeaveApplicationId);
+        }
       }
       mocks.fetchLeaveApplicationStatusForRegion.mockClear();
     }
@@ -781,7 +913,7 @@ describe("reconcile Xero approval state bounding", () => {
           xero_approval_checked_at: expect.any(Date),
         }),
         where: expect.objectContaining({
-          clerk_org_id: CLERK_ORG_ID,
+          account_id: ACCOUNT_ID,
           id: RECORD_ID,
           organisation_id: ORGANISATION_ID,
         }),
@@ -796,6 +928,10 @@ describe("regional approval state reconciliation (Plan 105)", () => {
       $executeRaw: vi.fn(async () => 1),
       $queryRaw: vi.fn(async () => []),
       $transaction: vi.fn(async (callback) => callback(database)),
+    });
+    mocks.listAccountMembersForJob.mockResolvedValue({
+      data: [],
+      totalCount: 0,
     });
     mocks.syncRunCreate.mockResolvedValue({ id: RUN_ID });
     mocks.syncRunFindFirst.mockResolvedValue(null);
@@ -835,11 +971,11 @@ describe("regional approval state reconciliation (Plan 105)", () => {
         include: {
           person: {
             select: {
-              clerk_user_id: true,
               first_name: true,
               id: true,
               last_name: true,
-              manager: { select: { clerk_user_id: true, id: true } },
+              manager: { select: { id: true, user_id: true } },
+              user_id: true,
               xero_employee_id: true,
             },
           },
@@ -938,7 +1074,7 @@ describe("regional approval state reconciliation (Plan 105)", () => {
           xero_approval_checked_at: expect.any(Date),
         }),
         where: expect.objectContaining({
-          clerk_org_id: CLERK_ORG_ID,
+          account_id: ACCOUNT_ID,
           id: RECORD_ID,
           organisation_id: ORGANISATION_ID,
         }),

@@ -15,11 +15,11 @@ export default function CalendarLoading() {
         className="flex flex-1 flex-col gap-6 p-6 pt-0"
         role="status"
       >
-        <div className="h-28 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />
-        <div className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-4 sm:grid-cols-7">
+        <div className="bg-muted h-28 animate-pulse rounded-xl motion-reduce:animate-none" />
+        <div className="bg-muted grid grid-cols-1 gap-2 rounded-xl p-4 sm:grid-cols-7">
           {SKELETON_DAYS.map((day) => (
             <div
-              className="h-20 animate-pulse rounded-xl bg-background motion-reduce:animate-none"
+              className="bg-background h-20 animate-pulse rounded-xl motion-reduce:animate-none"
               key={day}
             />
           ))}

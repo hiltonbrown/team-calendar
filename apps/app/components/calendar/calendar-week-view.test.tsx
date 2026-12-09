@@ -2,9 +2,9 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CalendarWeekView } from "./calendar-week-view";
 
-const ADD_AVAILABILITY_REGEX = /Add availability for/i;
-const LEAVE_EVENT_NAME = /Ari Report.*Source: Team Calendar leave/i;
-const WEDNESDAY_NAME = /Wednesday.*15 April 2026/i;
+const ADD_AVAILABILITY_REGEX = /Add availability for/iu;
+const LEAVE_EVENT_NAME = /Ari Report.*Source: Team Calendar leave/iu;
+const WEDNESDAY_NAME = /Wednesday.*15 April 2026/iu;
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),

@@ -70,13 +70,13 @@ export const HolidaysClient = ({
       title="Holidays"
     />
 
-    <div className="flex flex-col gap-4 rounded-2xl bg-muted p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="bg-muted flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-body-sm">
-        <span className="font-semibold text-body-lg tabular-nums">
+        <span className="text-body-lg font-semibold tabular-nums">
           {summary.officialCount}
         </span>{" "}
         official and{" "}
-        <span className="font-semibold text-body-lg tabular-nums">
+        <span className="text-body-lg font-semibold tabular-nums">
           {summary.customCount}
         </span>{" "}
         custom holidays apply between today and {formatDate(coverageEnd)}.
@@ -121,7 +121,7 @@ export const HolidaysClient = ({
         {summary.upcoming.length > 0 ? (
           summary.upcoming.map((holiday) => (
             <div
-              className="rounded-xl bg-muted/30 p-3 text-label-lg"
+              className="bg-muted/30 text-label-lg rounded-xl p-3"
               key={holiday.key}
             >
               {publicHolidayLabel(holiday)} · {formatDate(holiday.date)}
@@ -167,7 +167,7 @@ function LocalHolidayLocation({
 
   return (
     <section className="space-y-2">
-      <h3 className="font-semibold text-title-sm">{group.locationName}</h3>
+      <h3 className="text-title-sm font-semibold">{group.locationName}</h3>
       {group.holidays.length === 0 ? (
         <p className="text-body-sm text-muted-foreground">
           No local days are listed for this location&apos;s region.
@@ -178,7 +178,7 @@ function LocalHolidayLocation({
             const id = `local-${group.locationId}-${holiday.key}`;
             return (
               <li
-                className="flex items-center justify-between gap-4 rounded-xl bg-muted/30 p-3"
+                className="bg-muted/30 flex items-center justify-between gap-4 rounded-xl p-3"
                 key={holiday.key}
               >
                 <label className="text-label-lg" htmlFor={id}>

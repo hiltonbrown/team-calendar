@@ -3,8 +3,8 @@ import { executeRedisRestCommand } from "@repo/core";
 import { z } from "zod";
 
 const NAMESPACE_PREFIX = "shared_store_namespace:";
-const CURSOR = /^(0|[1-9][0-9]{0,19})$/;
-const OWNED_KEY = /^xero:\{[^{}]+\}:([a-f0-9]{32}):.+$/;
+const CURSOR = /^(0|[1-9][0-9]{0,19})$/u;
+const OWNED_KEY = /^xero:\{[^{}]+\}:([a-f0-9]{32}):.+$/u;
 const scanSchema = z.tuple([z.string().regex(CURSOR), z.array(z.string())]);
 const deleteSchema = z.number().int().nonnegative();
 const MAX_KEYS = 20_000;

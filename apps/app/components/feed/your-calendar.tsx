@@ -40,7 +40,7 @@ export function YourCalendar({
     <section aria-labelledby="your-calendar-heading">
       <Card className="gap-0 p-6 sm:p-8">
         <h2
-          className="font-semibold text-foreground text-title-lg"
+          className="text-foreground text-title-lg font-semibold"
           id="your-calendar-heading"
           tabIndex={-1}
         >
@@ -48,7 +48,7 @@ export function YourCalendar({
         </h2>
         <YourCalendarBody feed={feed} hasLoadError={hasLoadError} />
         {actions || notice ? (
-          <div className="mt-6 space-y-3 rounded-lg bg-surface-container p-4">
+          <div className="bg-surface-container mt-6 space-y-3 rounded-lg p-4">
             {notice}
             {actions}
           </div>
@@ -70,7 +70,7 @@ function YourCalendarBody({
       <div className="mt-3 flex items-start gap-3">
         <CircleAlertIcon
           aria-hidden="true"
-          className="mt-0.5 size-5 shrink-0 text-error"
+          className="text-error mt-0.5 size-5 shrink-0"
         />
         <div>
           <p className="text-body-sm text-muted-foreground">
@@ -95,7 +95,7 @@ function YourCalendarBody({
       <div className="mt-3 flex items-start gap-3">
         <CalendarOffIcon
           aria-hidden="true"
-          className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+          className="text-muted-foreground mt-0.5 size-5 shrink-0"
         />
         <p className="text-body-sm text-muted-foreground">
           No calendar feed is available yet.
@@ -107,8 +107,8 @@ function YourCalendarBody({
   return (
     <>
       <div className="mt-1">
-        <p className="font-medium text-foreground text-title-md">{feed.name}</p>
-        <p className="mt-1 text-body-sm text-muted-foreground">
+        <p className="text-foreground text-title-md font-medium">{feed.name}</p>
+        <p className="text-body-sm text-muted-foreground mt-1">
           {feed.scopeSummary}. {feedPrivacyDescription(feed.privacyMode)}.
         </p>
       </div>
@@ -124,7 +124,7 @@ function YourCalendarBody({
           feedName={feed.name}
           url={feed.subscribeUrl}
         />
-        <p className="mt-2 flex items-start gap-2 text-label-md text-muted-foreground">
+        <p className="text-label-md text-muted-foreground mt-2 flex items-start gap-2">
           <LockKeyholeIcon
             aria-hidden="true"
             className="mt-0.5 size-4 shrink-0"
@@ -141,10 +141,10 @@ function YourCalendarBody({
             <div className="grid gap-5 pb-2 sm:grid-cols-2">
               {manualSubscribeInstructions.map((instruction) => (
                 <div key={instruction.title}>
-                  <h3 className="font-medium text-foreground text-title-sm">
+                  <h3 className="text-foreground text-title-sm font-medium">
                     {instruction.title}
                   </h3>
-                  <p className="mt-1 text-body-sm text-muted-foreground">
+                  <p className="text-body-sm text-muted-foreground mt-1">
                     {instruction.body}
                   </p>
                 </div>

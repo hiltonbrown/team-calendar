@@ -11,7 +11,7 @@ const url = z
 const schema = z.object({
   TC_API_CANDIDATE_URL: url,
   TC_APP_CANDIDATE_URL: url,
-  TC_DEPLOYED_CANDIDATE_SHA: z.string().regex(/^[0-9a-f]{7,40}$/),
+  TC_DEPLOYED_CANDIDATE_SHA: z.string().regex(/^[0-9a-f]{7,40}$/u),
   TC_E2E_FIXTURE_MANIFEST: z.string().min(1),
   TC_RELEASE_MANIFEST: z.string().min(1),
   TC_WEB_CANDIDATE_URL: url,
@@ -110,6 +110,13 @@ export function roleEmail(role: ReleaseRole): string {
     .string()
     .email()
     .parse(process.env[`TC_E2E_${role.toUpperCase()}_EMAIL`]);
+}
+
+export function rolePassword(role: ReleaseRole): string {
+  return z
+    .string()
+    .min(1)
+    .parse(process.env[`TC_E2E_${role.toUpperCase()}_PASSWORD`]);
 }
 
 export function requiredFixture(name: string): string {

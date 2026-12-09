@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SubscribeUrlPanel } from "./subscribe-url-panel";
 
-const RETURN_TO_FEED_PATTERN = /return to the feed at any time/i;
+const RETURN_TO_FEED_PATTERN = /return to the feed at any time/iu;
 
 describe("SubscribeUrlPanel", () => {
   afterEach(cleanup);

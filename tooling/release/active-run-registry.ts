@@ -4,7 +4,7 @@ import type { ReleaseManifest } from "./database-guard.js";
 const ACTIVE_RUN_KEY = "release:active-run";
 const catalogueDigestKey = (runId: string) =>
   `release:catalogue-digest:${runId}`;
-const TRAILING_SLASH = /\/$/;
+const TRAILING_SLASH = /\/$/u;
 const envelopeSchema = z.object({ result: z.unknown() });
 
 const request = async (

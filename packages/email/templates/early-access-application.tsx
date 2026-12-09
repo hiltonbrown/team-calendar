@@ -29,7 +29,7 @@ export const EarlyAccessApplicationEmail = (
     <Body className="bg-zinc-50 font-sans">
       <Container className="mx-auto py-10">
         <Section className="rounded-2xl bg-white p-8">
-          <Text className="font-semibold text-xl">
+          <Text className="text-xl font-semibold">
             AU early access application
           </Text>
           <Text>Reference: {props.reference}</Text>

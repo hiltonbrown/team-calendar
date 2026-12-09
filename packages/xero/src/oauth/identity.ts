@@ -1,4 +1,4 @@
-const SCOPE_SEPARATOR = /\s+/;
+const SCOPE_SEPARATOR = /\s+/u;
 
 import type { Result } from "@repo/core";
 import { createRemoteJWKSet, type JWTVerifyGetKey, jwtVerify } from "jose";

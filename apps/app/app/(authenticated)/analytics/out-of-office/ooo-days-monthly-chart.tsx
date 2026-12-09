@@ -41,15 +41,15 @@ export function OooDaysMonthlyChart({
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {data.map((item) => (
-          <section className="rounded-xl bg-muted p-3" key={String(item.month)}>
-            <h3 className="font-medium text-title-sm">{item.month}</h3>
+          <section className="bg-muted rounded-xl p-3" key={String(item.month)}>
+            <h3 className="text-title-sm font-medium">{item.month}</h3>
             <dl className="mt-2 space-y-1.5">
               {recordTypes.map((type) => (
                 <div className="flex justify-between gap-4" key={type}>
-                  <dt className="break-words text-label-lg text-muted-foreground">
+                  <dt className="text-label-lg text-muted-foreground break-words">
                     {labelForRecordType(type)}
                   </dt>
-                  <dd className="shrink-0 text-body-sm tabular-nums">
+                  <dd className="text-body-sm shrink-0 tabular-nums">
                     {formatDays(item[type])}
                   </dd>
                 </div>

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LeaveDaysByTeamChart } from "./leave-days-by-team-chart";
 
-const LONG_TEAM_PATTERN = /Customer Experience/;
-const SUMMARY_PATTERN = /has the most approved leave/;
+const LONG_TEAM_PATTERN = /Customer Experience/u;
+const SUMMARY_PATTERN = /has the most approved leave/u;
 
 vi.mock("@repo/design-system/components/ui/chart", () => ({
   ChartContainer: ({ children }: { children: ReactNode }) => (

@@ -78,7 +78,7 @@ export const AvailabilityGrid = () => (
     <span />
     {DAYS.map((day) => (
       <span
-        className="text-center font-medium text-label-sm"
+        className="text-label-sm text-center font-medium"
         key={day.id}
         style={{ color: "var(--auth-ink-soft)" }}
       >

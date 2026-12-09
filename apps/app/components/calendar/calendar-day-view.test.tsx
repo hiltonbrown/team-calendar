@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CalendarDayView } from "./calendar-day-view";
 
-const TIMED_EVENT_NAME = /Kai Timed.*Source: Team Calendar leave/i;
+const TIMED_EVENT_NAME = /Kai Timed.*Source: Team Calendar leave/iu;
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),

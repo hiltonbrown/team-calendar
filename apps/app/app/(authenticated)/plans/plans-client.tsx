@@ -233,15 +233,15 @@ export function PlansClient({
   };
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-col gap-5 rounded-2xl bg-muted p-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="bg-muted flex flex-col gap-5 rounded-2xl p-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-medium text-label-md text-muted-foreground uppercase tracking-wider">
+          <p className="text-label-md text-muted-foreground font-medium tracking-wider uppercase">
             Availability planning
           </p>
-          <h1 className="mt-2 font-semibold text-foreground text-headline-md tracking-tight">
+          <h1 className="text-foreground text-headline-md mt-2 font-semibold tracking-tight">
             Plans
           </h1>
-          <p className="mt-2 max-w-2xl text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground mt-2 max-w-2xl">
             Create leave requests and availability records, then track what
             needs approval, Xero sync, or correction.
           </p>
@@ -274,7 +274,7 @@ export function PlansClient({
       {records.length > 0 && <StatusOverview records={records} />}
 
       <form
-        className="grid gap-4 rounded-2xl bg-muted p-5 md:grid-cols-3 xl:grid-cols-6"
+        className="bg-muted grid gap-4 rounded-2xl p-5 md:grid-cols-3 xl:grid-cols-6"
         method="get"
       >
         {orgQueryValue ? (
@@ -379,8 +379,8 @@ export function PlansClient({
       )}
 
       {records.length > 0 && (
-        <div className="rounded-2xl bg-muted p-3 xl:p-0">
-          <table className="block w-full text-label-lg xl:table">
+        <div className="bg-muted rounded-2xl p-3 xl:p-0">
+          <table className="text-label-lg block w-full xl:table">
             <thead className="sr-only xl:table-header-group">
               <tr>
                 {filters.tab === "team" && (
@@ -408,12 +408,12 @@ export function PlansClient({
                 return (
                   <tr
                     aria-busy={rowPending}
-                    className={`grid gap-4 rounded-2xl bg-background p-4 xl:table-row xl:rounded-none xl:bg-transparent xl:p-0 ${status.rowClassName}`}
+                    className={`bg-background grid gap-4 rounded-2xl p-4 xl:table-row xl:rounded-none xl:bg-transparent xl:p-0 ${status.rowClassName}`}
                     key={record.id}
                   >
                     {filters.tab === "team" && (
                       <td className="xl:p-3">
-                        <span className="mb-1 block text-label-md text-muted-foreground xl:hidden">
+                        <span className="text-label-md text-muted-foreground mb-1 block xl:hidden">
                           Person
                         </span>
                         {record.personName}
@@ -432,7 +432,7 @@ export function PlansClient({
                       </div>
                     </td>
                     <td className="xl:p-3">
-                      <span className="mb-1 block text-label-md text-muted-foreground xl:hidden">
+                      <span className="text-label-md text-muted-foreground mb-1 block xl:hidden">
                         Dates
                       </span>
                       {formatDateRange(record.startsAt, record.endsAt)}
@@ -458,7 +458,7 @@ export function PlansClient({
                       </div>
                     </td>
                     <td className="xl:p-3">
-                      <span className="mb-1 block text-label-md text-muted-foreground xl:hidden">
+                      <span className="text-label-md text-muted-foreground mb-1 block xl:hidden">
                         Balance
                       </span>
                       {renderBalance(record) || "Not applicable"}
@@ -472,13 +472,13 @@ export function PlansClient({
                       />
                       {rowPending ? (
                         <p
-                          className="mt-2 text-right text-label-md text-muted-foreground"
+                          className="text-label-md text-muted-foreground mt-2 text-right"
                           role="status"
                         >
                           Updating this plan…
                         </p>
                       ) : null}
-                      <details className="mt-3 rounded-xl bg-muted p-3 xl:hidden">
+                      <details className="bg-muted mt-3 rounded-xl p-3 xl:hidden">
                         <summary className="cursor-pointer font-medium">
                           Plan details
                         </summary>
@@ -506,7 +506,7 @@ export function PlansClient({
                       </details>
                       {actionError ? (
                         <div
-                          className={`mt-3 flex items-start gap-2 rounded-2xl p-3 text-label-lg ${statusToneClasses.failed}`}
+                          className={`text-label-lg mt-3 flex items-start gap-2 rounded-2xl p-3 ${statusToneClasses.failed}`}
                           role="alert"
                         >
                           <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
@@ -515,7 +515,7 @@ export function PlansClient({
                       ) : null}
                       {record.submissionResolutionPending ? (
                         <div
-                          className={`mt-3 flex items-start gap-2 rounded-2xl p-3 text-label-lg ${statusToneClasses.leave}`}
+                          className={`text-label-lg mt-3 flex items-start gap-2 rounded-2xl p-3 ${statusToneClasses.leave}`}
                           role="status"
                         >
                           <Clock3Icon className="mt-0.5 size-4 shrink-0" />
@@ -580,7 +580,7 @@ export function PlansClient({
 
       <div
         aria-live="polite"
-        className="flex items-center justify-between text-label-lg"
+        className="text-label-lg flex items-center justify-between"
       >
         <span className="text-muted-foreground">
           {totalCount ?? records.length} matching plans
@@ -712,7 +712,7 @@ function SubmitRecoveryControls({
       router.refresh();
     });
   return (
-    <details className="mt-2 rounded-xl bg-muted p-3 text-label-md">
+    <details className="bg-muted text-label-md mt-2 rounded-xl p-3">
       <summary className="cursor-pointer font-medium">
         Resolve Xero leave action
       </summary>
@@ -906,7 +906,7 @@ function RowActions({
   const secondaryActions = actions.filter((action) => action !== primaryAction);
   if (!primaryAction && secondaryActions.length === 0) {
     return (
-      <p className="text-right text-body-sm text-muted-foreground">No action</p>
+      <p className="text-body-sm text-muted-foreground text-right">No action</p>
     );
   }
   return (
@@ -1023,10 +1023,10 @@ function StatusOverview({ records }: { records: PlansClientRecord[] }) {
     style: planStatusStyle(item.tone),
   }));
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-muted p-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="bg-muted flex flex-col gap-4 rounded-2xl p-5 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <p className="font-medium text-body-sm">Current view</p>
-        <p className="mt-1 text-body-sm text-muted-foreground">
+        <p className="text-body-sm font-medium">Current view</p>
+        <p className="text-body-sm text-muted-foreground mt-1">
           Review pending or failed plans first; approved plans need no action.
         </p>
       </div>
@@ -1041,8 +1041,8 @@ function StatusOverview({ records }: { records: PlansClientRecord[] }) {
               aria-hidden="true"
               className={`${item.style.dotClassName} size-2 rounded-full`}
             />
-            <span className="font-medium text-label-md">{item.label}</span>
-            <span className="font-semibold text-label-lg">{item.count}</span>
+            <span className="text-label-md font-medium">{item.label}</span>
+            <span className="text-label-lg font-semibold">{item.count}</span>
           </li>
         ))}
       </ul>
@@ -1062,8 +1062,8 @@ function SourceBadge({ sourceType }: { sourceType: string }) {
     <Badge
       className={
         isManual
-          ? "border-transparent bg-accent-container text-on-accent-container ring-1 ring-on-accent-container/30"
-          : "border-transparent bg-secondary text-secondary-foreground ring-1 ring-secondary-foreground/30"
+          ? "bg-accent-container text-on-accent-container ring-on-accent-container/30 border-transparent ring-1"
+          : "bg-secondary text-secondary-foreground ring-secondary-foreground/30 border-transparent ring-1"
       }
       variant="secondary"
     >

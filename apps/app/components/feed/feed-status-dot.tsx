@@ -10,7 +10,7 @@ export function FeedStatusDot({ status }: { status: FeedStatus }) {
     colour = "bg-warning-container text-on-warning-container ring-warning/30";
   }
   return (
-    <span className="flex items-center gap-2 text-label-lg capitalize">
+    <span className="text-label-lg flex items-center gap-2 capitalize">
       <span className={`size-2 rounded-full ring-2 ${colour}`} />
       {status}
     </span>

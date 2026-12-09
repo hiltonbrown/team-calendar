@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatLeaveBalance } from "./format-leave-balance";
 
-const INVALID_CURRENCY_ERROR = /Invalid or unsupported currency code/;
+const INVALID_CURRENCY_ERROR = /Invalid or unsupported currency code/u;
 
 describe("formatLeaveBalance", () => {
   describe("days unit", () => {

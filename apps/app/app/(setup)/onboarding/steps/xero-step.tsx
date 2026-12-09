@@ -69,8 +69,8 @@ export function XeroStep({
         <StepHeading stepId="xero-connected">
           Xero Payroll is connected
         </StepHeading>
-        <p className="flex items-start gap-2 text-body-md text-muted-foreground">
-          <CheckIcon aria-hidden="true" className="mt-1 size-4 text-primary" />
+        <p className="text-body-md text-muted-foreground flex items-start gap-2">
+          <CheckIcon aria-hidden="true" className="text-primary mt-1 size-4" />
           Your people, leave and balances are importing in the background.
         </p>
         <ActionError message={error} />

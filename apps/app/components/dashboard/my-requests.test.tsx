@@ -6,9 +6,9 @@ import { MyRequests } from "./my-requests";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 const TIMEZONE = "Australia/Brisbane";
-const WITHDRAW = /^Withdraw/;
-const EDIT = /^Edit/;
-const VIEW = /^View/;
+const WITHDRAW = /^Withdraw/u;
+const EDIT = /^Edit/u;
+const VIEW = /^View/u;
 
 function buildRequest(
   overrides: Partial<DashboardMyRequest> = {}

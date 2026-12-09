@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CalendarTimeline } from "./calendar-timeline";
 
-const HIDDEN_PEOPLE_COPY = /Showing 10 of 12 people in this scope/;
+const HIDDEN_PEOPLE_COPY = /Showing 10 of 12 people in this scope/u;
 describe("CalendarTimeline", () => {
   afterEach(() => cleanup());
   it("combines coverage pressure, provenance and person lanes", () => {

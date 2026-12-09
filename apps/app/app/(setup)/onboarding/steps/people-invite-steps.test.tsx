@@ -49,8 +49,8 @@ globalThis.ResizeObserver = ResizeObserverMock;
 const { PeopleStep } = await import("./people-step");
 const { InviteStep } = await import("./invite-step");
 const organisationId = "00000000-0000-4000-8000-000000000001";
-const IMPORTING = /Importing people from Xero/;
-const DID_NOT_FINISH = /did not finish/;
+const IMPORTING = /Importing people from Xero/u;
+const DID_NOT_FINISH = /did not finish/u;
 
 const baseProps = {
   actingPerson: { id: "p0", name: "Ava Lee" },
@@ -66,10 +66,10 @@ const baseProps = {
 function match(index: number) {
   return {
     candidate_person: {
-      clerk_user_id: null,
       email: `old${index}@example.test`,
       first_name: "Old",
       last_name: `Person ${index}`,
+      user_id: null,
     },
     id: `match-${index}`,
     xero_person: {
@@ -282,8 +282,8 @@ describe("InviteStep", () => {
     expect(mocks.sendInvitesAction).toHaveBeenCalledWith({
       organisationId,
       rows: [
-        { email: "mia@example.test", role: "org:manager" },
-        { email: "tom@example.test", role: "org:viewer" },
+        { email: "mia@example.test", role: "manager" },
+        { email: "tom@example.test", role: "viewer" },
       ],
     });
     expect(

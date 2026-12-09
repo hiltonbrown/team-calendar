@@ -11,8 +11,8 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EarlyAccessApplicationForm } from "./components/early-access-application-form";
 
-const retentionPattern = /removed after 90 days/;
-const attachmentWarningPattern = /Do not include or attach payroll records/;
+const retentionPattern = /removed after 90 days/u;
+const attachmentWarningPattern = /Do not include or attach payroll records/u;
 const fill = () => {
   fireEvent.change(screen.getByLabelText("Work email"), {
     target: { value: "owner@example.com" },

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { XeroRecoveryNotice } from "./xero-recovery-notice";
 
 const FORBIDDEN_PATTERN =
-  /—|access_token|refresh_token|nonce|WWW-Authenticate|insufficient_scope/;
+  /—|access_token|refresh_token|nonce|WWW-Authenticate|insufficient_scope/u;
 
 const messages = [
   ["connected", "Xero is connected."],

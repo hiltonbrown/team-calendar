@@ -2,9 +2,9 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { YourCalendar } from "./your-calendar";
 
-const ADD_TO_APPLE = /Add to Apple Calendar/;
-const ADD_TO_ANY = /Add to/;
-const LOAD_FAILED = /could not be loaded/;
+const ADD_TO_APPLE = /Add to Apple Calendar/u;
+const ADD_TO_ANY = /Add to/u;
+const LOAD_FAILED = /could not be loaded/u;
 
 const feed = {
   id: "feed_1",

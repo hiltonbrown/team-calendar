@@ -151,8 +151,8 @@ const { labelForRecordType, projectFeedEvents } = await import(
 );
 
 const baseInput = {
+  accountId: "org_projection",
   actingRole: "viewer" as const,
-  clerkOrgId: "org_projection",
   feedId: "30000000-0000-4000-8000-000000000001",
   horizonDays: 30,
   organisationId: "40000000-0000-4000-8000-000000000001",
@@ -418,7 +418,8 @@ describe("projectFeedEvents", () => {
     expect(holidays[0]).toMatchObject({
       allDay: true,
       endsAt: new Date("2026-06-24T00:00:00.000Z"),
-      publishedUid: `${"40000000-0000-4000-8000-000000000001"}-au-qld-2026-06-23-eve@ical.teamcalendar.online`,
+      publishedUid:
+        "40000000-0000-4000-8000-000000000001-au-qld-2026-06-23-eve@ical.teamcalendar.online",
       startsAt: new Date("2026-06-23T00:00:00.000Z"),
       summary: "Public holiday from 18:00: Eve",
     });
@@ -948,7 +949,7 @@ describe("projectFeedEvents", () => {
 
     expect(mocks.loadHolidayResolutionData).toHaveBeenCalledTimes(1);
     expect(mocks.loadHolidayResolutionData.mock.calls[0]?.[0]).toEqual({
-      clerkOrgId: baseInput.clerkOrgId,
+      accountId: baseInput.accountId,
       from: "2026-06-20",
       organisationId: baseInput.organisationId,
       to: "2026-07-20",
@@ -1083,7 +1084,8 @@ describe("projectFeedEvents", () => {
         location: null,
         publishedAt: new Date(`${PUBLIC_HOLIDAY_DATA_VERSION}T00:00:00.000Z`),
         publishedSequence: 0,
-        publishedUid: `${"40000000-0000-4000-8000-000000000001"}-au-qld-2026-05-04-labour-day@ical.teamcalendar.online`,
+        publishedUid:
+          "40000000-0000-4000-8000-000000000001-au-qld-2026-05-04-labour-day@ical.teamcalendar.online",
         recordType: "public_holiday",
         sourceRecordId: "au-qld-2026-05-04-labour-day",
         startsAt: new Date("2026-05-04T00:00:00.000Z"),
@@ -1151,7 +1153,7 @@ it("projects an account feed with an owned company filter and separate record id
   expect(mocks.availabilityRecordFindMany).toHaveBeenCalledWith(
     expect.objectContaining({
       where: expect.objectContaining({
-        clerk_org_id: baseInput.clerkOrgId,
+        account_id: baseInput.accountId,
         organisation_id: { in: ["company-a", "company-b"] },
       }),
     })

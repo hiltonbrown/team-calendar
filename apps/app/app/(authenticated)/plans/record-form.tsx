@@ -202,7 +202,7 @@ export function RecordForm({
   };
   if (people.length === 0) {
     return (
-      <div className="rounded-2xl bg-muted p-5 text-label-lg text-muted-foreground">
+      <div className="bg-muted text-label-lg text-muted-foreground rounded-2xl p-5">
         Add a person profile before creating leave or availability records.
       </div>
     );
@@ -224,10 +224,10 @@ export function RecordForm({
         );
       }}
     >
-      <div className="rounded-2xl bg-muted p-4 text-label-lg text-muted-foreground">
+      <div className="bg-muted text-label-lg text-muted-foreground rounded-2xl p-4">
         <p>{dynamicPanel}</p>
         {isXeroLeave && xeroConnectionState === "connected" ? (
-          <p className="mt-2 font-medium text-foreground">
+          <p className="text-foreground mt-2 font-medium">
             {balanceAvailable === null
               ? "Balance has not synced yet. You can still save a draft before submitting."
               : `Current Xero balance: ${formatLeaveBalance({
@@ -241,7 +241,7 @@ export function RecordForm({
 
       {error ? (
         <div
-          className="rounded-2xl bg-error-container p-4 text-label-lg text-on-error-container"
+          className="bg-error-container text-label-lg text-on-error-container rounded-2xl p-4"
           id="plan-form-error"
           ref={errorRef}
           role="alert"
@@ -266,7 +266,7 @@ export function RecordForm({
           >
             <span className="flex flex-col items-start gap-1">
               <span>Leave</span>
-              <span className="font-normal text-current/75 text-label-md">
+              <span className="text-label-md font-normal text-current/75">
                 Payroll leave created in Xero after approval
               </span>
             </span>
@@ -277,7 +277,7 @@ export function RecordForm({
           >
             <span className="flex flex-col items-start gap-1">
               <span>Availability</span>
-              <span className="font-normal text-current/75 text-label-md">
+              <span className="text-label-md font-normal text-current/75">
                 Calendar-only work status
               </span>
             </span>
@@ -305,7 +305,7 @@ export function RecordForm({
               </SelectContent>
             </Select>
           ) : (
-            <div className="rounded-xl bg-muted p-3 text-label-lg">
+            <div className="bg-muted text-label-lg rounded-xl p-3">
               {selectedPerson?.label ?? "Current user"}
             </div>
           )}
@@ -357,7 +357,7 @@ export function RecordForm({
         </Field>
       </div>
 
-      <div className="flex items-center gap-3 rounded-2xl bg-muted p-4">
+      <div className="bg-muted flex items-center gap-3 rounded-2xl p-4">
         <Checkbox
           checked={allDay}
           id="allDay"
@@ -517,7 +517,7 @@ function Field({
           {label}
         </Label>
       ) : (
-        <div className="font-medium text-label-md" id={labelId}>
+        <div className="text-label-md font-medium" id={labelId}>
           {label}
         </div>
       )}

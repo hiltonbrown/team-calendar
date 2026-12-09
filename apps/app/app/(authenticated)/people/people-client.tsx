@@ -1,8 +1,8 @@
 "use client";
 import type {
-  ClerkAccessReviewResult,
-  ClerkAccessState,
-  ClerkInvitationDispatchResult,
+  AccountAccessReviewResult,
+  AccountAccessState,
+  AccountInvitationDispatchResult,
   PersonListItem,
 } from "@repo/availability";
 import { xeroRecoveryMessage } from "@repo/core";
@@ -59,8 +59,8 @@ import { EmptyState } from "@/components/states/empty-state";
 import { withOrg } from "@/lib/navigation/org-url";
 import { useFilterParams } from "@/lib/url-state/use-filter-params";
 import {
-  inviteClerkAccessCandidatesAction,
-  loadClerkAccessCandidatesAction,
+  inviteAccountAccessCandidatesAction,
+  loadAccountAccessCandidatesAction,
 } from "./_actions";
 import { type PeopleFilterInput, PeopleFilterSchema } from "./_schemas";
 
@@ -70,7 +70,7 @@ interface FilterOption {
 }
 interface PeopleClientProps {
   canIncludeArchived: boolean;
-  canManageClerkAccess?: boolean;
+  canManageAccountAccess?: boolean;
   companies?: FilterOption[];
   companyIds?: string[];
   connectionId: string | null;
@@ -171,7 +171,7 @@ function renderEmptyState({
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: This directory coordinates role-gated sync, filters and responsive person rows in one URL-backed surface.
 export function PeopleClient({
   canIncludeArchived,
-  canManageClerkAccess = canIncludeArchived,
+  canManageAccountAccess = canIncludeArchived,
   filters,
   xeroConnectionState,
   locations,
@@ -308,22 +308,22 @@ export function PeopleClient({
       {syncMessage ? (
         <div
           aria-live={syncMessage.tone === "error" ? "assertive" : "polite"}
-          className="rounded-2xl bg-muted px-4 py-3 text-label-lg"
+          className="bg-muted text-label-lg rounded-2xl px-4 py-3"
           role={syncMessage.tone === "error" ? "alert" : "status"}
         >
           {syncMessage.text}
         </div>
       ) : null}
-      <div className="rounded-2xl bg-muted p-6">
-        <p className="font-medium text-label-md text-muted-foreground uppercase tracking-wider">
+      <div className="bg-muted rounded-2xl p-6">
+        <p className="text-label-md text-muted-foreground font-medium tracking-wider uppercase">
           Directory
         </p>
         <div className="mt-2 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="font-semibold text-foreground text-headline-md tracking-tight">
+            <h1 className="text-foreground text-headline-md font-semibold tracking-tight">
               People
             </h1>
-            <p className="mt-2 text-body-sm text-muted-foreground">
+            <p className="text-body-sm text-muted-foreground mt-2">
               {totalCount} {totalCount === 1 ? "member" : "members"}
             </p>
           </div>
@@ -344,14 +344,14 @@ export function PeopleClient({
                 Sync from Xero
               </Button>
             ) : null}
-            {canManageClerkAccess ? (
+            {canManageAccountAccess ? (
               <Button
                 onClick={() => setIsAccessDialogOpen(true)}
                 size="sm"
                 type="button"
                 variant="outline"
               >
-                Reconcile Clerk access
+                Reconcile Account access
               </Button>
             ) : null}
             {canIncludeArchived ? (
@@ -367,7 +367,7 @@ export function PeopleClient({
 
       <CompanyFilter companies={companies} companyIds={companyIds} />
       <form
-        className="grid gap-4 rounded-2xl bg-muted p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,4fr)]"
+        className="bg-muted grid gap-4 rounded-2xl p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,4fr)]"
         method="get"
       >
         {companyIds?.map((id) => (
@@ -378,7 +378,7 @@ export function PeopleClient({
         ) : null}
         <FilterField label="Search">
           <div className="relative">
-            <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
             <Input
               className="pl-9"
               name="search"
@@ -388,8 +388,8 @@ export function PeopleClient({
             />
           </div>
         </FilterField>
-        <details className="rounded-2xl bg-surface-container-low p-4">
-          <summary className="cursor-pointer font-medium text-label-lg focus-visible:outline-[3px] focus-visible:outline-ring">
+        <details className="bg-surface-container-low rounded-2xl p-4">
+          <summary className="text-label-lg focus-visible:outline-ring cursor-pointer font-medium focus-visible:outline-[3px]">
             More filters
             {activeFilterLabels.length > 0
               ? ` (${activeFilterLabels.length} active)`
@@ -478,7 +478,7 @@ export function PeopleClient({
               </Select>
             </FilterField>
             <div className="flex flex-wrap items-center gap-4 lg:col-span-5">
-              <label className="flex items-center gap-2 text-label-lg">
+              <label className="text-label-lg flex items-center gap-2">
                 <input
                   defaultChecked={filters.xeroSyncFailedOnly}
                   name="xeroSyncFailedOnly"
@@ -488,7 +488,7 @@ export function PeopleClient({
                 Xero sync failed only
               </label>
               {canIncludeArchived ? (
-                <label className="flex items-center gap-2 text-label-lg">
+                <label className="text-label-lg flex items-center gap-2">
                   <input
                     defaultChecked={filters.includeArchived}
                     name="includeArchived"
@@ -520,10 +520,10 @@ export function PeopleClient({
           xeroConnectionState,
         })
       ) : (
-        <div className="rounded-2xl bg-muted">
+        <div className="bg-muted rounded-2xl">
           <table aria-label="People directory" className="block w-full">
             <thead className="hidden lg:block">
-              <tr className="grid grid-cols-[1.4fr_1fr_1fr_1fr_0.9fr_0.8fr] gap-4 px-4 py-3 text-left text-label-md text-muted-foreground">
+              <tr className="text-label-md text-muted-foreground grid grid-cols-[1.4fr_1fr_1fr_1fr_0.9fr_0.8fr] gap-4 px-4 py-3 text-left">
                 <th className="font-normal" scope="col">
                   Person
                 </th>
@@ -547,17 +547,17 @@ export function PeopleClient({
             <tbody className="block space-y-3 p-3 pt-0">
               {people.map((person) => (
                 <tr
-                  className="grid gap-4 rounded-2xl bg-background/50 p-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.9fr_0.8fr] lg:items-center"
+                  className="bg-background/50 grid gap-4 rounded-2xl p-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.9fr_0.8fr] lg:items-center"
                   key={person.id}
                 >
                   <td className="block">
                     <Link
-                      className="flex items-center gap-3 rounded-xl focus-visible:outline-[3px] focus-visible:outline-ring"
+                      className="focus-visible:outline-ring flex items-center gap-3 rounded-xl focus-visible:outline-[3px]"
                       href={withOrg(`/people/${person.id}`, person.companyId)}
                     >
                       <Avatar person={person} />
                       <span className="min-w-0">
-                        <span className="block break-words text-foreground">
+                        <span className="text-foreground block break-words">
                           <span className="font-normal">
                             {person.firstName}
                           </span>{" "}
@@ -565,10 +565,10 @@ export function PeopleClient({
                             {person.lastName}
                           </span>
                         </span>
-                        <span className="block break-all text-label-md text-muted-foreground">
+                        <span className="text-label-md text-muted-foreground block break-all">
                           {person.email}
                         </span>
-                        <span className="block text-label-md text-muted-foreground">
+                        <span className="text-label-md text-muted-foreground block">
                           {person.companyName}
                         </span>
                       </span>
@@ -599,7 +599,7 @@ export function PeopleClient({
                       <PeopleProvenanceBadge xeroLinked={person.xeroLinked} />
                       {person.xeroSyncFailedCount > 0 ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-xl bg-destructive/10 px-2 py-1 font-medium text-destructive text-label-md"
+                          className="bg-destructive/10 text-destructive text-label-md inline-flex items-center gap-1 rounded-xl px-2 py-1 font-medium"
                           title={`${person.xeroSyncFailedCount} failed record${person.xeroSyncFailedCount === 1 ? "" : "s"}`}
                         >
                           <AlertTriangleIcon
@@ -626,8 +626,8 @@ export function PeopleClient({
         </div>
       ) : null}
 
-      {canManageClerkAccess ? (
-        <ClerkAccessReviewDialog
+      {canManageAccountAccess ? (
+        <AccountAccessReviewDialog
           isOpen={isAccessDialogOpen}
           onClose={() => setIsAccessDialogOpen(false)}
           organisationId={organisationId}
@@ -636,7 +636,7 @@ export function PeopleClient({
     </section>
   );
 }
-export function ClerkAccessReviewDialog({
+export function AccountAccessReviewDialog({
   isOpen,
   onClose,
   organisationId,
@@ -649,16 +649,15 @@ export function ClerkAccessReviewDialog({
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [reviewData, setReviewData] = useState<ClerkAccessReviewResult | null>(
-    null
-  );
+  const [reviewData, setReviewData] =
+    useState<AccountAccessReviewResult | null>(null);
   const [resultData, setResultData] =
-    useState<ClerkInvitationDispatchResult | null>(null);
+    useState<AccountInvitationDispatchResult | null>(null);
   const loadData = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await loadClerkAccessCandidatesAction({ organisationId });
+      const res = await loadAccountAccessCandidatesAction({ organisationId });
       if (res.ok) {
         setReviewData(res.value);
       } else {
@@ -668,7 +667,7 @@ export function ClerkAccessReviewDialog({
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to load Clerk access review."
+          : "Failed to load Account access review."
       );
     } finally {
       setIsLoading(false);
@@ -684,7 +683,7 @@ export function ClerkAccessReviewDialog({
     setIsSubmitting(true);
     setError(null);
     try {
-      const res = await inviteClerkAccessCandidatesAction({ organisationId });
+      const res = await inviteAccountAccessCandidatesAction({ organisationId });
       if (res.ok) {
         setResultData(res.value);
       } else {
@@ -706,7 +705,7 @@ export function ClerkAccessReviewDialog({
     <Dialog onOpenChange={(open) => !open && onClose()} open={isOpen}>
       <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Reconcile Clerk access</DialogTitle>
+          <DialogTitle>Reconcile Account access</DialogTitle>
           <DialogDescription>
             Link existing members and invite eligible payroll employees.
           </DialogDescription>
@@ -770,14 +769,14 @@ function ReviewDialogBody({
 }: {
   error: string | null;
   isLoading: boolean;
-  resultData: ClerkInvitationDispatchResult | null;
-  reviewData: ClerkAccessReviewResult | null;
+  resultData: AccountInvitationDispatchResult | null;
+  reviewData: AccountAccessReviewResult | null;
 }) {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
-        <Loader2Icon className="size-8 animate-spin text-muted-foreground" />
-        <p className="mt-4 text-body-sm text-muted-foreground">
+        <Loader2Icon className="text-muted-foreground size-8 animate-spin" />
+        <p className="text-body-sm text-muted-foreground mt-4">
           Loading member and invitation states...
         </p>
       </div>
@@ -785,7 +784,7 @@ function ReviewDialogBody({
   }
   if (error) {
     return (
-      <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-destructive text-label-lg">
+      <div className="border-destructive/20 bg-destructive/10 text-destructive text-label-lg rounded-xl border p-4">
         <div className="flex items-center gap-2 font-medium">
           <AlertCircleIcon className="size-4" />
           <span>Error</span>
@@ -797,16 +796,16 @@ function ReviewDialogBody({
   if (resultData) {
     return (
       <div className="flex flex-col gap-4 py-4">
-        <div className="rounded-xl bg-secondary p-4 text-secondary-foreground">
+        <div className="bg-secondary text-secondary-foreground rounded-xl p-4">
           <div className="flex items-center gap-2 font-semibold">
             <CheckCircle2Icon className="size-5" />
             <span>Reconciliation completed</span>
           </div>
-          <ul className="mt-3 list-inside list-disc space-y-1 text-label-lg">
+          <ul className="text-label-lg mt-3 list-inside list-disc space-y-1">
             <li>{resultData.linkedCount} existing accounts linked</li>
             <li>{resultData.succeededCount} invitations sent</li>
             {resultData.failedCount > 0 ? (
-              <li className="font-medium text-destructive">
+              <li className="text-destructive font-medium">
                 {resultData.failedCount} invitations failed
               </li>
             ) : null}
@@ -819,11 +818,11 @@ function ReviewDialogBody({
     return (
       <div className="flex flex-col gap-4 py-2">
         <ReviewStatChips reviewData={reviewData} />
-        <div className="rounded-xl bg-muted/60 p-3 text-label-md text-muted-foreground">
+        <div className="bg-muted/60 text-label-md text-muted-foreground rounded-xl p-3">
           Invitations grant the{" "}
-          <span className="font-medium text-foreground">viewer</span> role.
-          One-to-one email matches will be linked to their Clerk account.
-          Fallback addresses and conflicting emails are excluded.
+          <span className="text-foreground font-medium">viewer</span> role.
+          One-to-one email matches will be linked to their Account. Fallback
+          addresses and conflicting emails are excluded.
         </div>
         <ReviewCandidateTable candidates={reviewData.candidates} />
       </div>
@@ -834,36 +833,36 @@ function ReviewDialogBody({
 function ReviewStatChips({
   reviewData,
 }: {
-  reviewData: ClerkAccessReviewResult;
+  reviewData: AccountAccessReviewResult;
 }) {
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-      <div className="rounded-xl bg-muted p-3 text-center">
-        <p className="font-semibold text-body-lg text-foreground">
+      <div className="bg-muted rounded-xl p-3 text-center">
+        <p className="text-body-lg text-foreground font-semibold">
           {reviewData.linkableCount}
         </p>
         <p className="text-label-md text-muted-foreground">Linkable</p>
       </div>
-      <div className="rounded-xl bg-muted p-3 text-center">
-        <p className="font-semibold text-body-lg text-foreground">
+      <div className="bg-muted rounded-xl p-3 text-center">
+        <p className="text-body-lg text-foreground font-semibold">
           {reviewData.invitableCount}
         </p>
         <p className="text-label-md text-muted-foreground">Invitable</p>
       </div>
-      <div className="rounded-xl bg-muted p-3 text-center">
-        <p className="font-semibold text-body-lg text-foreground">
+      <div className="bg-muted rounded-xl p-3 text-center">
+        <p className="text-body-lg text-foreground font-semibold">
           {reviewData.alreadyInvitedCount}
         </p>
         <p className="text-label-md text-muted-foreground">Invited</p>
       </div>
-      <div className="rounded-xl bg-muted p-3 text-center">
-        <p className="font-semibold text-body-lg text-foreground">
+      <div className="bg-muted rounded-xl p-3 text-center">
+        <p className="text-body-lg text-foreground font-semibold">
           {reviewData.memberCount}
         </p>
         <p className="text-label-md text-muted-foreground">Members</p>
       </div>
-      <div className="rounded-xl bg-muted p-3 text-center">
-        <p className="font-semibold text-body-lg text-foreground">
+      <div className="bg-muted rounded-xl p-3 text-center">
+        <p className="text-body-lg text-foreground font-semibold">
           {reviewData.conflictCount}
         </p>
         <p className="text-label-md text-muted-foreground">Conflicts</p>
@@ -874,10 +873,10 @@ function ReviewStatChips({
 function ReviewCandidateTable({
   candidates,
 }: {
-  candidates: ClerkAccessReviewResult["candidates"];
+  candidates: AccountAccessReviewResult["candidates"];
 }) {
   return (
-    <div className="max-h-60 overflow-y-auto rounded-xl border border-border/50">
+    <div className="border-border/50 max-h-60 overflow-y-auto rounded-xl border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -890,7 +889,7 @@ function ReviewCandidateTable({
           {candidates.length === 0 ? (
             <TableRow>
               <TableCell
-                className="text-center text-muted-foreground"
+                className="text-muted-foreground text-center"
                 colSpan={3}
               >
                 No candidates found.
@@ -922,7 +921,7 @@ function CandidateStateBadge({
   state,
 }: {
   conflictReason: string | null;
-  state: ClerkAccessState;
+  state: AccountAccessState;
 }) {
   switch (state) {
     case "linkable":
@@ -936,7 +935,7 @@ function CandidateStateBadge({
     case "conflict":
       return (
         <Badge variant="destructive">
-          {conflictReason ? conflictReason.replace(/_/g, " ") : "Conflict"}
+          {conflictReason ? conflictReason.replace(/_/gu, " ") : "Conflict"}
         </Badge>
       );
     default:
@@ -954,7 +953,7 @@ function FilterField({
 }) {
   return (
     <div className={className}>
-      <span className="mb-2 block text-label-md text-muted-foreground uppercase tracking-wider">
+      <span className="text-label-md text-muted-foreground mb-2 block tracking-wider uppercase">
         {label}
       </span>
       {children}
@@ -968,13 +967,13 @@ function Avatar({ person }: { person: PersonListItem }) {
     return (
       <span
         aria-hidden="true"
-        className="block size-11 rounded-full bg-center bg-cover"
+        className="block size-11 rounded-full bg-cover bg-center"
         style={{ backgroundImage: `url("${person.avatarUrl}")` }}
       />
     );
   }
   return (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-container font-semibold text-label-lg text-on-primary-container">
+    <span className="bg-primary-container text-label-lg text-on-primary-container flex size-11 shrink-0 items-center justify-center rounded-full font-semibold">
       {initials || "?"}
     </span>
   );
@@ -987,8 +986,8 @@ function PeopleDatum({
   label: string;
 }) {
   return (
-    <td className="block min-w-0 text-label-lg text-muted-foreground">
-      <span className="mb-1 block text-label-md lg:hidden">{label}</span>
+    <td className="text-label-lg text-muted-foreground block min-w-0">
+      <span className="text-label-md mb-1 block lg:hidden">{label}</span>
       {children}
     </td>
   );

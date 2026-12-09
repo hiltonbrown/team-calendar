@@ -41,7 +41,7 @@ function SyncStatusBadge({
 }) {
   if (syncError) {
     return (
-      <span className="inline-flex items-center gap-1.5 font-medium text-destructive">
+      <span className="text-destructive inline-flex items-center gap-1.5 font-medium">
         <AlertCircleIcon aria-hidden="true" className="size-3.5" />
         Sync issue: {syncError}
       </span>
@@ -70,8 +70,8 @@ function SyncStatusBadge({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-      <CheckCircle2Icon aria-hidden="true" className="size-3.5 text-primary" />
+    <span className="text-muted-foreground inline-flex items-center gap-1.5">
+      <CheckCircle2Icon aria-hidden="true" className="text-primary size-3.5" />
       {lastLeaveRefresh
         ? `Leave synced ${formatRelativeTime(lastLeaveRefresh)}`
         : "Leave synced"}
@@ -93,7 +93,7 @@ export function CalendarSyncStatus({
       {isPersonalUnlinked ? (
         <div
           aria-label="Account not linked"
-          className="flex flex-col gap-2 rounded-2xl bg-amber-500/10 p-4 text-amber-900 text-label-md sm:flex-row sm:items-center sm:justify-between dark:bg-amber-500/20 dark:text-amber-200"
+          className="text-label-md flex flex-col gap-2 rounded-2xl bg-amber-500/10 p-4 text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:bg-amber-500/20 dark:text-amber-200"
           role="status"
         >
           <div className="flex items-center gap-2">
@@ -115,9 +115,9 @@ export function CalendarSyncStatus({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 px-4 py-2.5 text-label-sm text-muted-foreground">
+      <div className="bg-muted/60 text-label-sm text-muted-foreground flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-medium text-foreground">{businessName}</span>
+          <span className="text-foreground font-medium">{businessName}</span>
           <span aria-hidden="true" className="text-muted-foreground/40">
             ·
           </span>
@@ -130,7 +130,7 @@ export function CalendarSyncStatus({
         </div>
 
         <Link
-          className="font-medium text-label-sm text-primary hover:underline"
+          className="text-label-sm text-primary font-medium hover:underline"
           href={withOrg("/settings/integrations/xero", orgQueryValue)}
         >
           Integration settings

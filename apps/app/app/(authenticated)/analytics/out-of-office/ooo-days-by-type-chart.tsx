@@ -37,13 +37,13 @@ export function OooDaysByTypeChart({ data }: OooDaysByTypeChartProps) {
       <dl className="grid gap-2 sm:grid-cols-2">
         {data.map((item) => (
           <div
-            className="flex items-baseline justify-between gap-4 rounded-xl bg-muted p-3"
+            className="bg-muted flex items-baseline justify-between gap-4 rounded-xl p-3"
             key={item.recordType}
           >
-            <dt className="break-words font-medium text-label-lg">
+            <dt className="text-label-lg font-medium break-words">
               {item.label}
             </dt>
-            <dd className="shrink-0 text-body-sm tabular-nums">
+            <dd className="text-body-sm shrink-0 tabular-nums">
               {formatDays(item.days)}
             </dd>
           </div>

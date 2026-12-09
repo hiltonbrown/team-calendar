@@ -1,6 +1,6 @@
-import { requireOrg } from "@repo/auth/helpers";
-import { currentUser } from "@repo/auth/server";
-import type { ClerkOrgId } from "@repo/core";
+import { requireAccount } from "@repo/auth/helpers";
+import { getCurrentUser } from "@repo/auth/server";
+import type { AccountId } from "@repo/core";
 import { TENANT_READ_TRANSACTION_OPTIONS, withTenantDb } from "@repo/database";
 import { resolveAccountCompanies } from "@repo/database/queries/account-companies";
 import { assertNoTenantTransaction } from "@repo/database/tenant-guard";
@@ -32,14 +32,14 @@ export const Header = async ({
   const { bell, companies } = await loadHeaderData(showCompanySelector);
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between gap-4 border-border border-b bg-background px-4 shadow-[var(--elev-sticky)]">
+    <header className="border-border bg-background sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4 shadow-[var(--elev-sticky)]">
       <div className="flex items-center gap-3">
         <SidebarTrigger
           className="-ml-0.5 size-7"
           style={{ color: "var(--muted-foreground)" }}
         />
         <Separator className="h-4 opacity-40" orientation="vertical" />
-        <h1 className="font-semibold text-title-md">{page}</h1>
+        <h1 className="text-title-md font-semibold">{page}</h1>
       </div>
 
       <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export const Header = async ({
           <NotificationsBell
             initialRecent={bell.recent}
             initialUnreadCount={bell.unreadCount}
-            key={bell.clerkOrgId}
+            key={bell.accountId}
           />
         ) : null}
         <ModeToggle />
@@ -73,17 +73,17 @@ export const Header = async ({
 
 async function loadHeaderData(showCompanySelector: boolean) {
   try {
-    const [user, rawClerkOrgId] = await Promise.all([
-      currentUser(),
-      requireOrg(),
+    const [user, rawAccountId] = await Promise.all([
+      getCurrentUser(),
+      requireAccount(),
     ]);
-    // requireOrg supplies the authenticated Clerk account identifier.
-    const clerkOrgId = rawClerkOrgId as ClerkOrgId;
+    // requireAccount supplies the authenticated Account identifier.
+    const accountId = rawAccountId as AccountId;
     return await withTenantDb(
-      clerkOrgId,
+      accountId,
       async (db) => {
         const companies = showCompanySelector
-          ? (await resolveAccountCompanies(clerkOrgId, db)).map(
+          ? (await resolveAccountCompanies(accountId, db)).map(
               ({ id, name }) => ({ id, name })
             )
           : [];
@@ -91,16 +91,16 @@ async function loadHeaderData(showCompanySelector: boolean) {
           return { bell: null, companies };
         }
         const countResult = await getUnreadCount(
-          { clerkOrgId, userId: user.id },
+          { accountId, userId: user.id },
           db
         );
         const recentResult = await listRecentUnread(
-          { clerkOrgId, limit: 3, userId: user.id },
+          { accountId, limit: 3, userId: user.id },
           db
         );
         return {
           bell: {
-            clerkOrgId,
+            accountId,
             recent: recentResult.ok
               ? recentResult.value.map((item) => ({
                   actionUrl: item.actionUrl,

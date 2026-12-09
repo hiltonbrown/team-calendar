@@ -5,9 +5,9 @@ import { FeedProviderButtons } from "./feed-provider-buttons";
 const url = "https://api.example.test/ical/tc1.token.sig.ics";
 const webcal = "webcal://api.example.test/ical/tc1.token.sig.ics";
 const writeText = vi.fn();
-const APPLE = /Add to Apple Calendar: All staff/;
-const GOOGLE = /Add to Google Calendar: All staff/;
-const OUTLOOK = /Add to Outlook: All staff/;
+const APPLE = /Add to Apple Calendar: All staff/u;
+const GOOGLE = /Add to Google Calendar: All staff/u;
+const OUTLOOK = /Add to Outlook: All staff/u;
 
 describe("FeedProviderButtons", () => {
   beforeEach(() => {

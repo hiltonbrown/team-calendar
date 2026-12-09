@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { TeamTimelineSection } from "./team-timeline-section";
 
-const mobileBlockTargetPattern = /\.tl-block \{\s+height: 44px;/;
-const mobileNavTargetPattern = /\.tl-nav-btn \{\s+width: 44px;\s+height: 44px;/;
-const mobileTodayTargetPattern = /\.tl-today-btn \{\s+height: 44px;/;
+const mobileBlockTargetPattern = /\.tl-block \{\s+height: 44px;/u;
+const mobileNavTargetPattern =
+  /\.tl-nav-btn \{\s+width: 44px;\s+height: 44px;/u;
+const mobileTodayTargetPattern = /\.tl-today-btn \{\s+height: 44px;/u;
 
 describe("TeamTimelineSection branch and live contract", () => {
   it("keeps the current interaction copy and mobile scroll affordance", () => {

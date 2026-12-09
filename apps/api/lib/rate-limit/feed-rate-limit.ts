@@ -59,8 +59,8 @@ export function extractClientIp(request: Request): string {
   return "unknown";
 }
 
-const IPV6_BRACKET_WITH_PORT_REGEX = /^\[([a-fA-F0-9:]+)\]:\d+$/;
-const IPV4_WITH_PORT_REGEX = /^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}):\d+$/;
+const IPV6_BRACKET_WITH_PORT_REGEX = /^\[([a-fA-F0-9:]+)\]:\d+$/u;
+const IPV4_WITH_PORT_REGEX = /^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}):\d+$/u;
 
 function normaliseIp(ip: string): string {
   const bracketMatch = IPV6_BRACKET_WITH_PORT_REGEX.exec(ip);

@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { supportHoursLong } from "@/src/data/support";
 import { ContactPageContent } from "./components/contact-page-content";
 
-const headingPattern = /<h1/g;
-const radioPattern = /type="radio"/g;
+const headingPattern = /<h1/gu;
+const radioPattern = /type="radio"/gu;
 describe("Contact page content", () => {
   it("offers all four contact reasons with clear response expectations", () => {
     const html = renderToStaticMarkup(React.createElement(ContactPageContent));

@@ -22,7 +22,7 @@ export function StepHeading({
   return (
     <div className="space-y-2">
       <h1
-        className="text-balance font-semibold text-foreground text-headline-md tracking-tight outline-hidden"
+        className="text-foreground text-headline-md font-semibold tracking-tight text-balance outline-hidden"
         ref={ref}
         tabIndex={-1}
       >
@@ -38,7 +38,7 @@ export function StepHeading({
 export function ActionError({ message }: { message: string | null }) {
   return message ? (
     <p
-      className="rounded-sm bg-error-container px-3 py-2 text-body-sm text-on-error-container"
+      className="bg-error-container text-body-sm text-on-error-container rounded-sm px-3 py-2"
       role="alert"
     >
       {message}

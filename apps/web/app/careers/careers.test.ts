@@ -6,16 +6,16 @@ import CareersPage from "./page";
 const oldRegionalClaim =
   "across Australia, New Zealand, and the United Kingdom";
 const careersMailtoPattern =
-  /href="(mailto:careers@teamcalendar\.online(?:\?subject=[^"]+)?)"/;
+  /href="(mailto:careers@teamcalendar\.online(?:\?subject=[^"]+)?)"/u;
 
 describe("Careers applicant surface", () => {
   it("exposes one focusable main, one heading and the candid vacancy state", () => {
     const html = renderToStaticMarkup(React.createElement(CareersPage));
 
-    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(html.match(/<main\b/gu)).toHaveLength(1);
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
-    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain("We do not have open roles or a hiring timeline");
     expect(html).toContain("confirmed roles will be listed here");
   });
@@ -24,8 +24,10 @@ describe("Careers applicant surface", () => {
     const html = renderToStaticMarkup(React.createElement(CareersPage));
 
     expect(html).toContain("How we work");
-    expect(html.match(/data-careers-practice="true"/g)).toHaveLength(3);
-    expect(html.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(html.match(/data-careers-practice="true"/gu)).toHaveLength(3);
+    expect(html.match(/aria-hidden="true"/gu)?.length).toBeGreaterThanOrEqual(
+      4
+    );
     expect(html).toContain("Reduce the problem before adding features");
     expect(html).toContain("Stay close to payroll operations");
     expect(html).toContain("Protect trust in the details");

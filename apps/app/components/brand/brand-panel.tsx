@@ -18,7 +18,7 @@ export const BrandPanel = ({
         <div className="flex items-center gap-3">
           <BrandGlyph animated className="size-9" onDark />
           <span
-            className="font-semibold text-title-lg tracking-tight"
+            className="text-title-lg font-semibold tracking-tight"
             style={{ color: "var(--auth-ink)" }}
           >
             {brandNameDisplay}
@@ -35,13 +35,13 @@ export const BrandPanel = ({
           style={{ animationDelay: "120ms" }}
         >
           <p
-            className="text-balance font-semibold text-display-sm tracking-tight"
+            className="text-display-sm font-semibold tracking-tight text-balance"
             style={{ color: "var(--auth-ink)" }}
           >
             <TimeGreeting />
           </p>
           <p
-            className="max-w-sm text-body-lg"
+            className="text-body-lg max-w-sm"
             style={{ color: "var(--auth-ink-soft)" }}
           >
             {tagline}
@@ -51,7 +51,7 @@ export const BrandPanel = ({
       </div>
 
       <p
-        className="max-w-md text-body-sm"
+        className="text-body-sm max-w-md"
         style={{ color: "var(--auth-ink-soft)" }}
       >
         Approved leave and availability, published to secure calendar feeds.
@@ -66,7 +66,7 @@ export const BrandPanel = ({
 export const MobileBrand = () => (
   <div className="flex flex-col items-center gap-3 lg:hidden">
     <BrandGlyph className="size-11" />
-    <span className="font-semibold text-foreground text-title-md tracking-tight">
+    <span className="text-foreground text-title-md font-semibold tracking-tight">
       {brandNameDisplay}
     </span>
   </div>

@@ -12,7 +12,7 @@ test("responsive shell reflows with keyboard names and reduced motion", async ({
         document.documentElement.clientWidth
     )
   ).toBe(true);
-  await expect(page.getByRole("heading", { name: /calendar/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /calendar/iu })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus-visible")).toBeVisible();
   expect(

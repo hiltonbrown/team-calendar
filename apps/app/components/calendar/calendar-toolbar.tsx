@@ -106,7 +106,7 @@ export function CalendarToolbar({
     );
   };
   return (
-    <div className="rounded-xl bg-muted p-4">
+    <div className="bg-muted rounded-xl p-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -246,11 +246,11 @@ function ScopeSelect({
 
 function ActiveFilterSummary({ labels }: { labels: ActiveFilterLabel[] }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 text-label-lg">
+    <div className="text-label-lg mt-3 flex flex-wrap items-center gap-2">
       <span className="text-muted-foreground">Currently showing</span>
       {labels.map(({ label, value }) => (
         <span
-          className="rounded-xl bg-background px-2.5 py-1 font-medium text-foreground"
+          className="bg-background text-foreground rounded-xl px-2.5 py-1 font-medium"
           key={label}
         >
           <span className="text-muted-foreground">{label}: </span>
@@ -514,8 +514,8 @@ function FilterSelect({
   value: string;
 }) {
   return (
-    <div className="grid gap-2 text-label-lg">
-      <span className="font-medium text-label-md text-muted-foreground">
+    <div className="text-label-lg grid gap-2">
+      <span className="text-label-md text-muted-foreground font-medium">
         {label}
       </span>
       {description ? (

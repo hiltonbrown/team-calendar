@@ -13,10 +13,10 @@ export const SettingsSectionHeader = ({
 }: SettingsSectionHeaderProps) => (
   <div className="flex items-start justify-between gap-4 pb-6">
     <div className="space-y-1">
-      <p className="font-medium text-label-sm text-muted-foreground uppercase tracking-wider">
+      <p className="text-label-sm text-muted-foreground font-medium tracking-wider uppercase">
         Configuration
       </p>
-      <h2 className="font-semibold text-title-lg tracking-tight">{title}</h2>
+      <h2 className="text-title-lg font-semibold tracking-tight">{title}</h2>
       <p className="text-body-sm text-muted-foreground">{description}</p>
     </div>
     {action ? <div className="shrink-0 pt-1">{action}</div> : null}

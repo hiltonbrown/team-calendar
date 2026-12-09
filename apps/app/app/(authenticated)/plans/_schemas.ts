@@ -95,7 +95,7 @@ export const PlanRecordFormSchema = z.object({
   endsAt: z.iso.date("End date is required"),
   endTime: z
     .string()
-    .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/, "Enter a valid end time")
+    .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/u, "Enter a valid end time")
     .optional(),
   notesInternal: z.string().max(2000).optional(),
   organisationId: z.string().uuid(),
@@ -105,7 +105,7 @@ export const PlanRecordFormSchema = z.object({
   startsAt: z.iso.date("Start date is required"),
   startTime: z
     .string()
-    .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/, "Enter a valid start time")
+    .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/u, "Enter a valid start time")
     .optional(),
 });
 

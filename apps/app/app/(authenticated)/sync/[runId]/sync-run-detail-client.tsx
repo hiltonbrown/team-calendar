@@ -25,7 +25,7 @@ import {
   loadTimelinePageAction,
 } from "../_actions";
 
-const FIRST_LINE_PATTERN = /\r?\n/;
+const FIRST_LINE_PATTERN = /\r?\n/u;
 type PendingAction = "cancel" | "export" | "rerun" | null;
 
 interface SyncRunDetailClientProperties {
@@ -272,7 +272,7 @@ export function SyncRunDetailClient({
             Sync health / Run {run.id.slice(0, 8)}
           </Link>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-semibold text-headline-md">
+            <h1 className="text-headline-md font-semibold">
               {run.tenantName} {runTypeLabel(run.runType)}
             </h1>
             <StatusBadge status={run.status} />
@@ -298,10 +298,10 @@ export function SyncRunDetailClient({
 
         {run.errorSummary ? (
           <div
-            className={`rounded-2xl p-4 text-label-lg ${statusToneClasses.failed}`}
+            className={`text-label-lg rounded-2xl p-4 ${statusToneClasses.failed}`}
           >
             <p>{run.errorSummary}</p>
-            <p className="mt-2 text-muted-foreground">
+            <p className="text-muted-foreground mt-2">
               Expand failed records below for details.
             </p>
           </div>
@@ -310,7 +310,7 @@ export function SyncRunDetailClient({
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-title-lg">Failed records</h2>
+              <h2 className="text-title-lg font-semibold">Failed records</h2>
               <p className="text-body-sm text-muted-foreground">
                 Raw payloads stay collapsed unless opened by an admin or owner.
               </p>
@@ -337,14 +337,14 @@ export function SyncRunDetailClient({
               {failedRecords.map((record) => {
                 const isOpen = expanded === record.id;
                 return (
-                  <article className="rounded-2xl bg-muted p-4" key={record.id}>
+                  <article className="bg-muted rounded-2xl p-4" key={record.id}>
                     <button
                       className="grid w-full gap-3 text-left md:grid-cols-[minmax(0,1fr)_auto_auto_auto]"
                       onClick={() => setExpanded(isOpen ? null : record.id)}
                       type="button"
                     >
                       <span
-                        className="truncate font-mono text-label-lg"
+                        className="text-label-lg truncate font-mono"
                         title={record.sourceRemoteId ?? ""}
                       >
                         {record.sourceRemoteId ?? "No remote ID"}
@@ -355,12 +355,12 @@ export function SyncRunDetailClient({
                         {formatDateTime(record.createdAt)}
                       </span>
                     </button>
-                    <p className="mt-3 text-body-sm">
+                    <p className="text-body-sm mt-3">
                       {firstLine(record.errorMessage)}
                     </p>
                     {isOpen && (
                       <div className="mt-4 space-y-3">
-                        <p className="whitespace-pre-wrap text-body-sm">
+                        <p className="text-body-sm whitespace-pre-wrap">
                           {record.errorMessage}
                         </p>
                         <Button
@@ -374,7 +374,7 @@ export function SyncRunDetailClient({
                             : "Show redacted raw payload"}
                         </Button>
                         {Object.hasOwn(rawPayloads, record.id) && (
-                          <pre className="overflow-auto rounded-xl bg-background p-3 text-label-md">
+                          <pre className="bg-background text-label-md overflow-auto rounded-xl p-3">
                             {JSON.stringify(rawPayloads[record.id], null, 2)}
                           </pre>
                         )}
@@ -397,7 +397,7 @@ export function SyncRunDetailClient({
         </section>
       </section>
 
-      <aside className="space-y-3 rounded-2xl bg-muted p-4 xl:sticky xl:top-20 xl:self-start">
+      <aside className="bg-muted space-y-3 rounded-2xl p-4 xl:sticky xl:top-20 xl:self-start">
         <h2 className="font-semibold">Actions</h2>
         {message ? (
           <p
@@ -460,7 +460,7 @@ export function SyncRunDetailClient({
           </Button>
         )}
         {timelineOpen ? (
-          <ol className="space-y-2 text-label-lg">
+          <ol className="text-label-lg space-y-2">
             {timeline.map((event) => (
               <li key={event.id}>
                 <p className="font-medium">{event.action}</p>
@@ -495,12 +495,12 @@ function StatCell({ label, value }: { label: string; value: number }) {
       className={`rounded-2xl p-4 ${isFailed ? "bg-error-container" : "bg-muted"}`}
     >
       <p
-        className={`font-semibold text-headline-md ${isFailed ? "text-destructive" : ""}`}
+        className={`text-headline-md font-semibold ${isFailed ? "text-destructive" : ""}`}
       >
         {value}
       </p>
       <p
-        className={`mt-1 text-body-sm ${isFailed ? "text-destructive" : "text-muted-foreground"}`}
+        className={`text-body-sm mt-1 ${isFailed ? "text-destructive" : "text-muted-foreground"}`}
       >
         {label}
       </p>

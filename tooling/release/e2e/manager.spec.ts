@@ -59,10 +59,10 @@ test.describe
       });
       await row.getByRole("button", { name: "Decline" }).click();
       await expect(
-        page.getByRole("button", { name: /confirm.*decline/i })
+        page.getByRole("button", { name: /confirm.*decline/iu })
       ).toBeDisabled();
       await page.getByLabel("Reason").fill("Controlled release verification");
-      await page.getByRole("button", { name: /confirm.*decline/i }).click();
+      await page.getByRole("button", { name: /confirm.*decline/iu }).click();
       await expect(page.getByText("Leave declined in Xero")).toBeVisible();
       requireExactProviderState(
         readProviderSnapshot(fixtures.records.decline),

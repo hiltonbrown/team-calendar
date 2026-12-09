@@ -1,12 +1,12 @@
-import { requireOrg } from "@repo/auth/helpers";
-import { auth, currentUser } from "@repo/auth/server";
+import { requireAccount } from "@repo/auth/helpers";
+import { getCurrentUser, getSession } from "@repo/auth/server";
 import {
   type AnalyticsRole,
   aggregateLeaveReports,
   type DateRangePreset,
   resolveDateRange,
 } from "@repo/availability";
-import type { ClerkOrgId } from "@repo/core";
+import type { AccountId } from "@repo/core";
 import { withTenantDb } from "@repo/database";
 import {
   Card,
@@ -20,8 +20,8 @@ import { FetchErrorState } from "@/components/states/fetch-error-state";
 import { PermissionDeniedState } from "@/components/states/permission-denied-state";
 import {
   PermissionDeniedError,
-  requirePageRole,
-} from "@/lib/auth/require-page-role";
+  requirePagePermission,
+} from "@/lib/auth/require-page-permission";
 import { resolveActiveOrgPageContext } from "@/lib/server/require-active-org-page-context";
 import { Header } from "../../components/header";
 import { AnalyticsFilters } from "../analytics-filters";
@@ -42,7 +42,7 @@ interface LeaveReportsPageProps {
 
 const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
   try {
-    await requirePageRole("org:manager");
+    await requirePagePermission({ reports: ["read"] });
   } catch (error) {
     if (error instanceof PermissionDeniedError) {
       return (
@@ -59,8 +59,19 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
 
   const params = await searchParams;
   const orgParam = Array.isArray(params.org) ? params.org[0] : params.org;
-  const [{ orgRole }, user] = await Promise.all([auth(), currentUser()]);
-  const role = analyticsRole(orgRole);
+  const [{ role: sessionRole }, user] = await Promise.all([
+    getSession().then(
+      (currentSession) =>
+        currentSession ?? {
+          accountId: null,
+          role: null,
+          sessionId: null,
+          userId: null,
+        }
+    ),
+    getCurrentUser(),
+  ]);
+  const role = analyticsRole(sessionRole);
   if (!(role && user)) {
     return (
       <>
@@ -72,16 +83,16 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
     );
   }
 
-  const clerkOrgId = (await requireOrg()) as ClerkOrgId;
+  const accountId = (await requireAccount()) as AccountId;
   const { organisationId, fromParam, toParam, preset, dataResult } =
-    await withTenantDb(clerkOrgId, async (db) => {
+    await withTenantDb(accountId, async (db) => {
       const { organisationId: scopedOrganisationId } =
-        await resolveActiveOrgPageContext(clerkOrgId, orgParam, db);
+        await resolveActiveOrgPageContext(accountId, orgParam, db);
       const preparedOrganisation = await db.organisation.findFirst({
         select: { timezone: true },
         where: {
+          account_id: accountId,
           archived_at: null,
-          clerk_org_id: clerkOrgId,
           id: scopedOrganisationId,
         },
       });
@@ -131,8 +142,8 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
       }
       const preparedDataResult = await aggregateLeaveReports(
         {
+          accountId,
           actingUserId: user.id,
-          clerkOrgId,
           dateRange: rangeResult.value,
           filters: {
             includeArchivedPeople: false,
@@ -191,10 +202,10 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
         />
         <section>
           <div className="max-w-3xl space-y-2">
-            <p className="font-medium text-label-lg text-muted-foreground">
+            <p className="text-label-lg text-muted-foreground font-medium">
               Analytics
             </p>
-            <h2 className="font-semibold text-headline-md tracking-normal">
+            <h2 className="text-headline-md font-semibold tracking-normal">
               Leave trends for {report.range.label}
             </h2>
             <p className="text-body-sm text-muted-foreground">
@@ -204,12 +215,12 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
           </div>
         </section>
 
-        <section className="grid gap-6 rounded-xl bg-muted p-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:p-8">
+        <section className="bg-muted grid gap-6 rounded-xl p-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:p-8">
           <div>
             <p className="text-body-sm text-muted-foreground">
               Leave days · {report.range.label}
             </p>
-            <p className="mt-2 font-semibold text-display-sm tabular-nums">
+            <p className="text-display-sm mt-2 font-semibold tabular-nums">
               {formatNumber(report.summaryStats.totalLeaveDays)}
             </p>
           </div>
@@ -240,7 +251,7 @@ const LeaveReportsPage = async ({ searchParams }: LeaveReportsPageProps) => {
             {chartData.length > 0 ? (
               <LeaveDaysByTeamChart data={chartData} />
             ) : (
-              <div className="flex min-h-[280px] items-center justify-center rounded-2xl bg-muted text-label-lg text-muted-foreground">
+              <div className="bg-muted text-label-lg text-muted-foreground flex min-h-[280px] items-center justify-center rounded-2xl">
                 No approved leave records were found for this period.
               </div>
             )}
@@ -260,7 +271,7 @@ function SummaryFact({ label, value }: { label: string; value: number }) {
   return (
     <div className="min-w-0">
       <dt className="text-label-lg text-muted-foreground">{label}</dt>
-      <dd className="mt-1 font-semibold text-title-lg tabular-nums">
+      <dd className="text-title-lg mt-1 font-semibold tabular-nums">
         {formatNumber(value)}
       </dd>
     </div>
@@ -276,13 +287,13 @@ function isDateRangePreset(
 }
 
 function analyticsRole(role: string | null | undefined): AnalyticsRole | null {
-  if (role === "org:owner") {
+  if (role === "owner") {
     return "owner";
   }
-  if (role === "org:admin") {
+  if (role === "admin") {
     return "admin";
   }
-  if (role === "org:manager") {
+  if (role === "manager") {
     return "manager";
   }
   return null;

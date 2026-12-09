@@ -14,6 +14,8 @@ export const securityHeaders = [
 ];
 
 export const config: NextConfig = {
+  // Stops `next dev` writing its managed agent block (which uses em dashes) into app AGENTS.md files.
+  agentRules: false,
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },
@@ -26,7 +28,11 @@ export const config: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
-        hostname: "img.clerk.com",
+        hostname: "lh3.googleusercontent.com",
+        protocol: "https",
+      },
+      {
+        hostname: "avatars.githubusercontent.com",
         protocol: "https",
       },
     ],

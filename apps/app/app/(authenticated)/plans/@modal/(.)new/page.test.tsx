@@ -8,11 +8,11 @@ import {
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RecordForm } from "../../record-form";
 
-const LOCAL_ONLY_COPY = /will not create payroll leave/;
-const CURRENT_BALANCE_COPY = /Current Xero balance/;
-const CALENDAR_IMMEDIATE_COPY = /appears on calendars and feeds/;
-const LEAVE_INTENT_NAME = /Leave/;
-const AVAILABILITY_INTENT_NAME = /Availability/;
+const LOCAL_ONLY_COPY = /will not create payroll leave/u;
+const CURRENT_BALANCE_COPY = /Current Xero balance/u;
+const CALENDAR_IMMEDIATE_COPY = /appears on calendars and feeds/u;
+const LEAVE_INTENT_NAME = /Leave/u;
+const AVAILABILITY_INTENT_NAME = /Availability/u;
 const mocks = vi.hoisted(() => ({
   createRecordAction: vi.fn(),
   push: vi.fn(),

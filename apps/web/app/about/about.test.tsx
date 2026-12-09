@@ -13,9 +13,9 @@ describe("About page", () => {
     const html = renderToStaticMarkup(React.createElement(AboutPage));
     const metadataJson = JSON.stringify(metadata);
 
-    expect(html.match(/<main/g) ?? []).toHaveLength(1);
+    expect(html.match(/<main/gu) ?? []).toHaveLength(1);
     expect(html).toContain('id="main-content" tabindex="-1"');
-    expect(html.match(/<h1/g) ?? []).toHaveLength(1);
+    expect(html.match(/<h1/gu) ?? []).toHaveLength(1);
     expect(metadataJson).toContain('"canonical":"/about"');
     expect(metadataJson).toContain('"url":"/about"');
     expect(metadataJson).toContain('"locale":"en_AU"');
@@ -30,8 +30,8 @@ describe("About page", () => {
     expect(html).toContain("Xero leave");
     expect(html).toContain("Manual availability");
     expect(html).toContain("Hilton Brown");
-    expect(html.match(/<h2/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(html.match(/<h3/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(html.match(/<h2/gu)?.length).toBeGreaterThanOrEqual(3);
+    expect(html.match(/<h3/gu)?.length).toBeGreaterThanOrEqual(4);
   });
 
   it("renders the approved LinkedIn destination and honest identity material", () => {

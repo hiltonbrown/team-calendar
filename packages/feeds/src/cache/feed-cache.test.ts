@@ -69,12 +69,12 @@ describe("feedCacheKey", () => {
       feedId: "feed-123",
       feedUpdatedAt: new Date("2026-07-01"),
       privacyMode: "named",
-    } as any);
+    } as Parameters<typeof feedCacheKey>[0] & { feedUpdatedAt: Date });
     const key2 = feedCacheKey({
       feedId: "feed-123",
       feedUpdatedAt: new Date("2026-07-02"),
       privacyMode: "named",
-    } as any);
+    } as Parameters<typeof feedCacheKey>[0] & { feedUpdatedAt: Date });
     expect(key1).toBe(key2);
     expect(key1).toBe("feed:feed-123:named");
   });

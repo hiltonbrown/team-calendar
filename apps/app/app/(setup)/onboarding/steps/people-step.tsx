@@ -88,7 +88,7 @@ export function PeopleStep(props: PeopleStepProps) {
 
       {props.matches.length > 0 ? (
         <section aria-labelledby="matches-heading" className="space-y-3">
-          <h2 className="font-semibold text-title-md" id="matches-heading">
+          <h2 className="text-title-md font-semibold" id="matches-heading">
             Check possible duplicates
           </h2>
           <p className="text-body-sm text-muted-foreground">
@@ -98,10 +98,10 @@ export function PeopleStep(props: PeopleStepProps) {
           <ul className="space-y-2">
             {props.matches.slice(0, INLINE_MATCH_LIMIT).map((match) => (
               <li
-                className="flex flex-col gap-3 rounded-lg bg-surface-container-low p-4 sm:flex-row sm:items-center"
+                className="bg-surface-container-low flex flex-col gap-3 rounded-lg p-4 sm:flex-row sm:items-center"
                 key={match.id}
               >
-                <div className="min-w-0 flex-1 text-body-sm">
+                <div className="text-body-sm min-w-0 flex-1">
                   <p className="font-medium">
                     {match.xero_person.first_name} {match.xero_person.last_name}{" "}
                     <span className="text-muted-foreground">
@@ -157,7 +157,7 @@ export function PeopleStep(props: PeopleStepProps) {
           </ul>
           {props.matches.length > INLINE_MATCH_LIMIT ? (
             <Link
-              className="font-medium text-label-lg underline underline-offset-4"
+              className="text-label-lg font-medium underline underline-offset-4"
               href="/settings/integrations/xero/matches"
             >
               Review all possible duplicates
@@ -203,7 +203,7 @@ export function PeopleStep(props: PeopleStepProps) {
           Continue
         </Button>
         {canContinue ? null : (
-          <p className="text-center text-label-md text-muted-foreground">
+          <p className="text-label-md text-muted-foreground text-center">
             {continueHint(props, importDone)}
           </p>
         )}
@@ -225,7 +225,7 @@ function continueHint(props: PeopleStepProps, importDone: boolean): string {
 function ImportStatus({ count, stage }: { count: number; stage: StageStatus }) {
   let content = (
     <>
-      <CheckIcon aria-hidden="true" className="size-4 text-primary" />
+      <CheckIcon aria-hidden="true" className="text-primary size-4" />
       {count} {count === 1 ? "person" : "people"} imported from Xero.
     </>
   );
@@ -243,7 +243,7 @@ function ImportStatus({ count, stage }: { count: number; stage: StageStatus }) {
   } else if (stage === "failed") {
     content = (
       <>
-        <CircleAlertIcon aria-hidden="true" className="size-4 text-error" />
+        <CircleAlertIcon aria-hidden="true" className="text-error size-4" />
         The people import from Xero did not finish. It retries automatically;
         you can continue and review people later.
       </>
@@ -252,7 +252,7 @@ function ImportStatus({ count, stage }: { count: number; stage: StageStatus }) {
   return (
     <p
       aria-live="polite"
-      className="flex items-start gap-2 rounded-lg bg-surface-container-low p-4 text-body-sm [&>svg]:mt-0.5 [&>svg]:shrink-0"
+      className="bg-surface-container-low text-body-sm flex items-start gap-2 rounded-lg p-4 [&>svg]:mt-0.5 [&>svg]:shrink-0"
     >
       {content}
     </p>
@@ -275,15 +275,15 @@ function SelfSection({
   const [personId, setPersonId] = useState("");
   if (actingPerson) {
     return (
-      <p className="flex items-center gap-2 rounded-lg bg-surface-container-low p-4 text-body-sm">
-        <CheckIcon aria-hidden="true" className="size-4 text-primary" />
+      <p className="bg-surface-container-low text-body-sm flex items-center gap-2 rounded-lg p-4">
+        <CheckIcon aria-hidden="true" className="text-primary size-4" />
         You are linked to {actingPerson.name}.
       </p>
     );
   }
   return (
     <section aria-labelledby="self-heading" className="space-y-3">
-      <h2 className="font-semibold text-title-md" id="self-heading">
+      <h2 className="text-title-md font-semibold" id="self-heading">
         Which person are you?
       </h2>
       {selfCandidates.length > 0 ? (
@@ -361,10 +361,10 @@ function AddPersonForm({ organisationId }: { organisationId: string }) {
   return (
     <form
       aria-labelledby="add-person-heading"
-      className="space-y-3 rounded-lg bg-surface-container-low p-4"
+      className="bg-surface-container-low space-y-3 rounded-lg p-4"
       onSubmit={submit}
     >
-      <h2 className="font-semibold text-title-md" id="add-person-heading">
+      <h2 className="text-title-md font-semibold" id="add-person-heading">
         Add someone (optional)
       </h2>
       <div className="grid gap-3 sm:grid-cols-2">

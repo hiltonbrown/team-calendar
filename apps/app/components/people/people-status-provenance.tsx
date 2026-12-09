@@ -15,7 +15,7 @@ export function PeopleStatusChip({
   const tone = statusToneClasses[toneForStatusKey({ statusKey })];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 font-medium text-label-md ring-1 ${tone}`}
+      className={`text-label-md inline-flex items-center gap-1.5 rounded-xl px-3 py-1 font-medium ring-1 ${tone}`}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {label}
@@ -28,8 +28,8 @@ export function PeopleProvenanceBadge({ xeroLinked }: { xeroLinked: boolean }) {
     <Badge
       className={
         xeroLinked
-          ? "gap-1 border-transparent bg-secondary text-secondary-foreground ring-1 ring-secondary-foreground/30"
-          : "gap-1 border-transparent bg-accent-container text-on-accent-container ring-1 ring-on-accent-container/30"
+          ? "bg-secondary text-secondary-foreground ring-secondary-foreground/30 gap-1 border-transparent ring-1"
+          : "bg-accent-container text-on-accent-container ring-on-accent-container/30 gap-1 border-transparent ring-1"
       }
       variant="secondary"
     >

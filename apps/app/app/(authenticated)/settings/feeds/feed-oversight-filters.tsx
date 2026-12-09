@@ -53,7 +53,7 @@ export function FeedOversightFilterBar({
   return (
     <form
       aria-label="Filter feeds"
-      className="flex flex-wrap items-end gap-3 rounded-lg bg-surface-container p-4"
+      className="bg-surface-container flex flex-wrap items-end gap-3 rounded-lg p-4"
       onSubmit={(event) => {
         event.preventDefault();
         apply({ search, status, type });

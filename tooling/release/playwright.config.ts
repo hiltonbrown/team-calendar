@@ -13,30 +13,31 @@ export default defineConfig({
   globalTeardown: "./e2e/global.teardown.ts",
   outputDir: resolve(import.meta.dirname, "test-results"),
   projects: [
-    { name: "setup", testMatch: /global\.setup\.ts/ },
+    { name: "setup", testMatch: /global\.setup\.ts/u },
     {
       dependencies: ["setup"],
       name: "chromium-core",
-      testIgnore: [/global\.setup\.ts/, /shell-matrix\.spec\.ts/],
+      testIgnore: [/global\.setup\.ts/u, /shell-matrix\.spec\.ts/u],
+      testMatch: /.*\.spec\.ts/u,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       dependencies: ["setup"],
       name: "firefox-core",
-      testMatch: /core-readonly\.spec\.ts/,
+      testMatch: /core-readonly\.spec\.ts/u,
       use: { ...devices["Desktop Firefox"] },
     },
     {
       dependencies: ["setup"],
       name: "webkit-core",
-      testMatch: /core-readonly\.spec\.ts/,
+      testMatch: /core-readonly\.spec\.ts/u,
       use: { ...devices["Desktop Safari"] },
     },
     ...[390, 768, 1440].flatMap((width) =>
       (["light", "dark"] as const).map((colourScheme) => ({
         dependencies: ["setup"],
         name: `chromium-${width}-${colourScheme}`,
-        testMatch: /shell-matrix\.spec\.ts/,
+        testMatch: /shell-matrix\.spec\.ts/u,
         use: {
           ...devices["Desktop Chrome"],
           colorScheme: colourScheme,

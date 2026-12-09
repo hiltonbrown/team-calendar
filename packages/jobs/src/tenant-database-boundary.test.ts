@@ -3,9 +3,9 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const UNRESTRICTED_IMPORT =
-  /import\s*\{[^}]*\bdatabase\b[^}]*\}\s*from\s*["']@repo\/database["']/s;
+  /import\s*\{[^}]*\bdatabase\b[^}]*\}\s*from\s*["']@repo\/database["']/su;
 const SYSTEM_IMPORT =
-  /import\s*\{[^}]*\bsystemDatabase\b[^}]*\}\s*from\s*["']@repo\/database["']/s;
+  /import\s*\{[^}]*\bsystemDatabase\b[^}]*\}\s*from\s*["']@repo\/database["']/su;
 
 function sources(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

@@ -45,13 +45,13 @@ export function CalendarDayView({
   return (
     <section
       aria-label={`Calendar day view for ${accessibleDate}`}
-      className="rounded-2xl bg-muted p-4"
+      className="bg-muted rounded-2xl p-4"
     >
       {day.publicHolidays.length > 0 && (
         <div className="mb-4 space-y-2">
           {day.publicHolidays.map((holiday) => (
             <div
-              className={`rounded-2xl px-4 py-3 text-label-lg ${statusToneClasses.holiday}`}
+              className={`text-label-lg rounded-2xl px-4 py-3 ${statusToneClasses.holiday}`}
               key={holiday.name}
             >
               <p className="font-medium">{publicHolidayLabel(holiday)}</p>
@@ -67,7 +67,7 @@ export function CalendarDayView({
 
       {day.events.length === 0 ? (
         <CalendarCreateLauncher
-          className="flex min-h-60 w-full items-center justify-center rounded-2xl bg-background text-muted-foreground"
+          className="bg-background text-muted-foreground flex min-h-60 w-full items-center justify-center rounded-2xl"
           personId={createPersonId}
           startsAt={dateOnly}
         >
@@ -76,8 +76,8 @@ export function CalendarDayView({
       ) : (
         <div className="space-y-4">
           {allDayEvents.length > 0 && (
-            <div className="space-y-2 rounded-2xl bg-background p-3">
-              <p className="font-medium text-label-md text-muted-foreground uppercase tracking-wide">
+            <div className="bg-background space-y-2 rounded-2xl p-3">
+              <p className="text-label-md text-muted-foreground font-medium tracking-wide uppercase">
                 All day
               </p>
               <div className="grid gap-2 md:grid-cols-2">
@@ -105,7 +105,7 @@ export function CalendarDayView({
             timezone={data.range.timezone}
           />
 
-          <div className="overflow-hidden rounded-2xl bg-background">
+          <div className="bg-background overflow-hidden rounded-2xl">
             {hours.map((hour) => {
               const hourLabel = `${String(hour).padStart(2, "0")}:00`;
               const startsAt = `${dateOnly}T${hourLabel}`;
@@ -122,7 +122,7 @@ export function CalendarDayView({
                   key={hour}
                 >
                   <time
-                    className="pt-1 text-label-md text-muted-foreground tabular-nums"
+                    className="text-label-md text-muted-foreground pt-1 tabular-nums"
                     dateTime={startsAt}
                   >
                     {hourLabel}
@@ -182,8 +182,8 @@ function OffHoursGroup({
     return null;
   }
   return (
-    <section className="space-y-2 rounded-2xl bg-background p-3">
-      <h3 className="font-medium text-label-md text-muted-foreground uppercase tracking-wide">
+    <section className="bg-background space-y-2 rounded-2xl p-3">
+      <h3 className="text-label-md text-muted-foreground font-medium tracking-wide uppercase">
         {label}
       </h3>
       <div className="grid gap-2 md:grid-cols-2">

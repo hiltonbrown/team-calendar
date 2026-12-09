@@ -38,7 +38,7 @@ export function CalendarEventChip({
       <button
         aria-label={accessibleLabel}
         className={cn(
-          "flex pointer-coarse:min-h-11 w-full min-w-0 items-center gap-1.5 rounded-xl px-2 py-1 text-left text-label-md ring-1 transition hover:brightness-95",
+          "text-label-md flex w-full min-w-0 items-center gap-1.5 rounded-xl px-2 py-1 text-left ring-1 transition hover:brightness-95 pointer-coarse:min-h-11",
           style,
           event.renderTreatment === "dashed" &&
             "border border-dashed opacity-85",
@@ -55,7 +55,7 @@ export function CalendarEventChip({
           {event.displayName}
         </span>
         {microLabel && (
-          <span className="shrink-0 rounded-lg bg-background/60 px-1.5 py-0.5 font-medium">
+          <span className="bg-background/60 shrink-0 rounded-lg px-1.5 py-0.5 font-medium">
             {microLabel}
           </span>
         )}

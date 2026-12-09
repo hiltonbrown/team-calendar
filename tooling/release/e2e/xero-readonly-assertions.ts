@@ -4,8 +4,8 @@ import { relative, resolve, sep } from "node:path";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { z } from "zod";
 
-const compactDate = /^(?:\d{8}|\d{8}T\d{6}Z)$/;
-const safeHash = /^[a-f0-9]{64}$/;
+const compactDate = /^(?:\d{8}|\d{8}T\d{6}Z)$/u;
+const safeHash = /^[a-f0-9]{64}$/u;
 const eventSchema = z.strictObject({
   allDay: z.boolean(),
   description: z.string().max(20_000).nullable(),
@@ -56,7 +56,7 @@ function checked<T>(schema: z.ZodType<T>, value: unknown, message: string): T {
   return parsed.data;
 }
 function text(value: string) {
-  return value.replace(/\\([nN,;\\])/g, (_match, escaped: string) =>
+  return value.replace(/\\([nN,;\\])/gu, (_match, escaped: string) =>
     escaped.toLowerCase() === "n" ? "\n" : escaped
   );
 }
@@ -73,10 +73,10 @@ function validDate(value: string, allDay: boolean) {
     throw new Error("Feed date is invalid");
   }
 }
-const sequenceFormat = /^(?:0|[1-9]\d*)$/;
-const propertyFormat = /^[A-Z][A-Z0-9-]*$/;
-const feedPathFormat = /^\/ical\/[A-Za-z0-9._~-]+\.ics$/;
-const calendarContentType = /^text\/calendar(?:;|$)/i;
+const sequenceFormat = /^(?:0|[1-9]\d*)$/u;
+const propertyFormat = /^[A-Z][A-Z0-9-]*$/u;
+const feedPathFormat = /^\/ical\/[A-Za-z0-9._~-]+\.ics$/u;
+const calendarContentType = /^text\/calendar(?:;|$)/iu;
 type Properties = Map<string, { value: string; parameters: string }>;
 function parseProperty(line: string) {
   const colon = line.indexOf(":");
@@ -204,8 +204,8 @@ function parseFeed(body: string) {
     throw new Error("Feed body is invalid");
   }
   const lines = body
-    .replace(/\r\n/g, "\n")
-    .replace(/\n[ \t]/g, "")
+    .replace(/\r\n/gu, "\n")
+    .replace(/\n[ \t]/gu, "")
     .split("\n");
   while (lines.at(-1) === "") {
     lines.pop();
@@ -320,8 +320,8 @@ function assertFeedTransitions(
   }
 }
 const fixtureSchema = z.strictObject({
-  alias: z.string().regex(/^fixture-[a-z0-9-]+$/),
-  clerkOrgId: z.string().min(1),
+  accountId: z.string().min(1),
+  alias: z.string().regex(/^fixture-[a-z0-9-]+$/u),
   feedId: z.uuid(),
   organisationId: z.uuid(),
 });
@@ -536,7 +536,7 @@ async function verifyKeyboard(
     const previous = new Map(
       Array.from(document.querySelectorAll(selector), (region) => [
         region,
-        (region.textContent ?? "").replace(/\s+/g, " ").trim(),
+        (region.textContent ?? "").replace(/\s+/gu, " ").trim(),
       ])
     );
     function visit(region: Element | null) {
@@ -544,7 +544,7 @@ async function verifyKeyboard(
         return;
       }
       const style = getComputedStyle(region);
-      const current = (region.textContent ?? "").replace(/\s+/g, " ").trim();
+      const current = (region.textContent ?? "").replace(/\s+/gu, " ").trim();
       if (
         style.display !== "none" &&
         style.visibility !== "hidden" &&
@@ -627,9 +627,9 @@ async function verifyKeyboard(
           ? 0
           : Number.parseFloat(style.outlineWidth);
       // biome-ignore lint/performance/useTopLevelRegex: Browser evaluation cannot close over host expressions.
-      const shadowSeparator = /,(?![^()]*\))/;
+      const shadowSeparator = /,(?![^()]*\))/u;
       // biome-ignore lint/performance/useTopLevelRegex: Browser evaluation cannot close over host expressions.
-      const shadowColour = /^[a-z-]+\([^)]*\)/;
+      const shadowColour = /^[a-z-]+\([^)]*\)/u;
       function measureShadow(paint: CanvasRenderingContext2D) {
         let shadow = 0;
         for (const part of style.boxShadow.split(shadowSeparator)) {

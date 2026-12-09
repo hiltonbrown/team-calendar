@@ -39,14 +39,14 @@ export function CalendarScanPanel({
   return (
     <aside
       aria-labelledby="today-in-view-title"
-      className="rounded-2xl bg-surface-container p-4"
+      className="bg-surface-container rounded-2xl p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold text-title-md" id="today-in-view-title">
+          <h2 className="text-title-md font-semibold" id="today-in-view-title">
             {scanTitle(day)}
           </h2>
-          <p className="mt-1 text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground mt-1">
             {items.length === 0
               ? "No one is unavailable"
               : `${items.length} ${items.length === 1 ? "person is" : "people are"} unavailable`}
@@ -54,7 +54,7 @@ export function CalendarScanPanel({
         </div>
         <Link
           aria-label={`Open ${scanTitle(day).toLowerCase()} in day view`}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-primary hover:bg-background focus-visible:outline-2 focus-visible:outline-ring"
+          className="text-primary hover:bg-background focus-visible:outline-ring inline-flex size-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-2"
           href={dayHref}
         >
           <ArrowUpRightIcon className="size-4" />
@@ -73,7 +73,7 @@ export function CalendarScanPanel({
 
       {remainingCount > 0 ? (
         <Link
-          className="mt-4 block font-medium text-label-lg text-primary hover:underline"
+          className="text-label-lg text-primary mt-4 block font-medium hover:underline"
           href={dayHref}
         >
           View {remainingCount} more{" "}
@@ -92,10 +92,10 @@ function ScanItem({ item }: { item: AvailabilityStatusItem }) {
         className={`mt-1.5 size-2 shrink-0 rounded-full ${toneClass(item.tone)}`}
       />
       <span className="min-w-0">
-        <span className="block truncate font-medium text-label-lg">
+        <span className="text-label-lg block truncate font-medium">
           {item.name}
         </span>
-        <span className="block truncate text-label-md text-muted-foreground">
+        <span className="text-label-md text-muted-foreground block truncate">
           {item.statusLabel}
         </span>
       </span>

@@ -9,7 +9,7 @@ import {
   hashToken,
 } from "../../../lib/rate-limit/feed-rate-limit";
 
-const weakEtagPrefixPattern = /^W\//;
+const weakEtagPrefixPattern = /^W\//u;
 
 function etagMatches(
   ifNoneMatchHeader: string,
@@ -88,10 +88,10 @@ export async function GET(
         return;
       }
       const event = createActivationEvent({
-        deduplicationKey: `${activation.clerkOrgId}:${activation.organisationId}`,
+        deduplicationKey: `${activation.accountId}:${activation.organisationId}`,
         name: "First Feed Accessed",
         occurredAt: activation.occurredAt,
-        subjectId: activation.clerkOrgId,
+        subjectId: activation.accountId,
       });
       analytics?.capture({
         distinctId: event.distinctId,

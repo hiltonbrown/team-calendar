@@ -113,7 +113,7 @@ function CoverageTeamRow({
   };
 
   return (
-    <li className="rounded-xl bg-muted/30 p-3">
+    <li className="bg-muted/30 rounded-xl p-3">
       <form
         className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
         // The service's message names the valid range; native bubbles do not.
@@ -121,7 +121,7 @@ function CoverageTeamRow({
         onSubmit={save}
       >
         <div className="min-w-0 space-y-0.5">
-          <p className="font-medium text-label-lg">{team.name}</p>
+          <p className="text-label-lg font-medium">{team.name}</p>
           <p className="text-body-sm text-muted-foreground tabular-nums">
             Team size: {peopleLabel(team.activePeopleCount)}
           </p>
@@ -158,7 +158,7 @@ function CoverageTeamRow({
           </div>
           {error ? (
             <p
-              className="flex items-start gap-1.5 text-destructive text-label-md"
+              className="text-destructive text-label-md flex items-start gap-1.5"
               id={errorId}
               role="alert"
             >

@@ -1,7 +1,7 @@
 export const MAX_RECURRENCE_OCCURRENCES = 50;
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const DATE_INPUT_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const DATE_INPUT_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
 
 export type RecurrenceFrequency =
   | "none"
@@ -387,7 +387,7 @@ const generateWeeklyCustomOccurrences = (
   const weekdays = sortedWeekdays(rule.weekdays);
   let weekOffset = 0;
 
-  for (;;) {
+  while (true) {
     const weekStart = addDays(anchorWeekStart, weekOffset * 7);
 
     if (rule.endMode === "until" && weekStart > rule.untilDate) {
@@ -449,7 +449,7 @@ export const generateRecurrenceOccurrences = (
   const occurrences: DateRangeOccurrence[] = [];
   let step = 0;
 
-  for (;;) {
+  while (true) {
     const candidate = addStep(startDate, rule, step);
 
     if (!shouldAddOccurrence(candidate, rule, occurrences.length)) {

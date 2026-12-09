@@ -39,17 +39,17 @@ export function CalendarEventPopover({
       <PopoverContent align="start" className="w-80 rounded-2xl p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-semibold text-foreground">{event.displayName}</p>
+            <p className="text-foreground font-semibold">{event.displayName}</p>
             <p className="text-body-sm text-muted-foreground">
               {recordTypeLabel}
             </p>
           </div>
           {event.renderTreatment === "failed" && (
-            <AlertTriangleIcon className="size-4 text-destructive" />
+            <AlertTriangleIcon className="text-destructive size-4" />
           )}
         </div>
 
-        <dl className="mt-4 grid gap-3 text-label-lg">
+        <dl className="text-label-lg mt-4 grid gap-3">
           {event.companyName ? (
             <Detail label="Company" value={event.companyName} />
           ) : null}
@@ -72,7 +72,7 @@ export function CalendarEventPopover({
 
         {event.xeroWriteError ? (
           <div
-            className={`mt-4 rounded-2xl p-3 text-label-lg ${statusToneClasses.failed}`}
+            className={`text-label-lg mt-4 rounded-2xl p-3 ${statusToneClasses.failed}`}
           >
             {event.xeroWriteError}
           </div>
@@ -86,7 +86,7 @@ export function CalendarEventPopover({
               </Link>
             </Button>
           ) : (
-            <span className="inline-flex items-center gap-2 rounded-xl bg-muted px-3 py-2 text-label-lg text-muted-foreground">
+            <span className="bg-muted text-label-lg text-muted-foreground inline-flex items-center gap-2 rounded-xl px-3 py-2">
               <XIcon className="size-3" />
               View-only access
             </span>
@@ -100,10 +100,10 @@ export function CalendarEventPopover({
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="font-medium text-label-md text-muted-foreground uppercase tracking-wide">
+      <dt className="text-label-md text-muted-foreground font-medium tracking-wide uppercase">
         {label}
       </dt>
-      <dd className="mt-0.5 text-foreground">{value}</dd>
+      <dd className="text-foreground mt-0.5">{value}</dd>
     </div>
   );
 }

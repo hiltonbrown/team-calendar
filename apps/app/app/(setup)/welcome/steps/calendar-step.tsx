@@ -77,7 +77,7 @@ export function CalendarStep({
               organisation's calendar instead.
             </p>
           )}
-          <p className="font-medium text-title-md">{shownFeed.name}</p>
+          <p className="text-title-md font-medium">{shownFeed.name}</p>
           <FeedProviderButtons
             feedName={shownFeed.name}
             layout="stack"

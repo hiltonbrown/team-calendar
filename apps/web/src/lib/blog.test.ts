@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-const badPublishedDate = /bad-date.*publishedAt/i;
-const badUpdatedDate = /bad-update.*updatedAt/i;
-const multipleFeatured = /Only one published blog post may be featured/;
+const badPublishedDate = /bad-date.*publishedAt/iu;
+const badUpdatedDate = /bad-update.*updatedAt/iu;
+const multipleFeatured = /Only one published blog post may be featured/u;
 
 const fixtures = vi.hoisted(() => {
   const Component = () => null;

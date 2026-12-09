@@ -1,8 +1,8 @@
 import { SignOutButton } from "@repo/auth/client";
-import { auth, currentUser } from "@repo/auth/server";
 import { ModeToggle } from "@repo/design-system/components/mode-toggle";
 import type { ReactNode } from "react";
 import { BrandPanel, MobileBrand } from "@/components/brand/brand-panel";
+import { requireAccountPage } from "@/lib/auth/require-account-page";
 
 interface SetupLayoutProps {
   readonly children: ReactNode;
@@ -11,13 +11,7 @@ interface SetupLayoutProps {
 // First-run frame for the setup wizard and member welcome: the sign-in split
 // layout without the app sidebar, so sign-up flows straight into setup.
 const SetupLayout = async ({ children }: SetupLayoutProps) => {
-  const [user, { redirectToSignIn }] = await Promise.all([
-    currentUser(),
-    auth(),
-  ]);
-  if (!user) {
-    return redirectToSignIn();
-  }
+  await requireAccountPage();
 
   return (
     <div className="relative grid min-h-dvh w-full grid-cols-1 lg:grid-cols-2">
@@ -30,7 +24,7 @@ const SetupLayout = async ({ children }: SetupLayoutProps) => {
           <div className="ml-auto flex items-center gap-2">
             <SignOutButton>
               <button
-                className="min-h-11 rounded-md px-3 font-medium text-label-lg text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                className="text-label-lg text-muted-foreground hover:text-foreground min-h-11 rounded-md px-3 font-medium underline-offset-4 hover:underline"
                 type="button"
               >
                 Sign out

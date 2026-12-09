@@ -2,7 +2,7 @@ import { withTenantResult as withTestTenantResult } from "@repo/database/tenant-
 import { tenantTestAccount } from "@repo/database/test-fixtures/tenant-scope";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const AUDIT_FILENAME_PATTERN = /^audit-log-\d{4}-\d{2}-\d{2}-/;
+const AUDIT_FILENAME_PATTERN = /^audit-log-\d{4}-\d{2}-\d{2}-/u;
 
 const mocks = vi.hoisted(() => ({
   auditCount: vi.fn(),
@@ -44,19 +44,19 @@ const { exportCsv, getEventDetail, listEvents } = await import(
 );
 
 const baseInput = {
+  accountId: "org_1",
   actingRole: "admin" as const,
   actingUserId: "user_1",
-  clerkOrgId: "org_1",
   organisationId: "00000000-0000-4000-8000-000000000001",
 };
 
 const eventRow = {
+  account_id: "org_1",
   action: "organisation_settings.updated",
   actor_display: "Ava Admin",
   actor_user_id: "user_1",
   after_value: { safe: true, xero_write_error_raw: { remove: true } },
   before_value: { previous: true, xero_write_error_raw: { remove: true } },
-  clerk_org_id: "org_1",
   created_at: new Date("2026-04-19T10:00:00.000Z"),
   entity_id: "00000000-0000-4000-8000-000000000001",
   entity_type: "organisation_settings",

@@ -1,4 +1,4 @@
-const EXTERNAL_URL_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
+const EXTERNAL_URL_PATTERN = /^[a-z][a-z0-9+.-]*:/iu;
 
 export const ORG_QUERY_PARAM = "org";
 

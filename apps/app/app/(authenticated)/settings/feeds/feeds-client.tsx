@@ -102,15 +102,15 @@ export const FeedsClient = ({ organisationId, settings }: FeedsClientProps) => {
             }
             value={state.defaultFeedPrivacyMode}
           >
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="feed-privacy-named" value="named" />
               <Label htmlFor="feed-privacy-named">Named</Label>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="feed-privacy-masked" value="masked" />
               <Label htmlFor="feed-privacy-masked">Masked</Label>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="feed-privacy-private" value="private" />
               <Label htmlFor="feed-privacy-private">Private</Label>
             </div>
@@ -130,7 +130,7 @@ export const FeedsClient = ({ organisationId, settings }: FeedsClientProps) => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-between rounded-xl bg-muted/40 px-4 py-3">
+          <div className="bg-muted/40 flex items-center justify-between rounded-xl px-4 py-3">
             <Label htmlFor="feed-holidays-default">
               Public holidays enabled by default
             </Label>

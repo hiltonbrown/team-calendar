@@ -120,7 +120,7 @@ export function DeclineModal({
       <div className="space-y-5">
         <SummaryBlock record={record} />
         <div className="space-y-2">
-          <label className="font-medium text-label-lg" htmlFor="decline-reason">
+          <label className="text-label-lg font-medium" htmlFor="decline-reason">
             Reason{record.requireDeclineReason ? " (required)" : " (optional)"}
           </label>
           <Textarea

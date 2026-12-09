@@ -3,7 +3,7 @@ import tls from "node:tls";
 
 const denialMessage =
   "Network access is disabled during source-only release gates";
-const numericPort = /^\d{1,5}$/;
+const numericPort = /^\d{1,5}$/u;
 const deny = () => {
   throw new Error(denialMessage);
 };

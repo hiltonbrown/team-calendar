@@ -1,6 +1,5 @@
 "use client";
 
-import type { AuditEventDetail, AuditEventListItem } from "@repo/availability";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Card,
@@ -10,13 +9,36 @@ import {
 } from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import { toast } from "@repo/design-system/components/ui/sonner";
+import { cn } from "@repo/design-system/lib/utils";
 import { useState, useTransition } from "react";
 import { SettingsSectionHeader } from "../components/settings-section-header";
 import { exportAuditLogCsvAction } from "./_actions";
 
+export interface CombinedAuditEventItem {
+  action: string;
+  actorDisplay: string;
+  actorUserId: string | null;
+  createdAt: Date;
+  entityId: string | null;
+  entityType: string | null;
+  hasBeforeAfter: boolean;
+  id: string;
+  ipAddress?: string | null;
+  metadata: Record<string, unknown>;
+  source: "auth" | "domain";
+  userAgent?: string | null;
+}
+
+export interface CombinedAuditEventDetail {
+  afterValue: unknown;
+  beforeValue: unknown;
+  id: string;
+  source: "auth" | "domain";
+}
+
 interface AuditLogClientProps {
-  details: Record<string, AuditEventDetail>;
-  events: AuditEventListItem[];
+  details: Record<string, CombinedAuditEventDetail>;
+  events: CombinedAuditEventItem[];
   filters: {
     actionPrefix: string;
     dateFrom: string;
@@ -24,7 +46,7 @@ interface AuditLogClientProps {
     searchEntityId: string;
   };
   nextCursor: null | string;
-  organisationId: string;
+  organisationId: string | null;
 }
 
 export const AuditLogClient = ({
@@ -38,6 +60,10 @@ export const AuditLogClient = ({
   const [exporting, setExporting] = useState(false);
 
   const exportCsv = () => {
+    if (!organisationId) {
+      toast.error("No payroll organisation available for CSV export.");
+      return;
+    }
     setExporting(true);
     startTransition(async () => {
       const result = await exportAuditLogCsvAction({
@@ -83,7 +109,7 @@ export const AuditLogClient = ({
         <CardContent className="p-4">
           <form className="grid items-end gap-4 md:grid-cols-5" method="get">
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-date-from"
             >
               <span className="text-muted-foreground">From</span>
@@ -94,7 +120,7 @@ export const AuditLogClient = ({
                 type="date"
               />
             </label>
-            <label className="grid gap-1 text-label-lg" htmlFor="audit-date-to">
+            <label className="text-label-lg grid gap-1" htmlFor="audit-date-to">
               <span className="text-muted-foreground">To</span>
               <Input
                 defaultValue={filters.dateTo}
@@ -104,7 +130,7 @@ export const AuditLogClient = ({
               />
             </label>
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-action-prefix"
             >
               <span className="text-muted-foreground">Action prefix</span>
@@ -116,7 +142,7 @@ export const AuditLogClient = ({
               />
             </label>
             <label
-              className="grid gap-1 text-label-lg"
+              className="text-label-lg grid gap-1"
               htmlFor="audit-entity-id"
             >
               <span className="text-muted-foreground">Entity ID</span>
@@ -140,11 +166,23 @@ export const AuditLogClient = ({
         </CardHeader>
         <CardContent className="space-y-4">
           {events.map((event) => (
-            <details className="rounded-xl bg-muted/30 p-4" key={event.id}>
+            <details className="bg-muted/30 rounded-xl p-4" key={event.id}>
               <summary className="cursor-pointer list-none">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-medium text-body-sm">{event.action}</p>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 text-xs font-medium",
+                          event.source === "auth"
+                            ? "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        {event.source === "auth" ? "Auth" : "Payroll"}
+                      </span>
+                      <p className="text-body-sm font-medium">{event.action}</p>
+                    </div>
                     <p className="text-label-md text-muted-foreground">
                       {event.entityType} · {event.entityId} ·{" "}
                       {event.actorDisplay}
@@ -155,16 +193,16 @@ export const AuditLogClient = ({
                   </div>
                 </div>
               </summary>
-              <div className="mt-4 space-y-3 text-label-lg">
-                <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+              <div className="text-label-lg mt-4 space-y-3">
+                <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                   {JSON.stringify(event.metadata, null, 2)}
                 </pre>
                 {details[event.id] ? (
                   <div className="grid gap-3 md:grid-cols-2">
-                    <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+                    <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                       {JSON.stringify(details[event.id].beforeValue, null, 2)}
                     </pre>
-                    <pre className="overflow-x-auto rounded-lg bg-background p-3 text-label-md">
+                    <pre className="bg-background text-label-md overflow-x-auto rounded-lg p-3">
                       {JSON.stringify(details[event.id].afterValue, null, 2)}
                     </pre>
                   </div>

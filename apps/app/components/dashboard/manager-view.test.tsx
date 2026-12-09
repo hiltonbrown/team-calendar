@@ -7,8 +7,8 @@ import {
 } from "./dashboard-view-fixtures";
 import { ManagerView } from "./manager-view";
 
-const REVIEW = /^Review/;
-const XERO_EXCEPTION = /connect xero|xero sync|sync health|not connected/i;
+const REVIEW = /^Review/u;
+const XERO_EXCEPTION = /connect xero|xero sync|sync health|not connected/iu;
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 

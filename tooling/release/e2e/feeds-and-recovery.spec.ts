@@ -15,9 +15,9 @@ test("calendar feed displays and copies the exact active URL", async ({
   const { context, page } = await useRole(browser, "admin");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(`/feeds/${fixtures.feeds.primary}`);
-  const field = page.getByLabel(/Subscribe URL for/);
+  const field = page.getByLabel(/Subscribe URL for/u);
   const displayed = await field.inputValue();
-  expect(displayed).toMatch(/^https:\/\/.+\/ical\/.+\.ics$/);
+  expect(displayed).toMatch(/^https:\/\/.+\/ical\/.+\.ics$/u);
   await page.getByRole("button", { name: "Copy URL" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     displayed
@@ -78,10 +78,10 @@ test("a definitive failed submission can be retried to a known state", async ({
     )
   );
   const row = page.locator(`tr:has(a[href*="${fixtures.records.retry}"])`);
-  await expect(row).toContainText(/Submit failed|Xero sync failed/);
+  await expect(row).toContainText(/Submit failed|Xero sync failed/u);
   await row.getByRole("button", { name: "Retry submission" }).click();
   await page
-    .getByRole("button", { name: /confirm|retry/i })
+    .getByRole("button", { name: /confirm|retry/iu })
     .last()
     .click();
   await expect(row).toContainText("Submitted");

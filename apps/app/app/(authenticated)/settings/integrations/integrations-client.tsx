@@ -47,7 +47,7 @@ export const IntegrationsClient = ({
   return (
     <div className="space-y-6">
       <SettingsSectionHeader
-        description="Xero is shared at the Clerk Organisation level and attached per payroll organisation."
+        description="Xero is shared at the Account level and attached per payroll organisation."
         title="Integrations"
       />
 
@@ -58,7 +58,7 @@ export const IntegrationsClient = ({
               <CardTitle>Xero Payroll</CardTitle>
               <CardDescription>
                 One shared integration overview for every payroll organisation
-                in this Clerk Organisation.
+                in this Account.
               </CardDescription>
             </div>
             <ProviderStatusBadge status={rolledUpStatus} />
@@ -71,7 +71,7 @@ export const IntegrationsClient = ({
             <Stat label="Stale or error" value={String(totals.stale)} />
             <Stat label="Not connected" value={String(totals.disconnected)} />
           </div>
-          <div className="space-y-2 rounded-2xl bg-muted/30 p-4 text-label-lg">
+          <div className="bg-muted/30 text-label-lg space-y-2 rounded-2xl p-4">
             {organisations.map((organisation) => {
               const status = statusForConnection(
                 organisation.xeroConnectionState
@@ -126,9 +126,9 @@ function statusForConnection(
 }
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted/30 p-3">
+    <div className="bg-muted/30 rounded-xl p-3">
       <p className="text-label-md text-muted-foreground">{label}</p>
-      <p className="font-medium text-body-sm">{value}</p>
+      <p className="text-body-sm font-medium">{value}</p>
     </div>
   );
 }

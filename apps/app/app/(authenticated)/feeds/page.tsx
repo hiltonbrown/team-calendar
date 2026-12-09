@@ -1,6 +1,7 @@
-import { requireOrg } from "@repo/auth/helpers";
-import { auth, currentUser } from "@repo/auth/server";
-import type { ClerkOrgId } from "@repo/core";
+import { requireAccount } from "@repo/auth/helpers";
+import { hasPermission as can } from "@repo/auth/permissions";
+import { getCurrentUser, getSession } from "@repo/auth/server";
+import type { AccountId } from "@repo/core";
 import { TENANT_READ_TRANSACTION_OPTIONS, withTenantDb } from "@repo/database";
 import { getOwnFeedEligibility, listFeeds, normaliseRole } from "@repo/feeds";
 import { PauseIcon, UserRoundXIcon } from "lucide-react";
@@ -9,7 +10,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { OtherFeedsList } from "@/components/feed/other-feeds-list";
 import { YourCalendar } from "@/components/feed/your-calendar";
-import { requirePageRole } from "@/lib/auth/require-page-role";
+import { requirePagePermission } from "@/lib/auth/require-page-permission";
 import { recommendFeed } from "@/lib/feeds/recommend-feed";
 import { withOrg } from "@/lib/navigation/org-url";
 import { resolveActiveOrgPageContext } from "@/lib/server/require-active-org-page-context";
@@ -30,28 +31,32 @@ interface FeedPageProps {
 // provider actions, then other feeds the person can use. Feed administration
 // lives on the feed detail page and S-21 `/settings/feeds`.
 const FeedPage = async ({ searchParams }: FeedPageProps) => {
-  await requirePageRole("org:viewer");
+  await requirePagePermission({ feeds: ["read"] });
   const { org } = await searchParams;
   const orgParam = Array.isArray(org) ? org[0] : org;
-  const [{ orgRole }, user, account] = await Promise.all([
-    auth(),
-    currentUser(),
-    requireOrg(),
+  const [{ role: sessionRole }, user, account] = await Promise.all([
+    getSession().then(
+      (currentSession) =>
+        currentSession ?? {
+          accountId: null,
+          role: null,
+          sessionId: null,
+          userId: null,
+        }
+    ),
+    getCurrentUser(),
+    requireAccount(),
   ]);
-  const clerkOrgId = account as ClerkOrgId;
-  const role = normaliseRole(orgRole);
-  const isAdmin =
-    role === "admin" ||
-    role === "owner" ||
-    role === "org:admin" ||
-    role === "org:owner";
+  const accountId = account as AccountId;
+  const role = normaliseRole(sessionRole);
+  const isAdmin = can(role, { feeds: ["manageAll"] });
 
   const { organisationId, orgQueryValue, feedsResult, eligibilityResult } =
     await withTenantDb(
-      clerkOrgId,
+      accountId,
       async (db) => {
         const context = await resolveActiveOrgPageContext(
-          clerkOrgId,
+          accountId,
           orgParam,
           db
         );
@@ -60,9 +65,9 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
           ? ([
               await listFeeds(
                 {
+                  accountId,
                   actingRole: role,
                   actingUserId: user.id,
-                  clerkOrgId,
                   filters: { status: ["active", "paused"] },
                   organisationId: scopedOrganisationId,
                   pagination: { pageSize: 100 },
@@ -71,8 +76,8 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
               ),
               await getOwnFeedEligibility(
                 {
+                  accountId,
                   actingUserId: user.id,
-                  clerkOrgId,
                   organisationId: scopedOrganisationId,
                 },
                 db
@@ -116,7 +121,7 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
       <Notice icon={<PauseIcon />} key="paused">
         {ownPausedFeed.name} is paused and not updating.{" "}
         <Link
-          className="font-medium text-foreground underline underline-offset-4 hover:decoration-2"
+          className="text-foreground font-medium underline underline-offset-4 hover:decoration-2"
           href={withOrg(`/feeds/${ownPausedFeed.id}`, orgQueryValue)}
         >
           Open feed
@@ -134,19 +139,19 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
     <>
       <Header organisationId={organisationId} page="Feeds" />
       <div className="flex flex-1 flex-col gap-8 p-6 pt-0">
-        <section className="flex flex-col justify-between gap-3 rounded-xl bg-surface-container-low p-6 sm:flex-row sm:items-end">
+        <section className="bg-surface-container-low flex flex-col justify-between gap-3 rounded-xl p-6 sm:flex-row sm:items-end">
           <div>
-            <h1 className="font-semibold text-foreground text-headline-md">
+            <h1 className="text-foreground text-headline-md font-semibold">
               Calendar feeds
             </h1>
-            <p className="mt-2 max-w-2xl text-body-sm text-muted-foreground">
+            <p className="text-body-sm text-muted-foreground mt-2 max-w-2xl">
               Add Team Calendar to the calendar app you already use. Feeds
               update automatically.
             </p>
           </div>
           {isAdmin ? (
             <Link
-              className="font-medium text-foreground text-label-lg underline underline-offset-4 hover:decoration-2"
+              className="text-foreground text-label-lg font-medium underline underline-offset-4 hover:decoration-2"
               href={withOrg("/settings/feeds", orgQueryValue)}
             >
               Manage all feeds
@@ -178,7 +183,7 @@ const FeedPage = async ({ searchParams }: FeedPageProps) => {
 
 function Notice({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 text-body-sm text-muted-foreground [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0">
+    <p className="text-body-sm text-muted-foreground flex items-start gap-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0">
       {icon}
       <span>{children}</span>
     </p>

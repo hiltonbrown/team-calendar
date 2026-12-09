@@ -12,8 +12,8 @@ export function SettingSaveStatus({
       aria-live="polite"
       className={
         state === "error"
-          ? "min-h-5 text-destructive text-label-md"
-          : "min-h-5 text-label-md text-muted-foreground"
+          ? "text-destructive text-label-md min-h-5"
+          : "text-label-md text-muted-foreground min-h-5"
       }
       id={id}
     >

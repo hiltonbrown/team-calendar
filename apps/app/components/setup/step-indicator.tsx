@@ -17,7 +17,7 @@ export function StepIndicator({
   const currentIndex = steps.findIndex((step) => step.id === currentId);
   return (
     <nav aria-label="Setup progress" className="space-y-3">
-      <p className="font-medium text-label-lg text-muted-foreground">
+      <p className="text-label-lg text-muted-foreground font-medium">
         Step {currentIndex + 1} of {steps.length}
       </p>
       <ol className="flex gap-1.5">

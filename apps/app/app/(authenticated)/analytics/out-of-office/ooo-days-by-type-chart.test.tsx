@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OooDaysByTypeChart } from "./ooo-days-by-type-chart";
 
-const SUMMARY_PATTERN = /most common type/;
+const SUMMARY_PATTERN = /most common type/u;
 
 vi.mock("@repo/design-system/components/ui/chart", () => ({
   ChartContainer: ({ children }: { children: ReactNode }) => (

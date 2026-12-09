@@ -48,9 +48,9 @@ globalThis.ResizeObserver = ResizeObserverMock;
 
 const currentUrl = "https://calendar.example/ical/tc1.current.signature.ics";
 const SUBSCRIBE_URL = "Subscribe URL for All staff";
-const ADD_TO_APPLE = /Add to Apple Calendar: All staff/;
-const EMPTY_PREVIEW_PATTERN = /No upcoming events/;
-const SHOW_URL_PATTERN = /show url/i;
+const ADD_TO_APPLE = /Add to Apple Calendar: All staff/u;
+const EMPTY_PREVIEW_PATTERN = /No upcoming events/u;
+const SHOW_URL_PATTERN = /show url/iu;
 const detail = {
   activeTokenHint: {
     createdAt: new Date("2026-08-01T00:00:00.000Z"),

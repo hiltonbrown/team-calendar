@@ -70,8 +70,8 @@ export function LeaveDaysByTeamChart({ data }: LeaveDaysByTeamChartProps) {
           />
         </BarChart>
       </ChartContainer>
-      <div className="overflow-x-auto rounded-2xl bg-muted p-2">
-        <table className="w-full min-w-[32rem] text-label-lg">
+      <div className="bg-muted overflow-x-auto rounded-2xl p-2">
+        <table className="text-label-lg w-full min-w-[32rem]">
           <caption className="p-3 text-left font-medium">
             Exact approved leave values by team
           </caption>
@@ -92,7 +92,7 @@ export function LeaveDaysByTeamChart({ data }: LeaveDaysByTeamChartProps) {
             {data.map((item) => (
               <tr key={item.teamName}>
                 <th
-                  className="max-w-[28rem] break-words p-3 text-left font-medium"
+                  className="max-w-[28rem] p-3 text-left font-medium break-words"
                   scope="row"
                 >
                   {item.teamName}

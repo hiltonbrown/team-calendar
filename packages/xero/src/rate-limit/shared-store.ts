@@ -66,12 +66,12 @@ export function xeroRateKeys(
     `${prefix}${scope}:cooldown`,
   ];
 }
-const cooldownSecondsPattern = /^\d+(\.\d+)?$/;
+const cooldownSecondsPattern = /^\d+(\.\d+)?$/u;
 const httpDatePattern =
-  /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+  /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/u;
 const integerHeader = z
   .string()
-  .regex(/^\d+$/)
+  .regex(/^\d+$/u)
   .transform(Number)
   .pipe(z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER));
 export function parseRateRemainingHeader(

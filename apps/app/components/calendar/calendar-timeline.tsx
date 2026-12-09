@@ -58,7 +58,7 @@ interface TimelineLane {
 }
 
 const compactLaneLimit = 10;
-const namePartPattern = /\s+/;
+const namePartPattern = /\s+/u;
 
 export function CalendarTimeline({
   data,
@@ -139,7 +139,7 @@ export function CalendarTimeline({
   return (
     <section
       aria-labelledby="team-runway-title"
-      className="overflow-hidden rounded-xl bg-surface-container"
+      className="bg-surface-container overflow-hidden rounded-xl"
     >
       <RunwayHeader
         affectedPeople={affectedPeople}
@@ -158,7 +158,7 @@ export function CalendarTimeline({
             />
             <div className="px-3 pb-3">
               {visibleLanes.length > 0 ? (
-                <div className="overflow-hidden rounded-2xl bg-surface-container-lowest">
+                <div className="bg-surface-container-lowest overflow-hidden rounded-2xl">
                   {visibleLanes.map((lane, index) => (
                     <TimelineLaneRow
                       days={data.days}
@@ -231,7 +231,7 @@ export function CalendarTimeline({
       ) : null}
 
       {data.truncated ? (
-        <p className="mx-4 mb-4 rounded-xl bg-warning-container px-3 py-2 text-body-sm text-on-warning-container">
+        <p className="bg-warning-container text-body-sm text-on-warning-container mx-4 mb-4 rounded-xl px-3 py-2">
           Showing the first {data.people.length} of {data.totalPeopleInScope}
           people. Narrow the people or location filter to see everyone.
         </p>
@@ -252,18 +252,18 @@ function RunwayHeader({
   return (
     <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-start lg:justify-between">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <span className="bg-primary text-primary-foreground flex size-10 shrink-0 items-center justify-center rounded-xl">
           <CalendarRangeIcon aria-hidden="true" className="size-5" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-semibold text-title-lg" id="team-runway-title">
+          <h2 className="text-title-lg font-semibold" id="team-runway-title">
             Calendar
           </h2>
-          <p className="mt-1 max-w-[65ch] text-body-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground mt-1 max-w-[65ch]">
             Scan who is away, where coverage tightens, and what changed across
             the week.
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-label-sm text-muted-foreground">
+          <div className="text-label-sm text-muted-foreground mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <LegendItem
               icon={<RefreshCwIcon className="size-3.5" />}
               label="Xero leave"
@@ -282,7 +282,7 @@ function RunwayHeader({
       {data.xeroSyncFailedCount > 0 ? (
         <span
           className={cn(
-            "inline-flex items-center gap-2 self-start rounded-xl px-3 py-2 font-medium text-label-lg",
+            "text-label-lg inline-flex items-center gap-2 self-start rounded-xl px-3 py-2 font-medium",
             statusToneClasses.failed
           )}
         >
@@ -319,11 +319,11 @@ function RunwayDayHeader({
   const gridTemplateColumns = `13rem repeat(${summaries.length}, minmax(6.5rem, 1fr))`;
   return (
     <div
-      className="sticky top-0 z-20 grid gap-px bg-surface-variant/40 px-3"
+      className="bg-surface-variant/40 sticky top-0 z-20 grid gap-px px-3"
       style={{ gridTemplateColumns }}
     >
-      <div className="sticky left-0 z-30 flex items-end bg-surface-container-high px-3 py-3">
-        <span className="font-medium text-label-sm text-muted-foreground uppercase tracking-wide">
+      <div className="bg-surface-container-high sticky left-0 z-30 flex items-end px-3 py-3">
+        <span className="text-label-sm text-muted-foreground font-medium tracking-wide uppercase">
           People
         </span>
       </div>
@@ -364,7 +364,7 @@ function CoverageDayHeader({
     <Link
       aria-label={`${formatFullDay(summary.date)}: ${pressureLabel}`}
       className={cn(
-        "group relative flex min-h-28 flex-col justify-between bg-surface-container-high px-3 py-3 outline-none transition-colors hover:bg-surface-container-highest focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring",
+        "group bg-surface-container-high hover:bg-surface-container-highest focus-visible:ring-ring relative flex min-h-28 flex-col justify-between px-3 py-3 transition-colors outline-none focus-visible:z-10 focus-visible:ring-3",
         summary.isToday && "bg-primary-container text-on-primary-container"
       )}
       href={calendarDayHref(summary.dateOnly, filters, orgQueryValue)}
@@ -372,20 +372,20 @@ function CoverageDayHeader({
       {summary.isToday ? (
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 left-1/2 w-px bg-primary/45"
+          className="bg-primary/45 absolute inset-y-0 left-1/2 w-px"
         />
       ) : null}
       <span className="relative flex items-start justify-between gap-2">
         <span>
-          <span className="block font-medium text-label-sm uppercase tracking-wide opacity-75">
+          <span className="text-label-sm block font-medium tracking-wide uppercase opacity-75">
             {formatWeekday(summary.date)}
           </span>
-          <span className="mt-1 block font-semibold text-title-lg tabular-nums">
+          <span className="text-title-lg mt-1 block font-semibold tabular-nums">
             {summary.date.getUTCDate()}
           </span>
         </span>
         {summary.isToday ? (
-          <span className="rounded-xl bg-primary px-2 py-1 font-medium text-label-md text-primary-foreground">
+          <span className="bg-primary text-label-md text-primary-foreground rounded-xl px-2 py-1 font-medium">
             Today
           </span>
         ) : (
@@ -396,7 +396,7 @@ function CoverageDayHeader({
         )}
       </span>
       <span className="relative">
-        <span className="flex items-center justify-between gap-2 text-label-md">
+        <span className="text-label-md flex items-center justify-between gap-2">
           <span className="font-medium tabular-nums">
             {summary.distinctPeopleCount} affected
           </span>
@@ -404,7 +404,7 @@ function CoverageDayHeader({
         </span>
         <span
           aria-hidden="true"
-          className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-variant/60"
+          className="bg-surface-variant/60 mt-2 block h-1.5 overflow-hidden rounded-full"
         >
           <span
             className={cn(
@@ -456,7 +456,7 @@ function TimelineLaneRow({
     <div className={cn("grid grid-cols-[13rem_minmax(0,1fr)] gap-px", rowTone)}>
       <Link
         className={cn(
-          "sticky left-0 z-10 flex min-w-0 items-center gap-2.5 px-3 py-3 outline-none hover:bg-surface-container-high focus-visible:ring-3 focus-visible:ring-ring",
+          "hover:bg-surface-container-high focus-visible:ring-ring sticky left-0 z-10 flex min-w-0 items-center gap-2.5 px-3 py-3 outline-none focus-visible:ring-3",
           rowTone
         )}
         href={withOrg(
@@ -464,14 +464,14 @@ function TimelineLaneRow({
           lane.person?.companyId ?? orgQueryValue
         )}
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-container-high font-semibold text-label-lg">
+        <span className="bg-surface-container-high text-label-lg flex size-9 shrink-0 items-center justify-center rounded-full font-semibold">
           {initialsForName(personName)}
         </span>
         <span className="min-w-0">
-          <span className="block truncate font-medium text-label-lg">
+          <span className="text-label-lg block truncate font-medium">
             {personName}
           </span>
-          <span className="block truncate text-label-md text-muted-foreground">
+          <span className="text-label-md text-muted-foreground block truncate">
             {lane.segments.length > 0
               ? personMeta || "Availability recorded"
               : "No recorded unavailability"}
@@ -479,7 +479,7 @@ function TimelineLaneRow({
         </span>
       </Link>
       <div
-        className="grid min-h-16 gap-px bg-surface-variant/30 py-2"
+        className="bg-surface-variant/30 grid min-h-16 gap-px py-2"
         style={{
           gridTemplateColumns,
           gridTemplateRows: `repeat(${trackCount}, minmax(2.5rem, auto))`,
@@ -489,10 +489,10 @@ function TimelineLaneRow({
           <span
             aria-hidden="true"
             className={cn(
-              "relative bg-surface-container-lowest",
+              "bg-surface-container-lowest relative",
               index % 2 === 1 && "bg-surface-container-low",
               day.isToday &&
-                "bg-primary-container/55 after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-primary/35"
+                "bg-primary-container/55 after:bg-primary/35 after:absolute after:inset-y-0 after:left-1/2 after:w-px"
             )}
             key={`${lane.personId}-${day.date.toISOString()}`}
             style={{
@@ -540,11 +540,11 @@ function TimelineEventButton({
       aria-label={`${event.displayName}: ${label}, ${calendarEventSourceLabel(event)}${treatment ? `, ${treatment}` : ""}`}
       aria-pressed={selected}
       className={cn(
-        "relative z-[1] m-1 flex min-w-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-left font-medium text-label-md outline-none ring-1 transition-[filter,transform,box-shadow] hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px motion-safe:duration-200 motion-safe:ease-out",
+        "text-label-md focus-visible:ring-ring relative z-[1] m-1 flex min-w-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-left font-medium ring-1 transition-[filter,transform,box-shadow] outline-none hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 active:translate-y-px motion-safe:duration-200 motion-safe:ease-out",
         statusToneClasses[tone],
         event.renderTreatment === "dashed" && "border border-dashed opacity-90",
         event.renderTreatment === "draft" && "opacity-70",
-        selected && "calendar-runway-selection ring-2 ring-primary"
+        selected && "calendar-runway-selection ring-primary ring-2"
       )}
       onClick={(clickEvent) => onSelect(event, clickEvent.currentTarget)}
       style={{
@@ -580,7 +580,7 @@ function RunwayDetail({
 }) {
   if (!event) {
     return (
-      <div className="calendar-runway-detail mx-3 mb-3 flex min-h-20 items-center gap-3 rounded-2xl bg-surface-container-lowest px-4 py-3 text-label-lg text-muted-foreground">
+      <div className="calendar-runway-detail bg-surface-container-lowest text-label-lg text-muted-foreground mx-3 mb-3 flex min-h-20 items-center gap-3 rounded-2xl px-4 py-3">
         <ArrowUpRightIcon aria-hidden="true" className="size-4 shrink-0" />
         Select an entry to see its dates, status, source and contactability.
       </div>
@@ -597,7 +597,7 @@ function RunwayDetail({
   return (
     <div
       aria-live="polite"
-      className="calendar-runway-detail mx-3 mb-3 rounded-2xl bg-surface-container-lowest p-4 sm:p-5"
+      className="calendar-runway-detail bg-surface-container-lowest mx-3 mb-3 rounded-2xl p-4 sm:p-5"
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="flex min-w-0 items-start gap-3">
@@ -611,17 +611,17 @@ function RunwayDetail({
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h3 className="font-semibold text-title-md">
+              <h3 className="text-title-md font-semibold">
                 {event.displayName} · {typeLabel}
               </h3>
-              <span className="rounded-xl bg-surface-container-high px-2.5 py-1 font-medium text-label-sm text-muted-foreground">
+              <span className="bg-surface-container-high text-label-sm text-muted-foreground rounded-xl px-2.5 py-1 font-medium">
                 {sourceLabel}
               </span>
             </div>
-            <p className="mt-1 text-body-sm text-muted-foreground">
+            <p className="text-body-sm text-muted-foreground mt-1">
               {formatCalendarEventDateRange(event, timezone)}
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-label-lg">
+            <div className="text-label-lg mt-3 flex flex-wrap gap-x-4 gap-y-2">
               {event.companyName ? (
                 <DetailDatum label="Company" value={event.companyName} />
               ) : null}
@@ -652,7 +652,7 @@ function RunwayDetail({
               </Link>
             </Button>
           ) : (
-            <span className="rounded-xl bg-surface-container-low px-3 py-2 text-label-lg text-muted-foreground">
+            <span className="bg-surface-container-low text-label-lg text-muted-foreground rounded-xl px-3 py-2">
               View-only access
             </span>
           )}
@@ -670,7 +670,7 @@ function RunwayDetail({
       {event.xeroWriteError ? (
         <p
           className={cn(
-            "mt-4 rounded-xl px-3 py-2 text-body-sm",
+            "text-body-sm mt-4 rounded-xl px-3 py-2",
             statusToneClasses.failed
           )}
         >
@@ -684,7 +684,7 @@ function RunwayDetail({
 function DetailDatum({ label, value }: { label: string; value: string }) {
   return (
     <span>
-      <span className="font-medium text-foreground">{label}: </span>
+      <span className="text-foreground font-medium">{label}: </span>
       {value}
     </span>
   );
@@ -717,17 +717,17 @@ function MobileRunway({
         return (
           <li
             className={cn(
-              "rounded-2xl bg-surface-container-lowest p-3",
-              day.isToday && "ring-2 ring-primary"
+              "bg-surface-container-lowest rounded-2xl p-3",
+              day.isToday && "ring-primary ring-2"
             )}
             key={dateOnly}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-semibold text-body-md">
+                <p className="text-body-md font-semibold">
                   {formatFullDay(day.date)}
                 </p>
-                <p className="mt-0.5 text-body-sm text-muted-foreground">
+                <p className="text-body-sm text-muted-foreground mt-0.5">
                   {summary.distinctPeopleCount === 0
                     ? "No recorded unavailability"
                     : `${summary.distinctPeopleCount} ${summary.distinctPeopleCount === 1 ? "person" : "people"} affected`}
@@ -741,7 +741,7 @@ function MobileRunway({
             </div>
             <span
               aria-hidden="true"
-              className="mt-3 block h-1.5 overflow-hidden rounded-full bg-surface-variant/60"
+              className="bg-surface-variant/60 mt-3 block h-1.5 overflow-hidden rounded-full"
             >
               <span
                 className={cn(
@@ -752,7 +752,7 @@ function MobileRunway({
               />
             </span>
             {day.publicHolidays.length > 0 ? (
-              <p className="mt-3 rounded-xl bg-warning-container px-3 py-2 text-body-sm text-on-warning-container">
+              <p className="bg-warning-container text-body-sm text-on-warning-container mt-3 rounded-xl px-3 py-2">
                 {day.publicHolidays.map(publicHolidayLabel).join(", ")}
               </p>
             ) : null}
@@ -794,19 +794,19 @@ function MobileEventButton({
     <button
       aria-pressed={selected}
       className={cn(
-        "flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left outline-none ring-1 focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:ring-ring flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left ring-1 outline-none focus-visible:ring-3",
         statusToneClasses[toneForCalendarEvent(event)],
-        selected && "ring-2 ring-primary"
+        selected && "ring-primary ring-2"
       )}
       onClick={(clickEvent) => onSelect(event, clickEvent.currentTarget)}
       type="button"
     >
       <SourceIcon aria-hidden="true" className="size-4 shrink-0" />
       <span className="min-w-0">
-        <span className="block truncate font-medium text-label-lg">
+        <span className="text-label-lg block truncate font-medium">
           {event.displayName}
         </span>
-        <span className="block truncate text-label-md opacity-75">
+        <span className="text-label-md block truncate opacity-75">
           {label} · {calendarEventSourceLabel(event)}
         </span>
       </span>
@@ -816,7 +816,7 @@ function MobileEventButton({
 
 function RunwayEmptyState() {
   return (
-    <div className="flex min-h-40 items-center justify-center rounded-2xl bg-surface-container-lowest p-6 text-center text-label-lg text-muted-foreground">
+    <div className="bg-surface-container-lowest text-label-lg text-muted-foreground flex min-h-40 items-center justify-center rounded-2xl p-6 text-center">
       No people match this calendar scope.
     </div>
   );

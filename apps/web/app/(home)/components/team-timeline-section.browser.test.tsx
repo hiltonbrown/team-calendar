@@ -7,8 +7,8 @@ import { LivingCalendarStory } from "../../features/components/living-calendar-s
 import { TeamTimelineSection } from "./team-timeline-section";
 
 const annualLeaveLabel =
-  /Sarah Mitchell: Annual leave, Wednesday \d+ \w+ \d{4} to Friday \d+ \w+ \d{4}, Synced from Xero/;
-const manualEntryLabel = /\d{4}, Manual entry$/;
+  /Sarah Mitchell: Annual leave, Wednesday \d+ \w+ \d{4} to Friday \d+ \w+ \d{4}, Synced from Xero/u;
+const manualEntryLabel = /\d{4}, Manual entry$/u;
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 

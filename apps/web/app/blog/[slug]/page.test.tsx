@@ -41,7 +41,7 @@ describe("Blog article route", () => {
       await BlogPostPage({ params: Promise.resolve({ slug: post.slug }) })
     );
 
-    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(html.match(/<main\b/gu)).toHaveLength(1);
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
     expect(html).toContain("Article body");

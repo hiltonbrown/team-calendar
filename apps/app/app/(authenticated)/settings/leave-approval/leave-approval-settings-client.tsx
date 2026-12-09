@@ -210,14 +210,14 @@ export const LeaveApprovalSettingsClient = ({
             }}
             value={accountState.managerVisibilityScope}
           >
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem
                 id="manager-scope-direct"
                 value="direct_reports_only"
               />
               <Label htmlFor="manager-scope-direct">Direct reports only</Label>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem
                 id="manager-scope-indirect"
                 value="all_team_leave"
@@ -312,17 +312,17 @@ export const LeaveApprovalSettingsClient = ({
             }}
             value={state.defaultPrivacyMode}
           >
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="privacy-named" value="named" />
               <Label htmlFor="privacy-named">Named (visible to all)</Label>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="privacy-masked" value="masked" />
               <Label htmlFor="privacy-masked">
                 Masked (Team member shown to peers)
               </Label>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-muted/40 px-4 py-3">
+            <div className="bg-muted/40 flex items-center gap-2 rounded-xl px-4 py-3">
               <RadioGroupItem id="privacy-private" value="private" />
               <Label htmlFor="privacy-private">
                 Private (Unavailable shown to peers)
@@ -379,7 +379,7 @@ function SettingsToggleCard({
         <div className="flex items-start justify-between gap-4">
           <div>
             <CardTitle>
-              <Label className="font-semibold text-title-md" htmlFor={id}>
+              <Label className="text-title-md font-semibold" htmlFor={id}>
                 {label}
               </Label>
             </CardTitle>

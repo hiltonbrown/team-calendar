@@ -37,7 +37,7 @@ export async function reencryptXeroTokens(input: {
     }
     const counts = { failed: 0, rewritten: 0, skipped: 0 };
     let cursor: string | undefined;
-    for (;;) {
+    while (true) {
       const grants = await systemDatabase.xeroAuthorisation.findMany({
         orderBy: { id: "asc" },
         take: input.batchSize,

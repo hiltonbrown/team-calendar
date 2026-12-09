@@ -9,7 +9,7 @@ const staleTerms = [
   "top navigation CTA",
   "location filters",
   "Revoke Token",
-  "Clerk Organisation boundary",
+  "Account boundary",
 ];
 
 describe("AU onboarding guide", () => {
@@ -18,8 +18,8 @@ describe("AU onboarding guide", () => {
       React.createElement(GuidedOnboardingPage)
     );
 
-    expect(html.match(/<main\b/g)).toHaveLength(1);
-    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html.match(/<main\b/gu)).toHaveLength(1);
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain('tabindex="-1"');
     expect(html).toContain('aria-label="Breadcrumb"');
     expect(html).toContain('aria-current="page"');
