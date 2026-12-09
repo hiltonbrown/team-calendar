@@ -14,6 +14,8 @@ export const securityHeaders = [
 ];
 
 export const config: NextConfig = {
+  // Stops `next dev` writing its managed agent block (which uses em dashes) into app AGENTS.md files.
+  agentRules: false,
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },

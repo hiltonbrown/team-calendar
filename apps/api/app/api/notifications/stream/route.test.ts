@@ -239,12 +239,50 @@ describe("notifications stream route", () => {
     expect(await reader?.read()).toEqual({ done: true, value: undefined });
   });
 
-  it("propagates resolver outages instead of returning a signed-out response", async () => {
-    const error = new Error("Auth resolver unavailable");
-    mocks.getRequestAuthContext.mockRejectedValue(error);
-    await expect(
-      GET(new Request("http://api.test/api/notifications/stream"))
-    ).rejects.toBe(error);
+  it("returns a retryable 503 for resolver outages instead of a signed-out response", async () => {
+    mocks.getRequestAuthContext.mockRejectedValue(
+      new Error("Auth context resolver failed (429)")
+    );
+    const response = await GET(
+      new Request("http://api.test/api/notifications/stream")
+    );
+    expect(response.status).toBe(503);
+    expect(response.headers.get("retry-after")).toBe("30");
+  });
+
+  it("returns 401 for ambiguous duplicate auth cookies", async () => {
+    mocks.getRequestAuthContext.mockRejectedValue(
+      new Error("Duplicate auth cookie")
+    );
+    const response = await GET(
+      new Request("http://api.test/api/notifications/stream")
+    );
+    expect(response.status).toBe(401);
+  });
+
+  it("keeps the stream open past the original expiry once revalidation extends the session", async () => {
+    vi.useFakeTimers();
+    const session = (expiresInMs: number) => ({
+      context: {
+        expiresAt: new Date(Date.now() + expiresInMs).toISOString(),
+        session: { accountId: "org_1", role: "owner", userId: "user_1" },
+        user: { emailVerified: true, id: "user_1" },
+      },
+      responseHeaders: new Headers(),
+    });
+    mocks.getRequestAuthContext.mockResolvedValueOnce(session(40_000));
+    mocks.getRequestAuthContext.mockResolvedValue(session(3_600_000));
+    const response = await GET(
+      new Request("http://api.test/api/notifications/stream")
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(45_000);
+    const polled = mocks.pollNotificationStream.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(mocks.pollNotificationStream.mock.calls.length).toBeGreaterThan(
+      polled
+    );
+    await response.body?.cancel();
   });
 
   it("stops polling and clears timers when the stream is cancelled", async () => {

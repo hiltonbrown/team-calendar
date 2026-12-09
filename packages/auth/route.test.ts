@@ -12,6 +12,22 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 describe("native auth HTTP boundary", () => {
+  it("lists linked identities without provider credentials", () => {
+    expect(
+      projectAuthResponse("/list-accounts", [
+        {
+          accessToken: "secret",
+          accountId: "xero-subject",
+          id: "identity",
+          providerId: "xero-auth",
+          scopes: ["openid"],
+          userId: "user",
+        },
+      ])
+    ).toEqual([
+      { accountId: "xero-subject", id: "identity", providerId: "xero-auth" },
+    ]);
+  });
   it("projects Account picker data and preserves organisation errors without metadata", () => {
     const account = {
       countryCode: "AU",

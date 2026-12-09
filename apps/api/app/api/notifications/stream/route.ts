@@ -65,7 +65,8 @@ interface StreamContext {
   accountId: string;
   expiresAt: number | null;
   initialLastId: string;
-  revalidate: () => Promise<boolean>;
+  /** Resolves the fresh session expiry, or false once the session no longer matches. */
+  revalidate: () => Promise<{ expiresAt: number | null } | false>;
   role: AuthRole;
   userId: string;
 }
@@ -177,12 +178,13 @@ class NotificationStreamSession {
     }
 
     if (Date.now() - this.lastRevalidatedAt >= SESSION_REVALIDATE_INTERVAL_MS) {
-      const valid = await this.context.revalidate();
-      if (!valid) {
+      const fresh = await this.context.revalidate();
+      if (!fresh) {
         this.cleanup();
         this.controller.close();
         return;
       }
+      this.context.expiresAt = fresh.expiresAt;
       this.lastRevalidatedAt = Date.now();
     }
 
@@ -247,7 +249,33 @@ class NotificationStreamSession {
 
 export async function GET(request: Request): Promise<Response> {
   assertNoTenantTransaction("GET");
-  const identity = await getRequestAuthContext(request.headers);
+  let identity: Awaited<ReturnType<typeof getRequestAuthContext>>;
+  try {
+    identity = await getRequestAuthContext(request.headers);
+  } catch (error) {
+    if (error instanceof Error && error.message === "Duplicate auth cookie") {
+      return Response.json(
+        {
+          error: { code: "unauthorised", message: "Not authenticated" },
+          ok: false,
+        },
+        { status: 401 }
+      );
+    }
+    log.warn("Notification stream auth resolution failed", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return Response.json(
+      {
+        error: {
+          code: "auth_unavailable",
+          message: "Authentication is temporarily unavailable",
+        },
+        ok: false,
+      },
+      { headers: { "retry-after": "30" }, status: 503 }
+    );
+  }
   const current = identity.context;
   if (
     !(
@@ -279,13 +307,17 @@ export async function GET(request: Request): Promise<Response> {
   }
   const revalidate = async () => {
     const fresh = (await getRequestAuthContext(request.headers)).context;
-    return Boolean(
+    const freshExpiresAt = fresh?.expiresAt
+      ? Date.parse(fresh.expiresAt)
+      : null;
+    const valid = Boolean(
       fresh?.user.emailVerified &&
         fresh.user.id === userId &&
         fresh.session.accountId === accountId &&
         fresh.session.role === role &&
-        (fresh.expiresAt === null || Date.parse(fresh.expiresAt) > Date.now())
+        (freshExpiresAt === null || freshExpiresAt > Date.now())
     );
+    return valid ? { expiresAt: freshExpiresAt } : false;
   };
 
   let session: NotificationStreamSession | null = null;

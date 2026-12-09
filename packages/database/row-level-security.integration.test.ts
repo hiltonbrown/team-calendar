@@ -91,6 +91,34 @@ test("restricted role has no elevated memberships or table ownership", async () 
   ).rejects.toThrow("non-owner");
 });
 
+test("owner defaults keep new SECURITY DEFINER functions away from the app role", async () => {
+  const name = `rls_definer_${randomUUID().replaceAll("-", "")}`;
+  const appRole = new URL(appUrl).username.replaceAll('"', '""');
+  // The identifier is a generated hexadecimal name; the function is disposable.
+  try {
+    await systemDatabase.$executeRawUnsafe(
+      `CREATE FUNCTION public."${name}"() RETURNS int LANGUAGE sql SECURITY DEFINER AS 'SELECT 1'`
+    );
+    const [privilege] = await systemDatabase.$queryRawUnsafe<
+      Array<{ allowed: boolean }>
+    >(
+      `SELECT has_function_privilege('${appRole}', 'public."${name}"()', 'EXECUTE') AS allowed`
+    );
+    expect(privilege?.allowed).toBe(false);
+    await expect(assertRestrictedDatabaseRole(appUrl)).resolves.toBeUndefined();
+    await systemDatabase.$executeRawUnsafe(
+      `GRANT EXECUTE ON FUNCTION public."${name}"() TO PUBLIC`
+    );
+    await expect(assertRestrictedDatabaseRole(appUrl)).rejects.toThrow(
+      "executable by PUBLIC"
+    );
+  } finally {
+    await systemDatabase.$executeRawUnsafe(
+      `DROP FUNCTION IF EXISTS public."${name}"()`
+    );
+  }
+});
+
 test("preflight rejects inherited table ownership that bypasses RLS", async () => {
   const suffix = randomUUID().replaceAll("-", "");
   const ownerRole = `rls_owner_${suffix}`;

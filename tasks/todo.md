@@ -46,11 +46,11 @@ Review: PASS.
 Stopping condition: Tasks 1-4 completed in order; all local verification gates pass with 0 errors.
 
 Review: PASS.
-1. Task 1 (P2 — Billing Server Actions):
+1. Task 1 (P2: Billing Server Actions):
    - Removed `requireActiveOrgPageContext()` from `apps/app/app/(authenticated)/settings/billing/actions.ts` and passed `accountResult.value` directly to `createCheckoutSession` and `createPortalSession`.
    - Updated `apps/app/app/(authenticated)/settings/billing/actions.test.ts` and `packages/database/src/tenant-phased-modules.ts`.
    - Verified with `bun run --cwd apps/app test "app/(authenticated)/settings/billing/actions.test.ts" "app/(authenticated)/settings/billing/billing-client.test.tsx" "app/(authenticated)/settings/billing/page.test.tsx"` (18/18 passed) and `packages/database/src/boundary.test.ts` (10/10 passed).
-2. Task 2 (P2 — Shared Egress IP Rate-Limit Bucket in `/api/auth-context`):
+2. Task 2 (P2: Shared Egress IP Rate-Limit Bucket in `/api/auth-context`):
    - Updated `authContextBuckets` in `packages/auth/context-rate-limit.ts` to key session-bearing requests solely by `auth-context:session:${digest(cookie)}` (limit 100/60s) and unauthenticated requests by `auth-context:anonymous:${digest(address)}` (limit 100/60s).
    - Updated `packages/auth/context-rate-limit.test.ts` and comment in `packages/auth/adapters/better-auth-server.ts`.
    - Verified with `bunx vitest run packages/auth/context-rate-limit.test.ts packages/auth/context.test.ts packages/auth/invitation-route.test.ts packages/auth/adapters/remote-context.test.ts` (23/23 passed).

@@ -16,6 +16,27 @@ export const assertRestrictedDatabaseRole = async (
         "DATABASE_APP_URL must use a non-owner role without superuser or RLS bypass privileges"
       );
     }
+    // Migration-owner defaults must not hand EXECUTE on new functions to PUBLIC,
+    // and no existing SECURITY DEFINER helper may be callable through PUBLIC.
+    const [functions] = await client.$queryRaw<Array<{ unsafe: boolean }>>`
+      SELECT (
+        NOT EXISTS (
+          SELECT 1 FROM pg_default_acl d
+          WHERE d.defaclrole = (SELECT c.relowner FROM pg_class c WHERE c.oid = 'public.accounts'::regclass)
+            AND d.defaclnamespace = 0 AND d.defaclobjtype = 'f'
+            AND NOT EXISTS (SELECT 1 FROM aclexplode(d.defaclacl) a WHERE a.grantee = 0 AND a.privilege_type = 'EXECUTE')
+        ) OR EXISTS (
+          SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname = 'public' AND p.prosecdef
+            AND (p.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(p.proacl) a WHERE a.grantee = 0 AND a.privilege_type = 'EXECUTE'))
+        )
+      ) AS unsafe
+    `;
+    if (!functions || functions.unsafe) {
+      throw new Error(
+        "Database functions must not be executable by PUBLIC by default; apply the owner migrations"
+      );
+    }
   } finally {
     await client.$disconnect();
   }

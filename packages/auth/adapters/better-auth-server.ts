@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomInt } from "node:crypto";
 import type { AccountId } from "@repo/core";
 import { assertNoTenantTransaction, withTenantResult } from "@repo/database";
 import { systemDatabase } from "@repo/database/system";
@@ -46,9 +47,17 @@ export async function consumeAuthContextRateLimit(
   const buckets = authContextBuckets(
     request,
     getAuthOrigins().appOrigin,
-    Boolean(process.env.VERCEL)
+    Boolean(process.env.VERCEL),
+    parseBetterAuthEnvironment().BETTER_AUTH_SECRET
   );
   const now = BigInt(Date.now());
+  // Occasional sweep keeps resolver buckets bounded once their window lapses.
+  if (randomInt(100) === 0) {
+    await systemDatabase.$executeRaw`
+      DELETE FROM auth_rate_limits
+      WHERE key LIKE 'auth-context:%' AND last_request <= ${now - 60000n}
+    `;
+  }
   // Each bucket uses one atomic upsert keyed by session token digest (or
   // client address for unauthenticated admission requests).
   for (const { key, limit } of buckets) {

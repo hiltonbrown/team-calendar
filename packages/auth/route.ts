@@ -37,6 +37,13 @@ const publicMemberFields = [
   "role",
   "createdAt",
 ];
+const publicLinkedIdentityFields = [
+  "id",
+  "providerId",
+  "accountId",
+  "createdAt",
+  "updatedAt",
+];
 const authPathPrefix = /^\/api\/auth/u;
 const allowedPaths = [
   /^\/(?:ok|error|sign-up\/email|get-session|sign-out|sign-in\/(?:email|social|magic-link)|magic-link\/verify|send-verification-email|verify-email|request-password-reset|reset-password|change-password|link-social|unlink-account|list-accounts|update-user)$/u,
@@ -62,6 +69,9 @@ export function projectAuthResponse(path: string, value: unknown): unknown {
   }
   if (path === "/organization/list" && Array.isArray(value)) {
     return value.map((account) => pick(account, publicAccountFields));
+  }
+  if (path === "/list-accounts" && Array.isArray(value)) {
+    return value.map((identity) => pick(identity, publicLinkedIdentityFields));
   }
   if (!record(value)) {
     return null;
